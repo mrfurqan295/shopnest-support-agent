@@ -26,7 +26,7 @@ from support_agent import config, db, embeddings, llm
 from support_agent.schemas import RetrievedChunk
 
 TEST_DATABASE_URL = os.environ.get(
-    "TEST_DATABASE_URL", "postgresql://shop:shop@localhost:5432/shopnest_test"
+    "TEST_DATABASE_URL", "postgresql://shop:shop@127.0.0.1:5432/shopnest_test"
 )
 SEED_DATE = date(2026, 12, 12)
 

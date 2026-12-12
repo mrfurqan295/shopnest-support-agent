@@ -50,7 +50,8 @@ class Settings(BaseSettings):
     budget_limit_usd: float = Field(default=1.20, ge=0)
 
     # Secret because a hosted database URL contains its password.
-    database_url: SecretStr = SecretStr("postgresql://shop:shop@localhost:5432/shopnest")
+    # 127.0.0.1, because Windows tries "localhost" over IPv6 first and loses 2 seconds.
+    database_url: SecretStr = SecretStr("postgresql://shop:shop@127.0.0.1:5432/shopnest")
 
     embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"
     rerank_model: str = "Xenova/ms-marco-MiniLM-L-6-v2"
