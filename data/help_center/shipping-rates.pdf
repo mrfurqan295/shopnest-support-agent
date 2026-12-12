@@ -1,0 +1,103 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 2759 >>
+stream
+0.5 w
+BT /F2 18 Tf 60.0 706.0 Td (Shipping rates) Tj ET
+BT /F1 10 Tf 60.0 684.0 Td (Rates are per order, in US dollars. The order total is counted after discounts.) Tj ET
+BT /F2 13 Tf 60.0 656.0 Td (Rates inside the United States) Tj ET
+60 648.0 m 550 648.0 l S
+BT /F2 10 Tf 65.0 636.0 Td (Method) Tj ET
+BT /F2 10 Tf 175.0 636.0 Td (Delivery time) Tj ET
+BT /F2 10 Tf 295.0 636.0 Td (Order under $50) Tj ET
+BT /F2 10 Tf 425.0 636.0 Td (Order of $50 or more) Tj ET
+60 629.0 m 550 629.0 l S
+BT /F1 10 Tf 65.0 617.0 Td (Standard) Tj ET
+BT /F1 10 Tf 175.0 617.0 Td (3 to 5 business days) Tj ET
+BT /F1 10 Tf 295.0 617.0 Td ($4.99) Tj ET
+BT /F1 10 Tf 425.0 617.0 Td (Free) Tj ET
+60 610.0 m 550 610.0 l S
+BT /F1 10 Tf 65.0 598.0 Td (Express) Tj ET
+BT /F1 10 Tf 175.0 598.0 Td (2 business days) Tj ET
+BT /F1 10 Tf 295.0 598.0 Td ($12.99) Tj ET
+BT /F1 10 Tf 425.0 598.0 Td ($9.99) Tj ET
+60 591.0 m 550 591.0 l S
+BT /F1 10 Tf 65.0 579.0 Td (Overnight) Tj ET
+BT /F1 10 Tf 175.0 579.0 Td (1 business day) Tj ET
+BT /F1 10 Tf 295.0 579.0 Td ($24.99) Tj ET
+BT /F1 10 Tf 425.0 579.0 Td ($19.99) Tj ET
+60 572.0 m 550 572.0 l S
+60 648.0 m 60 572.0 l S
+170 648.0 m 170 572.0 l S
+290 648.0 m 290 572.0 l S
+420 648.0 m 420 572.0 l S
+550 648.0 m 550 572.0 l S
+BT /F1 10 Tf 60.0 544.0 Td (Standard shipping to Alaska and Hawaii takes 5 to 8 business days. The rate is the same.) Tj ET
+BT /F2 13 Tf 60.0 516.0 Td (International rates) Tj ET
+60 508.0 m 550 508.0 l S
+BT /F2 10 Tf 65.0 496.0 Td (Destination) Tj ET
+BT /F2 10 Tf 195.0 496.0 Td (Delivery time) Tj ET
+BT /F2 10 Tf 325.0 496.0 Td (First 5 lb) Tj ET
+BT /F2 10 Tf 440.0 496.0 Td (Each extra lb) Tj ET
+60 489.0 m 550 489.0 l S
+BT /F1 10 Tf 65.0 477.0 Td (Canada) Tj ET
+BT /F1 10 Tf 195.0 477.0 Td (6 to 10 business days) Tj ET
+BT /F1 10 Tf 325.0 477.0 Td ($14.99) Tj ET
+BT /F1 10 Tf 440.0 477.0 Td ($2.00) Tj ET
+60 470.0 m 550 470.0 l S
+BT /F1 10 Tf 65.0 458.0 Td (United Kingdom) Tj ET
+BT /F1 10 Tf 195.0 458.0 Td (8 to 12 business days) Tj ET
+BT /F1 10 Tf 325.0 458.0 Td ($19.99) Tj ET
+BT /F1 10 Tf 440.0 458.0 Td ($3.00) Tj ET
+60 451.0 m 550 451.0 l S
+BT /F1 10 Tf 65.0 439.0 Td (European Union) Tj ET
+BT /F1 10 Tf 195.0 439.0 Td (8 to 14 business days) Tj ET
+BT /F1 10 Tf 325.0 439.0 Td ($21.99) Tj ET
+BT /F1 10 Tf 440.0 439.0 Td ($3.50) Tj ET
+60 432.0 m 550 432.0 l S
+BT /F1 10 Tf 65.0 420.0 Td (Australia) Tj ET
+BT /F1 10 Tf 195.0 420.0 Td (10 to 16 business days) Tj ET
+BT /F1 10 Tf 325.0 420.0 Td ($27.99) Tj ET
+BT /F1 10 Tf 440.0 420.0 Td ($4.50) Tj ET
+60 413.0 m 550 413.0 l S
+60 508.0 m 60 413.0 l S
+190 508.0 m 190 413.0 l S
+320 508.0 m 320 413.0 l S
+435 508.0 m 435 413.0 l S
+550 508.0 m 550 413.0 l S
+BT /F1 10 Tf 60.0 385.0 Td (Free standard shipping applies only to orders sent inside the United States.) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+7 0 obj
+<< /Title (Shipping rates) /Subject (shipping) >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000003062 00000 n 
+0000003132 00000 n 
+0000003207 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R /Info 7 0 R >>
+startxref
+3272
+%%EOF

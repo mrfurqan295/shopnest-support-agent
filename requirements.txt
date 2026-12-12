@@ -7,6 +7,13 @@ openai>=3.68,<4
 pydantic>=2.14,<3
 pydantic-settings>=2.16,<3
 
+# Help-center pages: HTML and PDF tables
+beautifulsoup4>=4.15,<5
+pdfplumber>=0.11.11,<0.12
+
+# Fake shop data
+Faker>=40.69,<41
+
 # Tests and lint
 pytest>=9.2,<10
 ruff>=0.17
