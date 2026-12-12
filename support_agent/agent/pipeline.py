@@ -1,4 +1,8 @@
-"""One chat turn from the customer's message to the last event."""
+"""One chat turn from the customer's message to the last event.
+
+The cheap checks come first: card numbers, known attacks, then one router call.
+Only what is left reaches the agent.
+"""
 
 from __future__ import annotations
 
@@ -6,14 +10,29 @@ import logging
 from collections.abc import Generator, Sequence
 
 from support_agent import db
+from support_agent.agent.handoff import prepare_ticket
 from support_agent.agent.loop import TurnResult, run_turn
+from support_agent.agent.router import route
 from support_agent.agent.tools import ToolContext
+from support_agent.guardrails.injection import looks_like_injection
+from support_agent.guardrails.pii import redact_cards
 from support_agent.llm import BudgetExceededError, Message
 from support_agent.schemas import AgentEvent
 
 logger = logging.getLogger(__name__)
 
 BUDGET_TEXT = "This demo has used up its budget for today, so I can't answer right now."
+INJECTION_TEXT = (
+    "I can't help with that. I can answer questions about ShopNest, look up your orders and "
+    "prepare refunds."
+)
+OFF_TOPIC_TEXT = (
+    "I can only help with ShopNest: orders, delivery, returns, refunds and how our store works."
+)
+HANDOFF_TEXT = (
+    "I'm sorry about the trouble. I've written down your case for our support team. "
+    "Press Confirm below to send it, and a person will get back to you."
+)
 ERROR_TEXT = "Something went wrong on our side. Please try again in a moment."
 
 
@@ -25,10 +44,7 @@ def respond(
     Returns the finished turn, or None after an error.
     """
     try:
-        context = ToolContext(
-            customer_id=customer_id, today=db.store_today(), history=list(history)
-        )
-        result = yield from run_turn(message, context)
+        result = yield from _handle(redact_cards(message), customer_id, history)
     except BudgetExceededError:
         yield _error(BUDGET_TEXT)
         return None
@@ -39,6 +55,40 @@ def respond(
         return None
     yield AgentEvent(type="done")
     return result
+
+
+def _handle(
+    message: str, customer_id: int, history: Sequence[Message]
+) -> Generator[AgentEvent, None, TurnResult]:
+    if looks_like_injection(message):
+        return (yield from _refuse(INJECTION_TEXT))
+    decision = route(message, history)
+    if decision.is_injection:
+        return (yield from _refuse(INJECTION_TEXT))
+    # Before the off-topic check: an angry message with no question still needs a person.
+    if decision.needs_human or decision.sentiment == "angry":
+        reason = "customer_request" if decision.needs_human else "complaint"
+        return (yield from _hand_over(message, customer_id, history, reason))
+    if decision.is_off_topic:
+        return (yield from _refuse(OFF_TOPIC_TEXT))
+
+    context = ToolContext(customer_id=customer_id, today=db.store_today(), history=list(history))
+    return (yield from run_turn(message, context))
+
+
+def _refuse(text: str) -> Generator[AgentEvent, None, TurnResult]:
+    yield AgentEvent(type="token", data={"text": text})
+    return TurnResult(text, remember=False)
+
+
+def _hand_over(
+    message: str, customer_id: int, history: Sequence[Message], reason: str
+) -> Generator[AgentEvent, None, TurnResult]:
+    yield AgentEvent(type="status", data={"text": "Preparing your case for our team…"})
+    ticket = prepare_ticket(message, customer_id=customer_id, history=history, reason=reason)
+    yield AgentEvent(type="token", data={"text": HANDOFF_TEXT})
+    yield AgentEvent(type="pending_action", data=ticket.model_dump(mode="json"))
+    return TurnResult(HANDOFF_TEXT, pending=[ticket])
 
 
 def _error(text: str) -> AgentEvent:

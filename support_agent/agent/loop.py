@@ -41,6 +41,8 @@ class TurnResult:
     text: str
     citations: list[Citation] = field(default_factory=list)
     pending: list[PendingAction] = field(default_factory=list)
+    # False for a refused message, so it can't influence later turns.
+    remember: bool = True
 
 
 def run_turn(message: str, context: ToolContext) -> Generator[AgentEvent, None, TurnResult]:

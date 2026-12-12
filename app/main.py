@@ -21,6 +21,7 @@ from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 from app.sessions import Session, SessionStore
 from support_agent import actions, db, embeddings
 from support_agent.agent.pipeline import respond
+from support_agent.guardrails.pii import RedactingFormatter, redact_cards
 from support_agent.retrieval import rerank
 from support_agent.schemas import ActionResult, AgentEvent
 
@@ -40,9 +41,18 @@ def _warm_up() -> None:
     db.get_pool()
 
 
+def _redact_logs() -> None:
+    """Every log line goes through redaction, including the web server's own tracebacks."""
+    logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
+    for name in (None, "uvicorn", "uvicorn.access"):
+        for handler in logging.getLogger(name).handlers:
+            if not isinstance(handler.formatter, RedactingFormatter):
+                handler.setFormatter(RedactingFormatter(handler.formatter or logging.Formatter()))
+
+
 @asynccontextmanager
 async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
-    logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
+    _redact_logs()
     await run_in_threadpool(_warm_up)
     yield
     db.close_pool()
@@ -156,8 +166,9 @@ def _event_stream(message: str, session: Session) -> Iterator[str]:
             result = finished.value
             break
         yield _sse(event)
-    if result is not None:
-        session.remember("user", message)
+    if result is not None and result.remember:
+        # The model never saw the card number, so the history mustn't hold it either.
+        session.remember("user", redact_cards(message))
         session.remember("assistant", result.text)
 
 
