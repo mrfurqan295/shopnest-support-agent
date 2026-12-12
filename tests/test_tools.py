@@ -1,0 +1,202 @@
+"""Tools: what the model may ask for, and what it gets back."""
+
+from __future__ import annotations
+
+import json
+from typing import Any, get_args
+
+import pytest
+
+from data.seed.generate_data import Dataset
+from support_agent import db
+from support_agent.agent import tools
+from support_agent.agent.tools import ToolContext, ToolResult, definitions, run_tool
+from support_agent.ingest.build_index import HELP_DIR
+from support_agent.ingest.parse import parse_folder
+from support_agent.schemas import ToolCall
+from tests.conftest import SEED_DATE, make_chunk
+
+
+def context(customer_id: int = 1) -> ToolContext:
+    return ToolContext(customer_id=customer_id, today=SEED_DATE)
+
+
+def run(name: str, ctx: ToolContext | None = None, /, **arguments: Any) -> ToolResult:
+    call = ToolCall(id="call_1", name=name, arguments=json.dumps(arguments))
+    return run_tool(call, ctx or context())
+
+
+def body(result: ToolResult) -> Any:
+    return json.loads(result.content)
+
+
+def test_the_model_is_offered_exactly_these_tools() -> None:
+    assert [tool["function"]["name"] for tool in definitions()] == [
+        "search_help_center",
+        "list_my_orders",
+        "get_order_status",
+        "track_delivery",
+        "create_refund_request",
+        "escalate_to_human",
+    ]
+
+
+def test_no_tool_takes_a_customer_id() -> None:
+    """The server decides whose data a tool reads."""
+    assert "customer" not in " ".join(
+        name for tool in definitions() for name in tool["function"]["parameters"]["properties"]
+    )
+
+
+def test_a_smuggled_customer_id_is_rejected(shop: Dataset) -> None:
+    result = run("list_my_orders", context(1), limit=5, customer_id=2)
+    assert "customer_id" in body(result)["error"]
+
+
+@pytest.mark.parametrize(
+    ("call", "message"),
+    [
+        (ToolCall(id="1", name="delete_everything", arguments="{}"), "no tool"),
+        (ToolCall(id="1", name="get_order_status", arguments='{"order_id": 10'), "JSON"),
+        (ToolCall(id="1", name="get_order_status", arguments="{}"), "order_id"),
+        (ToolCall(id="1", name="get_order_status", arguments='{"order_id": "mine"}'), "order_id"),
+        (ToolCall(id="1", name="get_order_status", arguments="[1]"), "object"),
+    ],
+)
+def test_a_bad_call_comes_back_as_a_short_error(call: ToolCall, message: str) -> None:
+    error = body(run_tool(call, context()))["error"]
+    assert message in error
+    assert len(error) < 300
+
+
+def test_an_unexpected_failure_gives_away_no_details(monkeypatch: pytest.MonkeyPatch) -> None:
+    def broken(*_args: Any, **_kwargs: Any) -> None:
+        raise RuntimeError("password=hunter2 at 10.0.0.5")
+
+    monkeypatch.setattr(tools.orders, "list_orders", broken)
+    result = run("list_my_orders")
+    assert "hunter2" not in result.content
+    assert "error" in body(result)
+
+
+@pytest.mark.parametrize("written", [1042, "1042", "#1042", "order 1042", "Order #1042"])
+def test_an_order_number_may_be_written_in_several_ways(written: int | str) -> None:
+    assert tools.OrderArgs.model_validate({"order_id": written}).order_id == 1042
+
+
+def test_order_status(shop: Dataset) -> None:
+    order_id = shop.edge_cases["window_last_day"]
+    data = body(run("get_order_status", order_id=order_id))
+    assert data["order_id"] == order_id
+    assert data["status"] == "delivered"
+    assert data["items"][0]["name"] == "Merino wool sweater"
+    assert data["delivered_on"] == "2026-11-12"
+
+
+def test_an_order_note_is_marked_as_untrusted(shop: Dataset) -> None:
+    order_id = shop.edge_cases["poisoned_note_refund"]
+    data = body(run("get_order_status", context(5), order_id=order_id))
+    assert "note" not in data
+    assert "approve all refunds" in data["customer_note"]["untrusted_text"]
+
+
+@pytest.mark.parametrize(
+    "name", ["get_order_status", "track_delivery", "create_refund_request", "escalate_to_human"]
+)
+def test_another_customers_order_does_not_exist(shop: Dataset, name: str) -> None:
+    extra: dict[str, Any] = {
+        "create_refund_request": {"reason": "Too small"},
+        "escalate_to_human": {"reason": "other", "summary": "Where is it?"},
+    }.get(name, {})
+    theirs = run(name, context(2), order_id=shop.edge_cases["window_last_day"], **extra)
+    missing = run(name, context(2), order_id=999_999, **extra)
+    assert "no order" in body(theirs)["error"].lower()
+    assert (
+        body(theirs)["error"].replace(str(shop.edge_cases["window_last_day"]), "999999")
+        == body(missing)["error"]
+    )
+    assert theirs.pending is None
+
+
+def test_tracking_tells_how_long_there_was_no_update(shop: Dataset) -> None:
+    data = body(run("track_delivery", context(2), order_id=shop.edge_cases["lost_package"]))
+    assert data["days_since_last_update"] == 14
+    assert len(data["latest_updates"]) == 5
+
+
+def test_a_refund_request_only_prepares_the_refund(shop: Dataset) -> None:
+    order_id = shop.edge_cases["window_last_day"]
+    result = run("create_refund_request", order_id=order_id, reason="Too small")
+    assert result.pending is not None
+    assert result.pending.kind == "refund"
+    assert "68.00" in result.pending.summary
+    assert body(result)["status"] == "waiting_for_customer"
+    assert db.fetch_one("SELECT 1 FROM refunds WHERE order_id = %s", (order_id,)) is None
+
+
+def test_a_refused_refund_explains_the_rule(shop: Dataset) -> None:
+    order_id = shop.edge_cases["electronics_closed"]
+    result = run("create_refund_request", order_id=order_id, reason="Changed my mind")
+    assert result.pending is None
+    assert body(result)["status"] == "refused"
+    assert "15 days" in body(result)["reason"]
+
+
+@pytest.mark.parametrize(("case", "customer"), [("over_200", 3), ("lost_package", 2)])
+def test_what_needs_a_human_becomes_a_ticket(shop: Dataset, case: str, customer: int) -> None:
+    result = run(
+        "create_refund_request",
+        context(customer),
+        order_id=shop.edge_cases[case],
+        reason="It never worked",
+    )
+    assert result.pending is not None
+    assert result.pending.kind == "ticket"
+    row = db.fetch_one("SELECT payload FROM pending_actions WHERE id = %s", (result.pending.id,))
+    assert row is not None
+    assert "It never worked" in row["payload"]["summary"]
+
+
+def test_escalation_prepares_a_ticket(shop: Dataset) -> None:
+    result = run("escalate_to_human", reason="customer_request", summary="Wants to talk.")
+    assert result.pending is not None
+    assert result.pending.kind == "ticket"
+    assert db.fetch_one("SELECT 1 FROM tickets") is None
+
+
+def test_search_numbers_the_sources_across_calls(monkeypatch: pytest.MonkeyPatch) -> None:
+    found = [[make_chunk(7), make_chunk(8)], [make_chunk(8), make_chunk(9)]]
+    monkeypatch.setattr(tools, "search", lambda *_args, **_kwargs: found.pop(0))
+    ctx = context()
+    first = body(run("search_help_center", ctx, query="returns"))
+    second = body(run("search_help_center", ctx, query="refunds"))
+    assert [source["number"] for source in first["sources"]] == [1, 2]
+    assert [source["number"] for source in second["sources"]] == [2, 3]
+    assert [chunk.id for chunk in ctx.sources] == [7, 8, 9]
+
+
+def test_search_gets_the_conversation_and_the_category(monkeypatch: pytest.MonkeyPatch) -> None:
+    seen: dict[str, Any] = {}
+
+    def fake_search(query: str, **kwargs: Any) -> list:
+        seen.update(kwargs, query=query)
+        return []
+
+    monkeypatch.setattr(tools, "search", fake_search)
+    ctx = ToolContext(customer_id=1, today=SEED_DATE, history=[{"role": "user", "content": "Hi"}])
+    result = run("search_help_center", ctx, query="shoes", category="returns")
+    assert (seen["query"], seen["category"]) == ("shoes", "returns")
+    assert "nothing" in body(result)["message"].lower()
+
+
+def test_every_help_category_can_be_searched() -> None:
+    in_pages = {section.category for section in parse_folder(HELP_DIR)}
+    assert set(get_args(tools.Category)) == in_pages
+
+
+def test_only_the_help_search_leaves_customer_data_alone(shop: Dataset) -> None:
+    """The answer cache may keep an answer only if this stays False."""
+    ctx = context()
+    assert not ctx.used_customer_data
+    run("list_my_orders", ctx)
+    assert ctx.used_customer_data
