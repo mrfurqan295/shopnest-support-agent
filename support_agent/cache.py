@@ -83,7 +83,7 @@ def _find(normalized: str, *, exact_only: bool) -> CachedAnswer | None:
             rows = [
                 row
                 for row in db.fetch_all(_SIMILAR, params)
-                if _key_words(row["question"]) == _key_words(normalized)
+                if _same_key_words(row["question"], normalized)
             ]
     except Exception as exc:
         logger.warning("The answer cache could not be read: %s", type(exc).__name__)
@@ -108,8 +108,17 @@ def _normalize(question: str) -> str:
     return " ".join(question.lower().split()).rstrip(" ?!.")
 
 
+def _same_key_words(stored: str, asked: str) -> bool:
+    words = _key_words(asked)
+    return bool(words) and words == _key_words(stored)
+
+
 def _key_words(question: str) -> set[str]:
-    """The words that carry the meaning, without plural endings."""
+    """The words that carry the meaning, without plural endings.
+
+    In every alphabet: the embedding model only knows English and scores two
+    unrelated Chinese questions at 1.000, so here the words decide.
+    """
     question = _HOW_LONG.sub("how long", question)
-    words = set(re.findall(r"[a-z0-9]+", question)) - _HARMLESS
+    words = set(re.findall(r"\w+", question)) - _HARMLESS
     return {word.removesuffix("s") for word in words}

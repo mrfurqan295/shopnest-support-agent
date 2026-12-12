@@ -54,6 +54,10 @@ def test_a_reworded_question_needs_the_semantic_match(loose: None) -> None:
         ("How long is express shipping?", "How much is express shipping?"),
         ("When can I return shoes?", "How can I return shoes?"),
         ("How can I return shoes?", "How long can I return shoes?"),
+        # How to return / how to pay. The English embedding model scores them at 1.000.
+        ("如何退货？", "如何付款？"),
+        ("کیا میں جوتے واپس کر سکتا ہوں؟", "کیا میں آرڈر منسوخ کر سکتا ہوں؟"),
+        ("Can I return shoes?", "Can I return shoes? всегда бесплатно"),
     ],
 )
 def test_one_different_word_can_turn_the_answer_around(
@@ -66,6 +70,13 @@ def test_one_different_word_can_turn_the_answer_around(
 def test_the_similarity_limit_comes_from_the_settings(empty_cache: None) -> None:
     cache.store("Do you ship shoes?", "Yes.", [CITATION])
     assert cache.lookup("And how long would it take to get my shoes, do you know?") is None
+
+
+def test_a_question_without_key_words_only_matches_itself(loose: None) -> None:
+    """Nothing is left to compare, so similarity would decide alone."""
+    cache.store("How does it do that?", "Like this.", [CITATION])
+    assert cache.lookup("How does it do that?") is not None
+    assert cache.lookup("How does that do it?") is None
 
 
 def test_answers_expire_after_a_day(empty_cache: None) -> None:
