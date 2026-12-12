@@ -5,7 +5,7 @@ data/help_center/refund-policy.md says the same in words, and a test compares th
 
 from __future__ import annotations
 
-from datetime import date
+from datetime import date, timedelta
 from decimal import Decimal
 
 from support_agent.schemas import OrderDetails, OrderLine, PolicyDecision
@@ -42,6 +42,17 @@ def check_refund(
     if order.delivered_on is None:
         return _check_on_the_way(order, today)
     return _check_return(order, order.delivered_on, today, amount)
+
+
+def refund_deadlines(order: OrderDetails) -> dict[str, date]:
+    """The last day each item of a delivered order can be refunded. Final sale has none."""
+    if order.delivered_on is None:
+        return {}
+    return {
+        item.name: order.delivered_on + timedelta(days=_window(item))
+        for item in order.items
+        if not item.final_sale
+    }
 
 
 def is_lost(last_update: date, today: date) -> bool:
@@ -111,10 +122,14 @@ def _problem(item: OrderLine, days: int) -> str | None:
     """Why this item can't come back, or None if it can."""
     if item.final_sale:
         return f"{item.name} is a final sale item, which can't be refunded."
-    window = ELECTRONICS_WINDOW_DAYS if item.category == "electronics" else REFUND_WINDOW_DAYS
+    window = _window(item)
     if days > window:
         return f"{item.name} was delivered {days} days ago, and its refund window is {window} days."
     return None
+
+
+def _window(item: OrderLine) -> int:
+    return ELECTRONICS_WINDOW_DAYS if item.category == "electronics" else REFUND_WINDOW_DAYS
 
 
 def _allow(amount: Decimal, reason: str, *, cancels_order: bool = False) -> PolicyDecision:

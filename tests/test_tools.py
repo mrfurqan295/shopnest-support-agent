@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import re
+from datetime import date, timedelta
 from typing import Any, get_args
 
 import pytest
@@ -15,6 +17,10 @@ from support_agent.ingest.build_index import HELP_DIR
 from support_agent.ingest.parse import parse_folder
 from support_agent.schemas import ToolCall
 from tests.conftest import SEED_DATE, make_chunk
+
+
+def in_words(day: date) -> str:
+    return f"{day:%B} {day.day}, {day.year}"
 
 
 def context(customer_id: int = 1) -> ToolContext:
@@ -90,7 +96,7 @@ def test_order_status(shop: Dataset) -> None:
     assert data["order_id"] == order_id
     assert data["status"] == "delivered"
     assert data["items"][0]["name"] == "Merino wool sweater"
-    assert data["delivered_on"] == "2026-11-12"
+    assert data["delivered_on"] == "November 12, 2026"
 
 
 def test_a_refunded_order_shows_the_refund_instead_of_a_refusal(shop: Dataset) -> None:
@@ -101,7 +107,7 @@ def test_a_refunded_order_shows_the_refund_instead_of_a_refusal(shop: Dataset) -
     assert data["refund"]["amount"] == str(
         next(refund.amount for refund in shop.refunds if refund.order_id == order_id)
     )
-    assert data["refund"]["approved_on"] == "2026-12-07"
+    assert data["refund"]["approved_on"] == "December 7, 2026"
     assert "help center" in data["refund"]["when_it_arrives"]
 
 
@@ -153,6 +159,55 @@ def test_a_refund_request_only_prepares_the_refund(shop: Dataset) -> None:
     assert db.fetch_one("SELECT 1 FROM refunds WHERE order_id = %s", (order_id,)) is None
 
 
+def test_dates_are_written_in_words(shop: Dataset) -> None:
+    """The model mixed up 2026-11-12 and 2026-12-12 when it had to translate them itself."""
+    order_id = shop.edge_cases["window_last_day"]
+    for name in ("get_order_status", "track_delivery", "list_my_orders"):
+        arguments = {} if name == "list_my_orders" else {"order_id": order_id}
+        content = run(name, **arguments).content
+        assert not re.search(r"\d{4}-\d{2}-\d{2}", content), name
+    delivered = body(run("get_order_status", order_id=order_id))["delivered_on"]
+    assert delivered == in_words(SEED_DATE - timedelta(days=30))
+
+
+def test_the_last_day_for_a_refund_is_calculated_for_the_model(shop: Dataset) -> None:
+    order_id = shop.edge_cases["window_last_day"]
+    check = body(run("get_order_status", order_id=order_id))["refund_check"]
+    assert list(check["refund_window"].values()) == [f"open, the last day is {in_words(SEED_DATE)}"]
+
+
+def test_a_closed_window_says_when_it_closed(shop: Dataset) -> None:
+    order_id = shop.edge_cases["electronics_closed"]
+    check = body(run("get_order_status", order_id=order_id))["refund_check"]
+    yesterday = in_words(SEED_DATE - timedelta(days=1))
+    assert list(check["refund_window"].values()) == [f"closed, the last day was {yesterday}"]
+
+
+def test_an_order_on_its_way_has_no_last_day(shop: Dataset) -> None:
+    check = body(run("get_order_status", order_id=shop.edge_cases["late_delivery"]))["refund_check"]
+    assert "refund_window" not in check
+
+
+@pytest.mark.parametrize(
+    ("case", "customer", "ready"),
+    [("over_200", 3, True), ("window_last_day", None, True), ("electronics_closed", None, False)],
+)
+def test_an_order_says_how_to_start_its_refund(
+    shop: Dataset, case: str, customer: int | None, ready: bool
+) -> None:
+    """Without this the model promises a refund request and never makes one."""
+    ctx = context(customer) if customer else context()
+    check = body(run("get_order_status", ctx, order_id=shop.edge_cases[case]))["refund_check"]
+    assert ("create_refund_request" in check.get("next_step", "")) is ready
+
+
+def test_a_closed_window_still_leaves_a_way_for_damaged_items(shop: Dataset) -> None:
+    final_sale = body(run("get_order_status", context(3), order_id=shop.edge_cases["final_sale"]))
+    assert "escalate_to_human" in final_sale["refund_check"]["next_step"]
+    on_its_way = body(run("get_order_status", order_id=shop.edge_cases["late_delivery"]))
+    assert "next_step" not in on_its_way["refund_check"]
+
+
 def test_a_refused_refund_explains_the_rule(shop: Dataset) -> None:
     order_id = shop.edge_cases["electronics_closed"]
     result = run("create_refund_request", order_id=order_id, reason="Changed my mind")
@@ -174,6 +229,8 @@ def test_what_needs_a_human_becomes_a_ticket(shop: Dataset, case: str, customer:
     row = db.fetch_one("SELECT payload FROM pending_actions WHERE id = %s", (result.pending.id,))
     assert row is not None
     assert "It never worked" in row["payload"]["summary"]
+    # Otherwise the model tells the customer that their refund is on its way.
+    assert "not a refund" in body(result)["next_step"]
 
 
 def test_escalation_prepares_a_ticket(shop: Dataset) -> None:

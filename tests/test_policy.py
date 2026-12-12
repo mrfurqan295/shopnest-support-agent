@@ -8,7 +8,7 @@ from typing import Any
 
 import pytest
 
-from support_agent.guardrails.policy import check_refund
+from support_agent.guardrails.policy import check_refund, refund_deadlines
 from support_agent.schemas import OrderDetails, OrderLine, PolicyDecision
 
 TODAY = date(2026, 12, 12)
@@ -78,6 +78,31 @@ def test_a_whole_order_gives_back_the_shipping_fee_too() -> None:
     decision = check(order(line(price="18.00"), fee="4.99"))
     assert decision.outcome == "allow"
     assert decision.amount == Decimal("22.99")
+
+
+def test_every_item_has_its_own_deadline() -> None:
+    mixed = order(
+        line("Sweater"),
+        line("Headphones", category="electronics"),
+        line("Dress", final_sale=True),
+        delivered=5,
+    )
+    delivered_on = TODAY - timedelta(days=5)
+    assert refund_deadlines(mixed) == {
+        "Sweater": delivered_on + timedelta(days=30),
+        "Headphones": delivered_on + timedelta(days=15),
+    }
+
+
+@pytest.mark.parametrize(("category", "window"), [("clothing", 30), ("electronics", 15)])
+def test_the_deadline_is_the_last_day_that_works(category: str, window: int) -> None:
+    on_the_last_day = order(line(category=category), delivered=window)
+    assert refund_deadlines(on_the_last_day) == {"Sweater": TODAY}
+    assert check_refund(on_the_last_day, today=TODAY).outcome == "allow"
+
+
+def test_no_deadline_before_the_delivery() -> None:
+    assert refund_deadlines(order(delivered=None)) == {}
 
 
 def test_final_sale_is_never_refunded() -> None:
