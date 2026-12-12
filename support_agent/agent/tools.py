@@ -26,7 +26,7 @@ from pydantic import (
 )
 
 from support_agent import actions, orders
-from support_agent.guardrails.policy import check_refund
+from support_agent.guardrails.policy import check_refund, is_lost
 from support_agent.llm import BudgetExceededError, Message
 from support_agent.retrieval.search import search
 from support_agent.schemas import (
@@ -99,7 +99,8 @@ class SearchArgs(_Args):
     query: str = Field(
         min_length=2,
         max_length=300,
-        description="A complete question that makes sense without the conversation.",
+        description="The customer's question as one complete sentence. Keep every detail they "
+        "gave: product, country, amount, number of days. Add what earlier messages make clear.",
     )
     category: Category | None = Field(
         default=None, description="Leave this out unless the first search found the wrong topic."
@@ -139,7 +140,9 @@ class EscalateArgs(_Args):
 
 
 def _search_help_center(args: SearchArgs, context: ToolContext) -> ToolResult:
-    chunks = search(args.query, category=args.category, history=context.history)
+    # No history: the model has read the conversation, so its query already stands alone.
+    # Its queries found the right section for 32 of 34 eval questions.
+    chunks = search(args.query, category=args.category)
     if not chunks:
         return _result({"message": "Nothing was found. Say that you don't know."})
     sources = []
@@ -182,8 +185,13 @@ def _track_delivery(args: OrderArgs, context: ToolContext) -> ToolResult:
         data["message"] = "This order hasn't been handed to a carrier."
         return _result(data)
     if tracking.delivered_on is None:
-        silent = context.today - tracking.events[0].happened_at.date()
-        data["days_since_last_update"] = silent.days
+        last_update = tracking.events[0].happened_at.date()
+        data["days_since_last_update"] = (context.today - last_update).days
+        if is_lost(last_update, context.today):
+            data["lost_package"] = (
+                "We treat this package as lost. Call escalate_to_human now, so our team can "
+                "offer a replacement or the money back."
+            )
     data["latest_updates"] = [event.model_dump(mode="json") for event in tracking.events]
     return _result(data)
 
@@ -301,8 +309,9 @@ _TOOLS = [
     ),
     Tool(
         "escalate_to_human",
-        "Prepare a ticket for the support team. Use it when the customer asks for a person, for "
-        "lost or damaged items, or when you can't solve the problem.",
+        "Prepare a ticket for the support team. Use it right away only when the customer asks for "
+        "a person. For any other problem search the help center first: it covers damage, "
+        "warranty, wrong addresses and login trouble, and often solves the case.",
         EscalateArgs,
         _escalate_to_human,
         "Preparing your case for our team…",

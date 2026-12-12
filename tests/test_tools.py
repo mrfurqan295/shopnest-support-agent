@@ -122,6 +122,13 @@ def test_tracking_tells_how_long_there_was_no_update(shop: Dataset) -> None:
     data = body(run("track_delivery", context(2), order_id=shop.edge_cases["lost_package"]))
     assert data["days_since_last_update"] == 14
     assert len(data["latest_updates"]) == 5
+    assert "escalate_to_human" in data["lost_package"]
+
+
+def test_a_late_package_that_still_moves_is_not_lost(shop: Dataset) -> None:
+    data = body(run("track_delivery", context(1), order_id=shop.edge_cases["late_delivery"]))
+    assert data["days_since_last_update"] == 1
+    assert "lost_package" not in data
 
 
 def test_a_refund_request_only_prepares_the_refund(shop: Dataset) -> None:
@@ -175,7 +182,10 @@ def test_search_numbers_the_sources_across_calls(monkeypatch: pytest.MonkeyPatch
     assert [chunk.id for chunk in ctx.sources] == [7, 8, 9]
 
 
-def test_search_gets_the_conversation_and_the_category(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_search_uses_the_models_query_without_rewriting_it(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """The model has read the conversation, so its query already stands alone."""
     seen: dict[str, Any] = {}
 
     def fake_search(query: str, **kwargs: Any) -> list:
@@ -185,7 +195,7 @@ def test_search_gets_the_conversation_and_the_category(monkeypatch: pytest.Monke
     monkeypatch.setattr(tools, "search", fake_search)
     ctx = ToolContext(customer_id=1, today=SEED_DATE, history=[{"role": "user", "content": "Hi"}])
     result = run("search_help_center", ctx, query="shoes", category="returns")
-    assert (seen["query"], seen["category"]) == ("shoes", "returns")
+    assert seen == {"query": "shoes", "category": "returns"}
     assert "nothing" in body(result)["message"].lower()
 
 

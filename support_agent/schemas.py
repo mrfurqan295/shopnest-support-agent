@@ -212,3 +212,19 @@ class ActionResult(BaseModel):
 
     status: Literal["done", "cancelled", "not_found", "not_pending", "expired", "refused"]
     message: str
+
+
+class Citation(BaseModel):
+    """A help section that an answer refers to as [number]."""
+
+    number: int
+    title: str
+    url: str
+    text: str
+
+
+class AgentEvent(BaseModel):
+    """One thing the chat page should show."""
+
+    type: Literal["status", "token", "citation", "pending_action", "done", "error"]
+    data: dict[str, Any] = Field(default_factory=dict)

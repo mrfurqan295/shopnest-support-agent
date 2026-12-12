@@ -44,6 +44,11 @@ def check_refund(
     return _check_return(order, order.delivered_on, today, amount)
 
 
+def is_lost(last_update: date, today: date) -> bool:
+    """Whether a package that hasn't arrived has been silent for too long."""
+    return (today - last_update).days >= LOST_AFTER_DAYS
+
+
 def _check_cancellation(order: OrderDetails, amount: Decimal | None) -> PolicyDecision:
     if amount is not None and amount != order.total_paid:
         return _deny(
@@ -61,7 +66,7 @@ def _check_cancellation(order: OrderDetails, amount: Decimal | None) -> PolicyDe
 def _check_on_the_way(order: OrderDetails, today: date) -> PolicyDecision:
     last_update = order.last_update_on or order.shipped_on
     assert last_update is not None
-    if (today - last_update).days >= LOST_AFTER_DAYS:
+    if is_lost(last_update, today):
         return PolicyDecision(
             outcome="needs_human",
             code="lost_package",
