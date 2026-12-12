@@ -13,6 +13,7 @@ from dataclasses import dataclass, field
 from support_agent import actions, llm
 from support_agent.agent.tools import ToolContext, definitions, run_tool, status_text
 from support_agent.config import get_settings
+from support_agent.observability import span
 from support_agent.prompts import render_prompt
 from support_agent.schemas import (
     AgentEvent,
@@ -72,7 +73,9 @@ def run_turn(message: str, context: ToolContext) -> Generator[AgentEvent, None, 
         messages.append(turn.to_message())
         for call in turn.tool_calls:
             yield AgentEvent(type="status", data={"text": status_text(call.name)})
-            result = run_tool(call, context)
+            with span(call.name, kind="tool", input=call.arguments) as step:
+                result = run_tool(call, context)
+                step.update(output=result.content)
             # Every call needs an answer with its id, or the API rejects the next request.
             messages.append({"role": "tool", "tool_call_id": call.id, "content": result.content})
             if result.pending:

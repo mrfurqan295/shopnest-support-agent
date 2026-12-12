@@ -9,6 +9,7 @@ import json
 import logging
 from collections.abc import AsyncIterator, Iterator
 from contextlib import asynccontextmanager
+from contextvars import copy_context
 from pathlib import Path
 from typing import Annotated, Any, Literal
 from uuid import UUID
@@ -19,7 +20,7 @@ from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
 from app.sessions import Session, SessionStore
-from support_agent import actions, db, embeddings
+from support_agent import actions, db, embeddings, observability
 from support_agent.agent.pipeline import respond
 from support_agent.guardrails.pii import RedactingFormatter, redact_cards
 from support_agent.retrieval import rerank
@@ -56,6 +57,7 @@ async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
     await run_in_threadpool(_warm_up)
     yield
     db.close_pool()
+    observability.flush()
 
 
 app = FastAPI(title="ShopNest support", lifespan=lifespan)
@@ -159,13 +161,19 @@ async def confirm(body: ConfirmBody, session: CurrentSession) -> ActionResult:
 
 def _event_stream(message: str, session: Session) -> Iterator[str]:
     turn = respond(message, customer_id=session.customer_id, history=session.history)
-    while True:
-        try:
-            event = next(turn)
-        except StopIteration as finished:
-            result = finished.value
-            break
-        yield _sse(event)
+    # The server runs every step of this generator in another thread with a copy of
+    # its context. One context for the whole turn keeps the trace together.
+    context = copy_context()
+    try:
+        while True:
+            try:
+                event = context.run(next, turn)
+            except StopIteration as finished:
+                result = finished.value
+                break
+            yield _sse(event)
+    finally:
+        context.run(turn.close)
     if result is not None and result.remember:
         # The model never saw the card number, so the history mustn't hold it either.
         session.remember("user", redact_cards(message))

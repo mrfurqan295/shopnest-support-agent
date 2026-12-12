@@ -22,7 +22,7 @@ import pytest
 from psycopg.conninfo import conninfo_to_dict, make_conninfo
 
 from data.seed.generate_data import Dataset, build_dataset, load
-from support_agent import config, db, embeddings, llm
+from support_agent import config, db, embeddings, llm, observability
 from support_agent.retrieval import rerank
 from support_agent.schemas import RetrievedChunk
 
@@ -62,6 +62,7 @@ def isolated_settings(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterat
 
     config.get_settings.cache_clear()
     llm.get_client.cache_clear()
+    observability.get_client.cache_clear()
     llm._REJECTED_PARAMS.clear()
     llm._WARNED_UNPRICED.clear()
     monkeypatch.setattr(llm, "time", _TimeWithoutSleeping())

@@ -18,6 +18,7 @@ from support_agent import db
 from support_agent.config import get_settings
 from support_agent.embeddings import embed_query
 from support_agent.guardrails.pii import redact
+from support_agent.observability import span
 from support_agent.schemas import Citation
 
 logger = logging.getLogger(__name__)
@@ -64,7 +65,13 @@ class CachedAnswer(BaseModel):
 
 def lookup(question: str, *, exact_only: bool = False) -> CachedAnswer | None:
     """A stored answer to the same question. A broken cache counts as a miss."""
-    normalized = _normalize(question)
+    with span("cache", input=question, metadata={"exact_only": exact_only}) as step:
+        found = _find(_normalize(question), exact_only=exact_only)
+        step.update(output="hit" if found else "miss")
+    return found
+
+
+def _find(normalized: str, *, exact_only: bool) -> CachedAnswer | None:
     try:
         params = {"question": normalized, "hours": EXPIRES_AFTER_HOURS}
         rows = db.fetch_all(_EXACT, params)

@@ -18,6 +18,7 @@ from support_agent.cache import CachedAnswer
 from support_agent.guardrails.injection import looks_like_injection
 from support_agent.guardrails.pii import redact_cards
 from support_agent.llm import BudgetExceededError, Message
+from support_agent.observability import span
 from support_agent.schemas import AgentEvent
 
 logger = logging.getLogger(__name__)
@@ -44,16 +45,16 @@ def respond(
 
     Returns the finished turn, or None after an error.
     """
-    try:
-        result = yield from _handle(redact_cards(message), customer_id, history)
-    except BudgetExceededError:
-        yield _error(BUDGET_TEXT)
-        return None
-    except Exception as exc:
-        # Only the type: messages can hold customer data, hosts or request bodies.
-        logger.error("A chat turn failed: %s", type(exc).__name__)
-        yield _error(ERROR_TEXT)
-        return None
+    with span("chat_turn", input=message) as step:
+        try:
+            result = yield from _handle(redact_cards(message), customer_id, history)
+        except Exception as exc:
+            step.fail(exc)
+            # Only the type: messages can hold customer data, hosts or request bodies.
+            logger.error("A chat turn failed: %s", type(exc).__name__)
+            yield _error(BUDGET_TEXT if isinstance(exc, BudgetExceededError) else ERROR_TEXT)
+            return None
+        step.update(output=result.text)
     yield AgentEvent(type="done")
     return result
 

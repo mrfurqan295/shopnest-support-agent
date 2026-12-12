@@ -27,6 +27,7 @@ from openai import (
 from pydantic import BaseModel, ValidationError
 
 from support_agent.config import REFERENCE_MODEL, get_price, get_settings
+from support_agent.observability import Step, end_generation, start_generation
 from support_agent.prompts import render_prompt
 from support_agent.schemas import AssistantTurn, ToolCall, Usage
 
@@ -247,6 +248,17 @@ def _build_params(
     return params
 
 
+def _traced_create(params: dict[str, Any], *, feature: str) -> tuple[Any, Step]:
+    """create() as a step in the trace. The caller ends the step when the reply is complete."""
+    step = start_generation(feature, model=str(params["model"]), messages=params["messages"])
+    try:
+        return _create(params, feature=feature), step
+    except Exception as exc:
+        step.fail(exc)
+        step.end()
+        raise
+
+
 def _create(params: dict[str, Any], *, feature: str) -> Any:
     """create() with retries, dropping optional params the provider refuses."""
     model = str(params["model"])
@@ -284,7 +296,7 @@ def chat(
         model=model, messages=messages, temperature=temperature, max_tokens=max_tokens
     )
     started = time.perf_counter()
-    response = _create(params, feature=feature)
+    response, step = _traced_create(params, feature=feature)
     latency_ms = int((time.perf_counter() - started) * 1000)
 
     text = (response.choices[0].message.content or "").strip()
@@ -297,6 +309,7 @@ def chat(
         completion_text=text,
     )
     log_usage(usage)
+    end_generation(step, usage, text)
     return text, usage
 
 
@@ -333,9 +346,10 @@ def stream_chat(
     started = time.perf_counter()
     # Retries cover only the request. Retrying once text has arrived would
     # repeat words the customer has already seen.
-    stream = _create(params, feature=feature)
+    stream, step = _traced_create(params, feature=feature)
     return _consume_stream(
         stream,
+        step,
         model=model,
         feature=feature,
         started=started,
@@ -345,6 +359,7 @@ def stream_chat(
 
 def _consume_stream(
     stream: Any,
+    step: Step,
     *,
     model: str,
     feature: str,
@@ -356,17 +371,22 @@ def _consume_stream(
     calls: dict[int, ToolCall] = {}
     finish_reason: str | None = None
     raw_usage: Any = None
-    for chunk in stream:
-        if getattr(chunk, "usage", None):
-            raw_usage = chunk.usage
-        for choice in chunk.choices or []:
-            finish_reason = getattr(choice, "finish_reason", None) or finish_reason
-            for part in getattr(choice.delta, "tool_calls", None) or []:
-                _add_tool_call_part(calls, part)
-            piece = getattr(choice.delta, "content", None)
-            if piece:
-                pieces.append(piece)
-                yield piece
+    try:
+        for chunk in stream:
+            if getattr(chunk, "usage", None):
+                raw_usage = chunk.usage
+            for choice in chunk.choices or []:
+                finish_reason = getattr(choice, "finish_reason", None) or finish_reason
+                for part in getattr(choice.delta, "tool_calls", None) or []:
+                    _add_tool_call_part(calls, part)
+                piece = getattr(choice.delta, "content", None)
+                if piece:
+                    pieces.append(piece)
+                    yield piece
+    except BaseException as exc:  # GeneratorExit too: the customer closed the page
+        step.fail(exc)
+        step.end()
+        raise
 
     latency_ms = int((time.perf_counter() - started) * 1000)
     text = "".join(pieces)
@@ -380,7 +400,9 @@ def _consume_stream(
         completion_text=text + "".join(call.name + call.arguments for call in tool_calls),
     )
     log_usage(usage)
-    return AssistantTurn(text=text, tool_calls=tool_calls, finish_reason=finish_reason, usage=usage)
+    turn = AssistantTurn(text=text, tool_calls=tool_calls, finish_reason=finish_reason, usage=usage)
+    end_generation(step, usage, turn.to_message())
+    return turn
 
 
 def _add_tool_call_part(calls: dict[int, ToolCall], part: Any) -> None:
@@ -450,7 +472,7 @@ def generate_structured[T: BaseModel](
             response_format={"type": "json_object"},
         )
         started = time.perf_counter()
-        response = _create(params, feature=feature)
+        response, step = _traced_create(params, feature=feature)
         latency_ms = int((time.perf_counter() - started) * 1000)
 
         text = (response.choices[0].message.content or "").strip()
@@ -463,6 +485,7 @@ def generate_structured[T: BaseModel](
             completion_text=text,
         )
         log_usage(usage)
+        end_generation(step, usage, text)
 
         try:
             return schema.model_validate_json(_strip_code_fence(text)), usage
