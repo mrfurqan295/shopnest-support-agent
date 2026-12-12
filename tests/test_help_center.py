@@ -10,6 +10,7 @@ import pytest
 from bs4 import BeautifulSoup
 
 from data.help_center.make_pdfs import PAGES, build_pdf
+from support_agent.guardrails import policy
 
 HELP_DIR = Path(__file__).parent.parent / "data" / "help_center"
 FILES = sorted(p for p in HELP_DIR.iterdir() if p.suffix in {".md", ".html", ".pdf"})
@@ -38,18 +39,22 @@ def test_there_are_twenty_pages_in_three_formats() -> None:
 @pytest.mark.parametrize(
     ("page", "statement"),
     [
-        ("refund-policy", "within 30 days of delivery"),
-        ("refund-policy", "15 days of delivery"),
+        ("refund-policy", f"within {policy.REFUND_WINDOW_DAYS} days of delivery"),
+        ("refund-policy", f"{policy.ELECTRONICS_WINDOW_DAYS} days of delivery"),
         ("refund-policy", "one refund"),
         ("refund-policy", "never refund more than you paid"),
-        ("refund-policy", "Refunds of more than $200 are checked by a member of our team"),
-        ("electronics-returns", "15 days of delivery"),
+        (
+            "refund-policy",
+            f"Refunds of more than ${policy.APPROVAL_ABOVE:.0f} are checked by a member",
+        ),
+        ("electronics-returns", f"{policy.ELECTRONICS_WINDOW_DAYS} days of delivery"),
         ("final-sale", "can't be refunded"),
         ("cancel-order", "hasn't shipped yet for a full refund"),
-        ("late-or-lost-packages", "no tracking update for 10 days or more"),
+        ("late-or-lost-packages", f"no tracking update for {policy.LOST_AFTER_DAYS} days or more"),
     ],
 )
 def test_each_business_rule_is_stated(page: str, statement: str) -> None:
+    """The numbers come from policy.py, so the pages and the code can't drift apart."""
     assert statement in TEXTS[page]
 
 

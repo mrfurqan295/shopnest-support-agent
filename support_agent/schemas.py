@@ -2,8 +2,9 @@
 
 from __future__ import annotations
 
-from datetime import datetime
-from typing import Any
+from datetime import date, datetime
+from decimal import Decimal
+from typing import Any, Literal
 
 from pydantic import BaseModel
 
@@ -103,3 +104,47 @@ class RetrievedChunk(BaseModel):
     @property
     def key(self) -> str:
         return f"{self.doc}#{self.section_title}"
+
+
+class OrderLine(BaseModel):
+    """One product in an order."""
+
+    name: str
+    category: str
+    quantity: int
+    unit_price: Decimal
+    final_sale: bool
+
+    @property
+    def total(self) -> Decimal:
+        return self.unit_price * self.quantity
+
+
+class OrderDetails(BaseModel):
+    """One order with everything the refund rules need."""
+
+    id: int
+    status: str
+    placed_on: date
+    shipping_fee: Decimal
+    total_paid: Decimal
+    # Typed by the customer. Shown to the model as untrusted text, ignored by the rules.
+    note: str | None
+    items: list[OrderLine]
+    shipped_on: date | None
+    expected_on: date | None
+    delivered_on: date | None
+    last_update_on: date | None
+
+
+class PolicyDecision(BaseModel):
+    """What the store's rules say about one refund request."""
+
+    outcome: Literal["allow", "deny", "needs_human"]
+    # Short name of the rule that decided, for tests and logs.
+    code: str
+    # A full sentence the customer may read.
+    reason: str
+    amount: Decimal | None = None
+    # True when nothing has shipped yet, so the refund also cancels the order.
+    cancels_order: bool = False
