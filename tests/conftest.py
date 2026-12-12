@@ -23,6 +23,7 @@ from psycopg.conninfo import conninfo_to_dict, make_conninfo
 
 from data.seed.generate_data import Dataset, build_dataset, load
 from support_agent import config, db, embeddings, llm
+from support_agent.retrieval import rerank
 from support_agent.schemas import RetrievedChunk
 
 TEST_DATABASE_URL = os.environ.get(
@@ -42,6 +43,11 @@ class _TimeWithoutSleeping:
         return getattr(time, name)
 
 
+def _no_real_model(*_args: Any, **_kwargs: Any) -> None:
+    # pytest.fail isn't an Exception, so code that survives errors can't hide it.
+    pytest.fail("A test tried to load a real model. Use the fake_embeddings fixture.")
+
+
 @pytest.fixture(autouse=True)
 def isolated_settings(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[None]:
     """A throwaway data dir and known settings; the developer's .env is never read."""
@@ -59,6 +65,9 @@ def isolated_settings(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterat
     llm._REJECTED_PARAMS.clear()
     llm._WARNED_UNPRICED.clear()
     monkeypatch.setattr(llm, "time", _TimeWithoutSleeping())
+    for module, name in ((embeddings, "TextEmbedding"), (rerank, "TextCrossEncoder")):
+        module.get_model.cache_clear()
+        monkeypatch.setattr(module, name, _no_real_model)
     yield
     config.get_settings.cache_clear()
 
@@ -228,6 +237,12 @@ def shop(database: None, dataset: Dataset) -> Dataset:
     if not _reset(dataset):
         load(dataset)
     return dataset
+
+
+@pytest.fixture
+def empty_cache(database: None) -> None:
+    with db.transaction() as conn:
+        conn.execute("DELETE FROM answer_cache")
 
 
 def _reset(dataset: Dataset) -> bool:

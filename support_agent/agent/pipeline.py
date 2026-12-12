@@ -9,11 +9,12 @@ from __future__ import annotations
 import logging
 from collections.abc import Generator, Sequence
 
-from support_agent import db
+from support_agent import cache, db
 from support_agent.agent.handoff import prepare_ticket
 from support_agent.agent.loop import TurnResult, run_turn
 from support_agent.agent.router import route
 from support_agent.agent.tools import ToolContext
+from support_agent.cache import CachedAnswer
 from support_agent.guardrails.injection import looks_like_injection
 from support_agent.guardrails.pii import redact_cards
 from support_agent.llm import BudgetExceededError, Message
@@ -62,6 +63,10 @@ def _handle(
 ) -> Generator[AgentEvent, None, TurnResult]:
     if looks_like_injection(message):
         return (yield from _refuse(INJECTION_TEXT))
+    # A follow-up means something else in every conversation, so only first messages
+    # are cached. A question stored word for word has already passed the router.
+    if not history and (known := cache.lookup(message, exact_only=True)):
+        return (yield from _replay(known))
     decision = route(message, history)
     if decision.is_injection:
         return (yield from _refuse(INJECTION_TEXT))
@@ -72,8 +77,21 @@ def _handle(
     if decision.is_off_topic:
         return (yield from _refuse(OFF_TOPIC_TEXT))
 
+    cacheable = decision.intent == "policy" and not history
+    if cacheable and (known := cache.lookup(message)):
+        return (yield from _replay(known))
     context = ToolContext(customer_id=customer_id, today=db.store_today(), history=list(history))
-    return (yield from run_turn(message, context))
+    result = yield from run_turn(message, context)
+    if cacheable and result.citations and not context.used_customer_data:
+        cache.store(message, result.text, result.citations)
+    return result
+
+
+def _replay(known: CachedAnswer) -> Generator[AgentEvent, None, TurnResult]:
+    yield AgentEvent(type="token", data={"text": known.answer})
+    for citation in known.citations:
+        yield AgentEvent(type="citation", data=citation.model_dump())
+    return TurnResult(known.answer, known.citations)
 
 
 def _refuse(text: str) -> Generator[AgentEvent, None, TurnResult]:
