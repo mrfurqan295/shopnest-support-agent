@@ -7,6 +7,13 @@ openai>=3.68,<4
 pydantic>=2.14,<3
 pydantic-settings>=2.16,<3
 
+# Database
+psycopg[binary,pool]>=3.3.10,<4
+pgvector>=0.5.1,<0.6
+
+# Local embedding and reranking models (ONNX, no PyTorch)
+fastembed>=0.9.1,<0.10
+
 # Help-center pages: HTML and PDF tables
 beautifulsoup4>=4.15,<5
 pdfplumber>=0.11.11,<0.12

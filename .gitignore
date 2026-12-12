@@ -16,3 +16,6 @@ data/usage_log.jsonl
 .idea/
 Thumbs.db
 .DS_Store
+
+# Downloaded models
+data/models/

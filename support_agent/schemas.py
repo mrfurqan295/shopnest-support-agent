@@ -58,3 +58,48 @@ class AssistantTurn(BaseModel):
                 for call in self.tool_calls
             ]
         return message
+
+
+class Section(BaseModel):
+    """One headed part of a help page."""
+
+    doc: str
+    doc_title: str
+    title: str
+    category: str
+    url: str
+    text: str
+
+    @property
+    def key(self) -> str:
+        """The name the eval files use for this section."""
+        return f"{self.doc}#{self.title}"
+
+
+class Chunk(BaseModel):
+    """A piece of one section, small enough for the embedding model to read whole."""
+
+    doc: str
+    section_title: str
+    category: str
+    url: str
+    # Order within the document.
+    position: int
+    # Starts with "page title > section title", which helps both kinds of search.
+    text: str
+
+
+class RetrievedChunk(BaseModel):
+    """A chunk found by a search. `score` is only comparable within one search step."""
+
+    id: int
+    doc: str
+    section_title: str
+    category: str
+    url: str
+    text: str
+    score: float
+
+    @property
+    def key(self) -> str:
+        return f"{self.doc}#{self.section_title}"

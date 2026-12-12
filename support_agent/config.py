@@ -55,6 +55,9 @@ class Settings(BaseSettings):
     embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"
     rerank_model: str = "Xenova/ms-marco-MiniLM-L-6-v2"
     retrieval_mode: RetrievalMode = "hybrid_rerank_rewrite"
+    # The embedding model reads 256 tokens and ignores the rest without an error.
+    chunk_size_tokens: int = Field(default=220, ge=50, le=256)
+    chunk_overlap_tokens: int = Field(default=35, ge=0)
     candidates_per_retriever: int = Field(default=20, ge=1)
     top_k: int = Field(default=4, ge=1)
     min_rerank_score: float = 0.0
@@ -72,6 +75,10 @@ class Settings(BaseSettings):
     @property
     def usage_log_path(self) -> Path:
         return self.data_dir / "usage_log.jsonl"
+
+    @property
+    def model_cache_dir(self) -> Path:
+        return self.data_dir / "models"
 
     @property
     def judge_model_name(self) -> str:
