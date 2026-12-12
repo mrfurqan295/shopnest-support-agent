@@ -1,0 +1,48 @@
+#!/bin/sh
+# Block any commit whose staged content looks like a real API key.
+#
+# .gitignore protects .env, but not a key pasted into a file that is meant to
+# be committed, such as .env.example.
+#
+# Enable it in a fresh clone:
+#   git config core.hooksPath .githooks
+#
+# False positive? Commit once with:  git commit --no-verify
+
+set -eu
+
+# Key shapes for the providers this project can use, plus GitHub tokens.
+PATTERN='sk-[A-Za-z0-9_-]{20,}|sk-or-v1-[A-Za-z0-9]{20,}|AIza[A-Za-z0-9_-]{30,}|gsk_[A-Za-z0-9]{20,}|gh[pousr]_[A-Za-z0-9]{16,}'
+
+# Read the staged blob (":file"), not the working tree: the two can differ, and
+# it is the staged version that would actually be committed.
+matches=$(
+    git diff --cached --name-only --diff-filter=ACM | while IFS= read -r file; do
+        if git show ":$file" 2>/dev/null | grep -Eq "$PATTERN"; then
+            printf '%s\n' "$file"
+        fi
+    done
+)
+
+if [ -n "$matches" ]; then
+    echo "" >&2
+    echo "COMMIT BLOCKED: these staged files look like they contain an API key:" >&2
+    echo "$matches" | sed 's/^/  - /' >&2
+    cat >&2 <<'MSG'
+
+Secrets belong in .env, which is gitignored. .env.example and every other
+tracked file must only ever hold placeholders.
+
+Fix it, then commit again:
+  1. Move the real value into .env
+  2. Put a placeholder back in the tracked file
+  3. git add <file>
+
+If the key is already in a commit, the value must be treated as leaked:
+revoke it at the provider and issue a new one. Rewriting history is not
+enough, because the old objects can already have been copied.
+MSG
+    exit 1
+fi
+
+exit 0

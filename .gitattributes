@@ -1,0 +1,8 @@
+# PDFs store byte offsets to their own objects, so line-ending conversion
+# corrupts them.
+*.pdf binary
+*.png binary
+*.gif binary
+
+# Git hooks need LF to run under sh.
+.githooks/* text eol=lf

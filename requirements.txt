@@ -1,0 +1,12 @@
+# Python 3.12. Lower bounds are the versions this was built and tested on.
+
+# LLM: any OpenAI-compatible provider, chosen in .env
+openai>=3.68,<4
+
+# Settings and validation
+pydantic>=2.14,<3
+pydantic-settings>=2.16,<3
+
+# Tests and lint
+pytest>=9.2,<10
+ruff>=0.17
