@@ -136,6 +136,8 @@ class OrderDetails(BaseModel):
     expected_on: date | None
     delivered_on: date | None
     last_update_on: date | None
+    refund_amount: Decimal | None = None
+    refunded_on: date | None = None
 
 
 class PolicyDecision(BaseModel):

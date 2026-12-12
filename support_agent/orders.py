@@ -13,9 +13,11 @@ _ORDER = """
 SELECT o.id, o.status, o.placed_on, o.shipping_fee, o.total_paid, o.note,
        s.shipped_on, s.expected_on, s.delivered_on,
        (SELECT max(e.happened_at)::date FROM tracking_events e WHERE e.shipment_id = s.id)
-           AS last_update_on
+           AS last_update_on,
+       r.amount AS refund_amount, r.created_on AS refunded_on
 FROM orders o
 LEFT JOIN shipments s ON s.order_id = o.id
+LEFT JOIN refunds r ON r.order_id = o.id
 WHERE o.id = %s AND o.customer_id = %s
 """
 

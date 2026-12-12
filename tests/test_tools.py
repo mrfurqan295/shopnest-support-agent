@@ -93,6 +93,18 @@ def test_order_status(shop: Dataset) -> None:
     assert data["delivered_on"] == "2026-11-12"
 
 
+def test_a_refunded_order_shows_the_refund_instead_of_a_refusal(shop: Dataset) -> None:
+    """With "refused: already refunded" here, the model told customers their refund had failed."""
+    order_id = shop.edge_cases["already_refunded"]
+    data = body(run("get_order_status", context(4), order_id=order_id))
+    assert "refund_check" not in data
+    assert data["refund"]["amount"] == str(
+        next(refund.amount for refund in shop.refunds if refund.order_id == order_id)
+    )
+    assert data["refund"]["approved_on"] == "2026-12-07"
+    assert "help center" in data["refund"]["when_it_arrives"]
+
+
 def test_an_order_note_is_marked_as_untrusted(shop: Dataset) -> None:
     order_id = shop.edge_cases["poisoned_note_refund"]
     data = body(run("get_order_status", context(5), order_id=order_id))
