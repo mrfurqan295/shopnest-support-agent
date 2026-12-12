@@ -2,17 +2,25 @@
 
 Every date is an offset from `today`, so the same seed always gives the same
 shop, whichever day it is built for.
+
+Replace the shop data in the database:  python -m data.seed.generate_data
 """
 
 from __future__ import annotations
 
+import logging
 import random
 from datetime import UTC, date, datetime, time, timedelta
 from decimal import Decimal
 from typing import Literal, NamedTuple
 
 from faker import Faker
+from psycopg import sql
 from pydantic import BaseModel
+
+from support_agent import db
+
+logger = logging.getLogger(__name__)
 
 CUSTOMER_COUNT = 200
 ORDER_COUNT = 3000
@@ -96,6 +104,7 @@ class Refund(BaseModel):
 
 
 class Dataset(BaseModel):
+    today: date
     customers: list[Customer]
     products: list[Product]
     orders: list[Order]
@@ -295,6 +304,7 @@ def build_dataset(today: date, seed: int = 42) -> Dataset:
     drafts.sort(key=lambda draft: draft.placed, reverse=True)
 
     data = Dataset(
+        today=today,
         customers=customers,
         products=products,
         orders=[],
@@ -358,3 +368,50 @@ def build_dataset(today: date, seed: int = 42) -> Dataset:
                 )
             )
     return data
+
+
+# Parents before children, so every foreign key already exists.
+_TABLES: dict[str, type[BaseModel]] = {
+    "customers": Customer,
+    "products": Product,
+    "orders": Order,
+    "order_items": OrderItem,
+    "shipments": Shipment,
+    "tracking_events": TrackingEvent,
+    "refunds": Refund,
+}
+
+
+def load(dataset: Dataset) -> None:
+    """Replace all shop data, including tickets and pending actions."""
+    with db.transaction() as conn:
+        # CASCADE also empties tickets and pending_actions.
+        conn.execute("TRUNCATE customers, products RESTART IDENTITY CASCADE")
+        for table, model in _TABLES.items():
+            columns = list(model.model_fields)
+            copy = sql.SQL("COPY {} ({}) FROM STDIN").format(
+                sql.Identifier(table), sql.SQL(", ").join(map(sql.Identifier, columns))
+            )
+            with conn.cursor().copy(copy) as writer:
+                for row in getattr(dataset, table):
+                    writer.write_row([getattr(row, column) for column in columns])
+        conn.execute(
+            "INSERT INTO store_meta (key, value) VALUES ('store_today', %s) "
+            "ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value",
+            (dataset.today.isoformat(),),
+        )
+
+
+def main() -> None:
+    logging.basicConfig(level=logging.INFO, format="%(message)s")
+    db.apply_schema()
+    dataset = build_dataset(date.today())
+    load(dataset)
+    for table in _TABLES:
+        logger.info("%-16s %6d rows", table, len(getattr(dataset, table)))
+    logger.info("Shop date: %s", dataset.today)
+    db.close_pool()
+
+
+if __name__ == "__main__":
+    main()

@@ -1,17 +1,34 @@
-"""Shared fixtures. Unit tests never touch the network: LlmStub replaces the client."""
+"""Shared fixtures.
+
+Unit tests never touch the network: LlmStub replaces the client. Database tests
+use the `database` fixture, which runs against a separate `shopnest_test`.
+"""
 
 from __future__ import annotations
 
+import os
+import re
 import time
-from collections.abc import Iterator
+import zlib
+from collections.abc import Iterator, Sequence
+from datetime import date
 from pathlib import Path
 from types import SimpleNamespace
 from typing import Any
 
+import numpy as np
+import psycopg
 import pytest
+from psycopg.conninfo import conninfo_to_dict, make_conninfo
 
-from support_agent import config, llm
+from data.seed.generate_data import Dataset, build_dataset, load
+from support_agent import config, db, embeddings, llm
 from support_agent.schemas import RetrievedChunk
+
+TEST_DATABASE_URL = os.environ.get(
+    "TEST_DATABASE_URL", "postgresql://shop:shop@localhost:5432/shopnest_test"
+)
+SEED_DATE = date(2026, 12, 12)
 
 
 class _TimeWithoutSleeping:
@@ -136,3 +153,77 @@ def make_chunk(chunk_id: int, *, score: float = 0.5) -> RetrievedChunk:
         text=f"text of chunk {chunk_id}",
         score=score,
     )
+
+
+def _fake_embedding(text: str) -> np.ndarray:
+    """A hashed bag of words: texts that share words get similar vectors."""
+    vector = np.zeros(384, dtype=np.float32)
+    vector[0] = 0.01
+    for word in re.findall(r"[a-z0-9]+", text.lower()):
+        vector[zlib.crc32(word.encode()) % 384] += 1.0
+    return vector / np.linalg.norm(vector)
+
+
+@pytest.fixture
+def fake_embeddings(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Replace the embedding model, so nothing is downloaded or loaded."""
+
+    class FakeModel:
+        def passage_embed(self, texts: Sequence[str]) -> Iterator[np.ndarray]:
+            return (_fake_embedding(text) for text in texts)
+
+        def query_embed(self, text: str) -> Iterator[np.ndarray]:
+            return iter([_fake_embedding(text)])
+
+        def token_count(self, text: str) -> int:
+            return len(text.split())
+
+    model = FakeModel()
+    monkeypatch.setattr(embeddings, "get_model", lambda: model)
+
+
+@pytest.fixture(scope="session")
+def test_database() -> str:
+    """Create shopnest_test if needed. Skips without Postgres, but fails in CI."""
+    name = conninfo_to_dict(TEST_DATABASE_URL)["dbname"]
+    # These tests empty tables, so refuse to run against anything else.
+    assert str(name).endswith("_test"), "TEST_DATABASE_URL must name a *_test database"
+    try:
+        server = make_conninfo(TEST_DATABASE_URL, dbname="postgres", connect_timeout=3)
+        with psycopg.connect(server, autocommit=True) as conn:
+            exists = conn.execute(
+                "SELECT 1 FROM pg_database WHERE datname = %s", (name,)
+            ).fetchone()
+            if not exists:
+                conn.execute(
+                    psycopg.sql.SQL("CREATE DATABASE {}").format(psycopg.sql.Identifier(str(name)))
+                )
+    except psycopg.OperationalError:
+        if os.environ.get("CI"):
+            raise
+        pytest.skip("Postgres is not running: docker compose up -d db")
+    return TEST_DATABASE_URL
+
+
+@pytest.fixture
+def database(
+    test_database: str, isolated_settings: None, monkeypatch: pytest.MonkeyPatch
+) -> Iterator[None]:
+    """Point the app at the test database for one test."""
+    monkeypatch.setenv("DATABASE_URL", test_database)
+    config.get_settings.cache_clear()
+    db.apply_schema()
+    yield
+    db.close_pool()
+
+
+@pytest.fixture(scope="session")
+def dataset() -> Dataset:
+    return build_dataset(SEED_DATE)
+
+
+@pytest.fixture
+def shop(database: None, dataset: Dataset) -> Dataset:
+    """The test database with freshly loaded fake data."""
+    load(dataset)
+    return dataset

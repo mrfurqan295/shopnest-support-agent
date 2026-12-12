@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import date, timedelta
+from datetime import timedelta
 from decimal import Decimal
 from pathlib import Path
 
@@ -17,14 +17,10 @@ from data.seed.generate_data import (
     Shipment,
     build_dataset,
 )
+from tests.conftest import SEED_DATE
 
-TODAY = date(2026, 12, 12)
+TODAY = SEED_DATE
 SHIPPING_PAGE = Path(__file__).parent.parent / "data" / "help_center" / "shipping-options.md"
-
-
-@pytest.fixture(scope="module")
-def dataset() -> Dataset:
-    return build_dataset(TODAY)
 
 
 def _order(dataset: Dataset, case: str) -> Order:
