@@ -1,0 +1,25 @@
+"""Eval cases read from evals/datasets/."""
+
+from __future__ import annotations
+
+from pathlib import Path
+from typing import Literal
+
+from pydantic import BaseModel
+
+DATASETS = Path(__file__).parent / "datasets"
+
+
+class RagCase(BaseModel):
+    id: str
+    kind: Literal["direct", "paraphrase", "typo", "table", "follow_up", "not_covered"]
+    question: str
+    history: list[dict[str, str]] = []
+    # Any one of these counts as a hit. Empty when the help center has no answer.
+    expected_sections: list[str]
+    expected_answer: str
+
+
+def load_rag_cases(path: Path = DATASETS / "rag.jsonl") -> list[RagCase]:
+    lines = path.read_text(encoding="utf-8").splitlines()
+    return [RagCase.model_validate_json(line) for line in lines if line.strip()]
