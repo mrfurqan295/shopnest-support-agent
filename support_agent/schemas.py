@@ -4,9 +4,10 @@ from __future__ import annotations
 
 from datetime import date, datetime
 from decimal import Decimal
-from typing import Any, Literal
+from typing import Annotated, Any, Literal
+from uuid import UUID
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 
 class Usage(BaseModel):
@@ -148,3 +149,66 @@ class PolicyDecision(BaseModel):
     amount: Decimal | None = None
     # True when nothing has shipped yet, so the refund also cancels the order.
     cancels_order: bool = False
+
+
+class OrderSummary(BaseModel):
+    """One line in a list of orders."""
+
+    id: int
+    status: str
+    placed_on: date
+    total_paid: Decimal
+    items: list[str]
+
+
+class TrackingUpdate(BaseModel):
+    happened_at: datetime
+    location: str
+    description: str
+
+
+class Tracking(BaseModel):
+    """Where a package is. Without a carrier, the order hasn't shipped yet."""
+
+    order_id: int
+    status: str
+    carrier: str | None
+    tracking_number: str | None
+    shipped_on: date | None
+    expected_on: date | None
+    delivered_on: date | None
+    events: list[TrackingUpdate]
+
+
+class RefundPayload(BaseModel):
+    kind: Literal["refund"] = "refund"
+    order_id: int
+    amount: Decimal
+    reason: str
+    cancels_order: bool = False
+
+
+class TicketPayload(BaseModel):
+    kind: Literal["ticket"] = "ticket"
+    order_id: int | None = None
+    reason: str
+    summary: str
+
+
+Payload = Annotated[RefundPayload | TicketPayload, Field(discriminator="kind")]
+
+
+class PendingAction(BaseModel):
+    """A change that is waiting for the customer's click."""
+
+    id: UUID
+    kind: Literal["refund", "ticket"]
+    # What the Confirm button is about, in one line.
+    summary: str
+
+
+class ActionResult(BaseModel):
+    """What happened after a click on Confirm or Cancel."""
+
+    status: Literal["done", "cancelled", "not_found", "not_pending", "expired", "refused"]
+    message: str
