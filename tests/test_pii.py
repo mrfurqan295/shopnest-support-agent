@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import time
 
 import pytest
 
@@ -59,6 +60,25 @@ def test_only_cards_are_removed_from_what_the_model_reads() -> None:
     """The customer may give an email address on purpose, but never needs to give a card."""
     text = "Card 4111 1111 1111 1111, mail jane@example.com"
     assert redact_cards(text) == "Card [card], mail jane@example.com"
+
+
+@pytest.mark.parametrize("separator", [".", "/", "  ", " - ", "\u00a0", "\u2013"])
+def test_a_card_is_found_whatever_separates_its_digits(separator: str) -> None:
+    card = separator.join(["4111", "1111", "1111", "1111"])
+    assert redact_cards(f"My card is {card}, thanks") == "My card is [card], thanks"
+
+
+def test_numbers_on_separate_lines_are_not_one_card() -> None:
+    text = "4111\n1111\n1111\n1111"
+    assert redact_cards(text) == text
+
+
+@pytest.mark.parametrize("piece", ["a", "a.", "1 ", "1 Aa ", "a@", "+1 "])
+def test_long_text_is_redacted_quickly(piece: str) -> None:
+    """A message full of one letter took the email pattern seconds, at every traced step."""
+    started = time.perf_counter()
+    redact(piece * (20_000 // len(piece)))
+    assert time.perf_counter() - started < 0.5
 
 
 def test_log_lines_and_tracebacks_are_redacted() -> None:

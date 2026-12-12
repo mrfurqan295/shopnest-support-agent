@@ -9,8 +9,11 @@ from __future__ import annotations
 import logging
 import re
 
-_EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
-_CARD = re.compile(r"(?<![\w-])\d(?:[ -]?\d){12,18}(?![\w-])")
+# The lookbehind starts the search once per word. Without it, one very long word takes seconds.
+_EMAIL = re.compile(r"(?<![\w.+-])[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
+# Up to three separators between digits: spaces, dots, slashes and every kind of dash.
+_GAP = r"[ \t\u00a0\u202f./\u2010-\u2015-]{0,3}"
+_CARD = re.compile(rf"(?<![\w-])\d(?:{_GAP}\d){{12,18}}(?![\w-])")
 _PHONE = re.compile(
     r"(?<![\w-])(?:"
     r"\+\d{1,3}[ .-]?\(?\d{1,4}\)?(?:[ .-]?\d{2,4}){2,3}"  # +92 300 1234567
