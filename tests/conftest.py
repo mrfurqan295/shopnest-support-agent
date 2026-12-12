@@ -11,6 +11,7 @@ from typing import Any
 import pytest
 
 from support_agent import config, llm
+from support_agent.schemas import RetrievedChunk
 
 
 class _TimeWithoutSleeping:
@@ -123,3 +124,15 @@ class LlmStub:
 @pytest.fixture
 def stub(monkeypatch: pytest.MonkeyPatch) -> LlmStub:
     return LlmStub(monkeypatch)
+
+
+def make_chunk(chunk_id: int, *, score: float = 0.5) -> RetrievedChunk:
+    return RetrievedChunk(
+        id=chunk_id,
+        doc=f"doc-{chunk_id}",
+        section_title="Section",
+        category="returns",
+        url=f"/help/doc-{chunk_id}",
+        text=f"text of chunk {chunk_id}",
+        score=score,
+    )
