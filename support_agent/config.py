@@ -59,8 +59,12 @@ class Settings(BaseSettings):
     chunk_size_tokens: int = Field(default=220, ge=50, le=256)
     chunk_overlap_tokens: int = Field(default=35, ge=0)
     candidates_per_retriever: int = Field(default=20, ge=1)
+    # Reranking 20 instead of 10 took three times as long and found no more answers.
+    rerank_candidates: int = Field(default=10, ge=1)
     top_k: int = Field(default=4, ge=1)
-    min_rerank_score: float = 0.0
+    # Keeps everything. In the eval, correct and unrelated chunks both score down to
+    # about -11, so no cut-off separates them.
+    min_rerank_score: float = -12.0
 
     max_agent_steps: int = Field(default=6, ge=1)
     cache_similarity: float = Field(default=0.95, ge=0.0, le=1.0)
@@ -86,11 +90,12 @@ class Settings(BaseSettings):
 
     @model_validator(mode="after")
     def _check_candidates(self) -> Settings:
-        if self.candidates_per_retriever < self.top_k:
-            raise ValueError(
-                "CANDIDATES_PER_RETRIEVER must be at least TOP_K, "
-                f"got {self.candidates_per_retriever} < {self.top_k}"
-            )
+        for name in ("candidates_per_retriever", "rerank_candidates"):
+            value = getattr(self, name)
+            if value < self.top_k:
+                raise ValueError(
+                    f"{name.upper()} must be at least TOP_K, got {value} < {self.top_k}"
+                )
         return self
 
 

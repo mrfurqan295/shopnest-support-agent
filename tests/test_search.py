@@ -82,10 +82,10 @@ def test_the_rewritten_query_is_used_everywhere(steps: Steps) -> None:
         assert steps.args[step]["query"] == "rewritten: What about shoes?"
 
 
-def test_fusion_gets_more_candidates_than_it_returns(steps: Steps) -> None:
+def test_fusion_gets_more_candidates_than_the_reranker_reads(steps: Steps) -> None:
     search("shoes", mode="hybrid_rerank")
     assert steps.args["vector"]["limit"] == 20
-    assert steps.args["rerank"]["count"] == 20
+    assert steps.args["rerank"]["count"] == 10
 
 
 def test_the_category_filter_reaches_both_searches(steps: Steps) -> None:
@@ -100,6 +100,15 @@ def test_chunks_below_the_minimum_rerank_score_are_dropped(
     monkeypatch.setenv("MIN_RERANK_SCORE", "-3")
     get_settings.cache_clear()
     assert [chunk.score for chunk in search("shoes", mode="hybrid_rerank")] == [5.0, 1.0, -2.0]
+
+
+def test_a_correct_but_low_score_is_kept_by_default(
+    steps: Steps, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The lowest correct answer in the eval scored -11.3."""
+    monkeypatch.delenv("MIN_RERANK_SCORE")
+    get_settings.cache_clear()
+    assert len(search("shoes", mode="hybrid_rerank")) == 4
 
 
 def test_a_blank_query_finds_nothing(steps: Steps) -> None:

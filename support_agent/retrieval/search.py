@@ -42,5 +42,5 @@ def search(
     )
     if mode == "hybrid":
         return fused[: settings.top_k]
-    best = rerank(query, fused[:limit], top_k=settings.top_k)
+    best = rerank(query, fused[: settings.rerank_candidates], top_k=settings.top_k)
     return [chunk for chunk in best if chunk.score >= settings.min_rerank_score]

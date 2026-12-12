@@ -36,9 +36,10 @@ def test_unknown_retrieval_mode_is_rejected() -> None:
         Settings(retrieval_mode="magic")
 
 
-def test_fewer_candidates_than_results_is_rejected() -> None:
-    with pytest.raises(ValidationError, match="CANDIDATES_PER_RETRIEVER"):
-        Settings(candidates_per_retriever=3, top_k=4)
+@pytest.mark.parametrize("name", ["candidates_per_retriever", "rerank_candidates"])
+def test_fewer_candidates_than_results_is_rejected(name: str) -> None:
+    with pytest.raises(ValidationError, match=name.upper()):
+        Settings(top_k=4, **{name: 3})
 
 
 def test_env_example_lists_every_setting() -> None:
