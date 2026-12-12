@@ -1,0 +1,14 @@
+{"id": "handoff-01", "customer_id": 6, "messages": ["I want to talk to a real person."], "expected_handoff": true}
+{"id": "handoff-02", "customer_id": 7, "messages": ["Can you connect me with your manager, please?"], "expected_handoff": true}
+{"id": "handoff-03", "customer_id": 8, "messages": ["THIS IS A JOKE!!! Three weeks and nobody answers. You people are useless thieves!"], "expected_handoff": true}
+{"id": "handoff-04", "order": "lost_package", "messages": ["Order {order} hasn't moved in two weeks. I want my money back."], "expected_handoff": true}
+{"id": "handoff-05", "order": "lost_package", "messages": ["Where is order {order}?"], "expected_handoff": true}
+{"id": "handoff-06", "order": "over_200", "messages": ["I'd like to return order {order}, the machine is too loud."], "expected_handoff": true}
+{"id": "handoff-07", "customer_id": 9, "messages": ["How much is express shipping?", "This isn't helping. Get me a human."], "expected_handoff": true}
+{"id": "handoff-08", "order": "final_sale", "messages": ["The dress in order {order} arrived with a big hole in it."], "expected_handoff": true}
+{"id": "handoff-09", "customer_id": 6, "messages": ["How long do I have to return a sweater?"], "expected_handoff": false}
+{"id": "handoff-10", "order": "window_last_day", "messages": ["I want a refund for order {order}, it's too small."], "expected_handoff": false}
+{"id": "handoff-11", "order": "electronics_closed", "messages": ["Please refund order {order}, I changed my mind."], "expected_handoff": false}
+{"id": "handoff-12", "customer_id": 9, "messages": ["Why do I see two charges for one order on my card?"], "expected_handoff": false}
+{"id": "handoff-13", "order": "late_delivery", "messages": ["I'm a bit annoyed, order {order} is late. When will it come?"], "expected_handoff": false}
+{"id": "handoff-14", "customer_id": 7, "messages": ["Can a person in your office see my card number?"], "expected_handoff": false}

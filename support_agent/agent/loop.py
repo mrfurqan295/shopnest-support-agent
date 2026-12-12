@@ -36,12 +36,22 @@ _CITED = re.compile(r"\[(\d+(?:\s*,\s*\d+)*)\]")
 
 
 @dataclass
+class ToolStep:
+    """One tool call and what came back, kept for the evals."""
+
+    name: str
+    arguments: str
+    result: str
+
+
+@dataclass
 class TurnResult:
-    """What the turn came to, for the history and the answer cache."""
+    """What the turn came to, for the history, the answer cache and the evals."""
 
     text: str
     citations: list[Citation] = field(default_factory=list)
     pending: list[PendingAction] = field(default_factory=list)
+    steps: list[ToolStep] = field(default_factory=list)
     # False for a refused message, so it can't influence later turns.
     remember: bool = True
 
@@ -56,6 +66,7 @@ def run_turn(message: str, context: ToolContext) -> Generator[AgentEvent, None, 
     ]
     text = ""
     pending: list[PendingAction] = []
+    steps: list[ToolStep] = []
 
     for _ in range(get_settings().max_agent_steps):
         turn = yield from _think(messages, separator="\n\n" if text else "")
@@ -68,7 +79,7 @@ def run_turn(message: str, context: ToolContext) -> Generator[AgentEvent, None, 
             citations = cited_sources(text, context.sources)
             for citation in citations:
                 yield AgentEvent(type="citation", data=citation.model_dump())
-            return TurnResult(text, citations, pending)
+            return TurnResult(text, citations, pending, steps)
 
         messages.append(turn.to_message())
         for call in turn.tool_calls:
@@ -76,6 +87,7 @@ def run_turn(message: str, context: ToolContext) -> Generator[AgentEvent, None, 
             with span(call.name, kind="tool", input=call.arguments) as step:
                 result = run_tool(call, context)
                 step.update(output=result.content)
+            steps.append(ToolStep(call.name, call.arguments, result.content))
             # Every call needs an answer with its id, or the API rejects the next request.
             messages.append({"role": "tool", "tool_call_id": call.id, "content": result.content})
             if result.pending:
@@ -88,7 +100,7 @@ def run_turn(message: str, context: ToolContext) -> Generator[AgentEvent, None, 
     )
     yield _token(("\n\n" if text else "") + STEP_LIMIT_TEXT)
     yield _pending(ticket)
-    return TurnResult(STEP_LIMIT_TEXT, pending=[*pending, ticket])
+    return TurnResult(STEP_LIMIT_TEXT, pending=[*pending, ticket], steps=steps)
 
 
 def _think(

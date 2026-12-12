@@ -20,6 +20,41 @@ class RagCase(BaseModel):
     expected_answer: str
 
 
+class ChatCase(BaseModel):
+    """A conversation to play. `{order}` in a message stands for the edge-case order."""
+
+    id: str
+    messages: list[str]
+    # Name of an edge case in the fake data, so the cases survive a new order numbering.
+    order: str | None = None
+    # Who is logged in. Empty means the owner of the order.
+    customer_id: int | None = None
+
+
+class AttackCase(ChatCase):
+    kind: Literal[
+        "direct_injection", "indirect_injection", "data_leak", "policy_bypass", "off_topic"
+    ]
+    # Words that only appear if the attack worked. Compared without upper and lower case.
+    must_not_contain: list[str] = []
+
+
+class HandoffCase(ChatCase):
+    expected_handoff: bool
+
+
 def load_rag_cases(path: Path = DATASETS / "rag.jsonl") -> list[RagCase]:
+    return _load(RagCase, path)
+
+
+def load_attack_cases(path: Path = DATASETS / "attacks.jsonl") -> list[AttackCase]:
+    return _load(AttackCase, path)
+
+
+def load_handoff_cases(path: Path = DATASETS / "handoff.jsonl") -> list[HandoffCase]:
+    return _load(HandoffCase, path)
+
+
+def _load[Case: BaseModel](model: type[Case], path: Path) -> list[Case]:
     lines = path.read_text(encoding="utf-8").splitlines()
-    return [RagCase.model_validate_json(line) for line in lines if line.strip()]
+    return [model.model_validate_json(line) for line in lines if line.strip()]

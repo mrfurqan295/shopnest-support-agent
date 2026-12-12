@@ -76,6 +76,9 @@ def test_the_model_sees_the_result_of_its_tool_call(stub: LlmStub, help_center: 
     assert second[-1]["tool_call_id"] == "call_0"
     assert "text of chunk 1" in second[-1]["content"]
     assert result.text == "30 days [1]."
+    assert [(step.name, step.arguments) for step in result.steps] == [
+        ("search_help_center", '{"query": "return window"}')
+    ]
 
 
 def test_two_calls_in_one_step_both_get_an_answer(stub: LlmStub, help_center: None) -> None:
