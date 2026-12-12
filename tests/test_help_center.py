@@ -10,6 +10,7 @@ import pytest
 from bs4 import BeautifulSoup
 
 from data.help_center.make_pdfs import PAGES, build_pdf
+from data.seed.generate_data import CATALOG
 from support_agent.guardrails import policy
 
 HELP_DIR = Path(__file__).parent.parent / "data" / "help_center"
@@ -56,6 +57,29 @@ def test_there_are_twenty_pages_in_three_formats() -> None:
 def test_each_business_rule_is_stated(page: str, statement: str) -> None:
     """The numbers come from policy.py, so the pages and the code can't drift apart."""
     assert statement in TEXTS[page]
+
+
+def test_products_with_a_plug_are_sorted_like_in_the_catalog() -> None:
+    """The refund window depends on it, and "electronics" alone is open to argument."""
+    page = TEXTS["electronics-returns"].lower()
+    electronics, appliances = page.split("count as household products")[0].rsplit(". ", 1)
+    categories = {name: category for name, category, _, _ in CATALOG}
+    for product, word in [
+        ("Espresso machine", "coffee machines"),
+        ("Stand mixer", "mixers"),
+        ("Desk lamp", "lamps"),
+        ("Hair dryer", "hair dryers"),
+    ]:
+        assert categories[product] != "electronics"
+        assert word in appliances
+    for product, word in [
+        ("Wireless headphones", "headphones"),
+        ("Bluetooth speaker", "speakers"),
+        ("Refurbished e-reader", "e-readers"),
+        ("Mechanical keyboard", "keyboards"),
+    ]:
+        assert categories[product] == "electronics"
+        assert word in electronics
 
 
 def test_no_page_gives_another_delivery_window() -> None:
