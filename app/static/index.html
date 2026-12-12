@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShopNest support</title>
+<style>
+  :root {
+    --page: #f4f5f2; --card: #ffffff; --ink: #1d2521; --soft: #5f6b64; --line: #dde2dc;
+    --brand: #1f6f54; --brand-ink: #ffffff; --mine: #e2efe8; --warn: #8a3b12; --warn-bg: #fdf0e6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page: #141917; --card: #1d2421; --ink: #e8ede9; --soft: #9ba8a1; --line: #303a35;
+      --brand: #58b894; --brand-ink: #10201a; --mine: #264036; --warn: #f2b48c; --warn-bg: #3a2619;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; height: 100dvh; display: flex; flex-direction: column;
+    background: var(--page); color: var(--ink);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  header, footer { background: var(--card); border-color: var(--line); border-style: solid; border-width: 0; }
+  header { border-bottom-width: 1px; }
+  footer { border-top-width: 1px; }
+  .row { max-width: 760px; margin: 0 auto; padding: 12px 16px; display: flex; gap: 10px; align-items: center; }
+  h1 { font-size: 1.05rem; margin: 0; flex: 1; }
+  label { color: var(--soft); font-size: .875rem; }
+  select, textarea, button { font: inherit; color: inherit; border-radius: 8px; border: 1px solid var(--line); }
+  select { background: var(--card); padding: 6px 8px; max-width: 46vw; }
+  main { flex: 1; overflow-y: auto; }
+  #log { max-width: 760px; margin: 0 auto; padding: 20px 16px; display: flex; flex-direction: column; gap: 14px; }
+  .bubble { max-width: 85%; padding: 10px 14px; border-radius: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .me { align-self: flex-end; background: var(--mine); }
+  .agent { align-self: flex-start; background: var(--card); border: 1px solid var(--line); }
+  .status { color: var(--soft); font-size: .875rem; }
+  .error { color: var(--warn); background: var(--warn-bg); border-color: transparent; }
+  .sources { align-self: flex-start; max-width: 85%; font-size: .875rem; color: var(--soft); }
+  .sources summary { cursor: pointer; }
+  .sources p { margin: 4px 0 8px; white-space: pre-wrap; }
+  .action {
+    align-self: flex-start; max-width: 85%; padding: 12px 14px; border-radius: 14px;
+    border: 1px solid var(--brand); background: var(--card);
+  }
+  .action p { margin: 0 0 10px; font-weight: 600; }
+  .action .result { margin: 0; font-weight: 400; }
+  button { padding: 8px 16px; cursor: pointer; background: transparent; }
+  button.primary { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); }
+  button:disabled { opacity: .5; cursor: default; }
+  .examples { display: flex; flex-wrap: wrap; gap: 8px; }
+  .examples button { font-size: .875rem; padding: 6px 12px; text-align: left; }
+  textarea { flex: 1; resize: none; padding: 9px 12px; background: var(--page); max-height: 140px; }
+  :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="row">
+    <h1>ShopNest support</h1>
+    <label for="customer">Signed in as</label>
+    <select id="customer"></select>
+  </div>
+</header>
+<main><div id="log" aria-live="polite"></div></main>
+<footer>
+  <form class="row" id="form">
+    <textarea id="message" rows="1" maxlength="2000" placeholder="Type your question" aria-label="Your message"></textarea>
+    <button class="primary" id="send">Send</button>
+  </form>
+</footer>
+<script>
+const log = document.getElementById("log");
+const form = document.getElementById("form");
+const input = document.getElementById("message");
+const send = document.getElementById("send");
+const picker = document.getElementById("customer");
+const EXAMPLES = [
+  "How long do I have to return headphones?",
+  "Where is my latest order?",
+  "I want a refund for my last order",
+  "I'd like to talk to a person",
+];
+
+// Text always goes in through textContent, so nothing the model writes can run as HTML.
+function add(parent, tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text) node.textContent = text;
+  parent.append(node);
+  return node;
+}
+
+function scrollDown() {
+  log.parentElement.scrollTop = log.parentElement.scrollHeight;
+}
+
+async function post(path, body) {
+  const response = await fetch(path, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  if (!response.ok) throw new Error(response.status);
+  return response;
+}
+
+async function signIn() {
+  await post("/session", { customer_id: Number(picker.value) });
+  log.replaceChildren();
+  add(log, "div", "bubble agent", "Hi! I can answer questions about our store, look up your orders and prepare refunds.");
+  const examples = add(log, "div", "examples");
+  for (const text of EXAMPLES) {
+    const button = add(examples, "button", "", text);
+    button.type = "button";
+    button.onclick = () => ask(text);
+  }
+  input.focus();
+}
+
+// EventSource can only send GET requests, so the stream is read from fetch.
+async function* readEvents(response) {
+  const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
+  let buffer = "";
+  while (true) {
+    const { value, done } = await reader.read();
+    if (done) return;
+    buffer += value;
+    const blocks = buffer.split("\n\n");
+    buffer = blocks.pop();
+    for (const block of blocks) {
+      const [kind, data] = block.split("\n");
+      yield { type: kind.slice("event: ".length), data: JSON.parse(data.slice("data: ".length)) };
+    }
+  }
+}
+
+async function ask(text) {
+  if (send.disabled) return;
+  send.disabled = picker.disabled = true;
+  document.querySelector(".examples")?.remove();
+  add(log, "div", "bubble me", text);
+  const status = add(log, "div", "status", "Thinking…");
+  let answer = null;
+  let sources = null;
+  let finished = false;
+  scrollDown();
+  try {
+    for await (const { type, data } of readEvents(await post("/chat", { message: text }))) {
+      if (type === "status") status.textContent = data.text;
+      if (type === "token") {
+        answer ??= log.insertBefore(document.createElement("div"), status);
+        answer.className = "bubble agent";
+        answer.textContent += data.text;
+      }
+      if (type === "citation") {
+        sources ??= log.insertBefore(document.createElement("div"), status);
+        sources.className = "sources";
+        const details = add(sources, "details");
+        add(details, "summary", "", `[${data.number}] ${data.title}`);
+        add(details, "p", "", data.text);
+      }
+      if (type === "pending_action") addAction(data);
+      if (type === "error") add(log, "div", "bubble agent error", data.text);
+      finished ||= type === "done" || type === "error";
+      scrollDown();
+    }
+    if (!finished) throw new Error("the stream ended early");
+  } catch {
+    add(log, "div", "bubble agent error", "The connection was lost. Please send your message again.");
+  }
+  status.remove();
+  send.disabled = picker.disabled = false;
+  scrollDown();
+  input.focus();
+}
+
+function addAction(action) {
+  const card = add(log, "div", "action");
+  add(card, "p", "", action.summary);
+  const confirm = add(card, "button", "primary", "Confirm");
+  card.append(" ");
+  const cancel = add(card, "button", "", "Cancel");
+  const decide = async (decision) => {
+    confirm.disabled = cancel.disabled = true;
+    try {
+      const result = await (await post("/confirm", { action_id: action.id, decision })).json();
+      confirm.remove();
+      cancel.remove();
+      add(card, "p", "result", result.message);
+    } catch {
+      confirm.disabled = cancel.disabled = false;
+    }
+    scrollDown();
+  };
+  confirm.onclick = () => decide("confirm");
+  cancel.onclick = () => decide("cancel");
+}
+
+form.onsubmit = (event) => {
+  event.preventDefault();
+  const text = input.value.trim();
+  if (!text || send.disabled) return;
+  input.value = "";
+  ask(text);
+};
+input.onkeydown = (event) => {
+  if (event.key === "Enter" && !event.shiftKey) {
+    event.preventDefault();
+    form.requestSubmit();
+  }
+};
+picker.onchange = signIn;
+
+(async () => {
+  try {
+    const customers = await (await fetch("/customers")).json();
+    for (const { id, name } of customers) picker.add(new Option(`${name} (${id})`, id));
+    await signIn();
+  } catch {
+    add(log, "div", "bubble agent error", "The server isn't ready yet. Reload the page in a moment.");
+  }
+})();
+</script>
+</body>
+</html>

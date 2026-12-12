@@ -224,6 +224,42 @@ def dataset() -> Dataset:
 
 @pytest.fixture
 def shop(database: None, dataset: Dataset) -> Dataset:
-    """The test database with freshly loaded fake data."""
-    load(dataset)
+    """The test database with the fake data, as if it had just been loaded."""
+    if not _reset(dataset):
+        load(dataset)
     return dataset
+
+
+def _reset(dataset: Dataset) -> bool:
+    """Undo what a test changed. Returns False if the data isn't there yet.
+
+    Loading 19,000 tracking rows for every test took most of the test time. The
+    app only ever changes the tables below.
+    """
+    expected = {order.id: order.status for order in dataset.orders}
+    with db.transaction() as conn:
+        meta = conn.execute("SELECT value FROM store_meta WHERE key = 'loaded_by_tests'").fetchone()
+        if meta is None or meta["value"] != dataset.today.isoformat():
+            conn.execute(
+                "INSERT INTO store_meta (key, value) VALUES ('loaded_by_tests', %s) "
+                "ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value",
+                (dataset.today.isoformat(),),
+            )
+            return False
+        found = conn.execute("SELECT id, status FROM orders").fetchall()
+        if {row["id"] for row in found} != set(expected):
+            return False
+        for row in found:
+            if row["status"] != expected[row["id"]]:
+                conn.execute(
+                    "UPDATE orders SET status = %s WHERE id = %s", (expected[row["id"]], row["id"])
+                )
+        refunded = [refund.order_id for refund in dataset.refunds]
+        conn.execute("DELETE FROM refunds WHERE order_id <> ALL(%s)", (refunded,))
+        conn.execute("DELETE FROM pending_actions")
+        conn.execute("DELETE FROM tickets")
+        conn.execute(
+            "UPDATE store_meta SET value = %s WHERE key = 'store_today'",
+            (dataset.today.isoformat(),),
+        )
+    return True
