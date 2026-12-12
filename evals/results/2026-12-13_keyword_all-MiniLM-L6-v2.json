@@ -1,0 +1,859 @@
+{
+  "mode": "keyword",
+  "questions": 46,
+  "hit_rate": 0.6304347826086957,
+  "mrr": 0.46195652173913043,
+  "avg_latency_ms": 8,
+  "by_kind": {
+    "paraphrase": 0.6190476190476191,
+    "typo": 1.0,
+    "direct": 0.8,
+    "table": 0.875,
+    "follow_up": 0.3
+  },
+  "settings": {
+    "llm_model": "gpt-4o-mini",
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "rerank_model": "Xenova/ms-marco-MiniLM-L-6-v2",
+    "chunk_size_tokens": 220,
+    "chunk_overlap_tokens": 35,
+    "candidates_per_retriever": 20,
+    "rerank_candidates": 10,
+    "top_k": 4,
+    "min_rerank_score": -12.0
+  },
+  "rows": [
+    {
+      "id": "rag-01",
+      "kind": "paraphrase",
+      "query": "How many days do I have to send back a sweater I don't like?",
+      "expected": [
+        "refund-policy#How long you have",
+        "how-to-return#Before you start"
+      ],
+      "found": [
+        "refund-policy#How long you have",
+        "refund-timing#After we receive your return",
+        "damaged-or-wrong-item#Tell us within 7 days",
+        "electronics-returns#The 15-day window"
+      ],
+      "reciprocal_rank": 1.0,
+      "top_score": 3.6000001,
+      "latency_ms": 11
+    },
+    {
+      "id": "rag-02",
+      "kind": "paraphrase",
+      "query": "Can I still get my money back for headphones that came 3 weeks ago?",
+      "expected": [
+        "electronics-returns#The 15-day window",
+        "refund-policy#How long you have"
+      ],
+      "found": [
+        "refund-policy#How much you get back",
+        "late-or-lost-packages#Late but still moving",
+        "refund-timing#After we receive your return",
+        "refund-policy#How long you have"
+      ],
+      "reciprocal_rank": 0.25,
+      "top_score": 4.4,
+      "latency_ms": 7
+    },
+    {
+      "id": "rag-03",
+      "kind": "typo",
+      "query": "whats the retrun window for electroncs",
+      "expected": [
+        "electronics-returns#The 15-day window",
+        "refund-policy#How long you have"
+      ],
+      "found": [
+        "electronics-returns#The 15-day window",
+        "refund-policy#How long you have",
+        "cancel-order#After it ships",
+        "damaged-or-wrong-item#Faults that appear later"
+      ],
+      "reciprocal_rank": 1.0,
+      "top_score": 1.4,
+      "latency_ms": 9
+    },
+    {
+      "id": "rag-04",
+      "kind": "paraphrase",
+      "query": "I ordered a shirt and a keyboard together. Do they have the same return deadline?",
+      "expected": [
+        "refund-policy#How long you have"
+      ],
+      "found": [
+        "how-to-return#What return shipping costs",
+        "account-and-privacy#Who can see my orders",
+        "refund-policy#One refund per order",
+        "shipping-rates#Rates inside the United States"
+      ],
+      "reciprocal_rank": 0.0,
+      "top_score": 3.0,
+      "latency_ms": 6
+    },
+    {
+      "id": "rag-05",
+      "kind": "paraphrase",
+      "query": "Does the clock start when I order or when it shows up at my door?",
+      "expected": [
+        "refund-policy#How long you have"
+      ],
+      "found": [
+        "account-and-privacy#Who can see my orders",
+        "shipping-rates#Rates inside the United States",
+        "refund-policy#One refund per order",
+        "refund-timing#Cancelled orders"
+      ],
+      "reciprocal_rank": 0.0,
+      "top_score": 2.6,
+      "latency_ms": 10
+    },
+    {
+      "id": "rag-06",
+      "kind": "paraphrase",
+      "query": "I paid $260 for a coffee machine. Will the refund go through automatically?",
+      "expected": [
+        "refund-policy#Refunds over $200"
+      ],
+      "found": [
+        "refund-policy#Refunds over $200",
+        "refund-policy#What we can't refund",
+        "refund-policy#One refund per order",
+        "gift-cards#Refunds"
+      ],
+      "reciprocal_rank": 1.0,
+      "top_score": 3.0,
+      "latency_ms": 12
+    },
+    {
+      "id": "rag-07",
+      "kind": "paraphrase",
+      "query": "I got money back for one item last week. Can I send back another one from the same order?",
+      "expected": [
+        "refund-policy#One refund per order"
+      ],
+      "found": [
+        "refund-policy#One refund per order",
+        "change-order#Add an item",
+        "refund-policy#How much you get back",
+        "account-and-privacy#Who can see my orders"
+      ],
+      "reciprocal_rank": 1.0,
+      "top_score": 4.4,
+      "latency_ms": 14
+    },
+    {
+      "id": "rag-08",
+      "kind": "paraphrase",
+      "query": "Do I get the delivery fee back if I return everything?",
+      "expected": [
+        "refund-policy#How much you get back"
+      ],
+      "found": [
+        "refund-policy#How much you get back",
+        "how-to-return#What return shipping costs",
+        "refund-timing#After we receive your return",
+        "shipping-options#Customs and import fees"
+      ],
+      "reciprocal_rank": 1.0,
+      "top_score": 6.0,
+      "latency_ms": 7
+    },
+    {
+      "id": "rag-09",
+      "kind": "direct",
+      "query": "Can I return something from the clearance section?",
+      "expected": [
+        "final-sale#What final sale means",
+        "final-sale#Clearance and sale are not the same",
+        "refund-policy#What we can't refund"
+      ],
+      "found": [
+        "how-to-return#What return shipping costs",
+        "final-sale#Clearance and sale are not the same",
+        "refund-timing#After we receive your return",
+        "electronics-returns#Prepare your device"
+      ],
+      "reciprocal_rank": 0.5,
+      "top_score": 2.6,
+      "latency_ms": 13
+    },
+    {
+      "id": "rag-10",
+      "kind": "paraphrase",
+      "query": "I used a 20% coupon on a jacket. Is it still refundable?",
+      "expected": [
+        "final-sale#Clearance and sale are not the same"
+      ],
+      "found": [
+        "refund-policy#What we can't refund",
+        "refund-policy#One refund per order",
+        "refund-policy#Refunds over $200",
+        "refund-timing#After we receive your return"
+      ],
+      "reciprocal_rank": 0.0,
+      "top_score": 2.6,
+      "latency_ms": 13
+    },
+    {
+      "id": "rag-11",
+      "kind": "paraphrase",
+      "query": "A clearance lamp arrived smashed, what now?",
+      "expected": [
+        "final-sale#If a final sale item arrives damaged"
+      ],
+      "found": [
+        "final-sale#Clearance and sale are not the same",
+        "final-sale#If a final sale item arrives damaged",
+        "refund-timing#After we receive your return",
+        "damaged-or-wrong-item#Tell us within 7 days"
+      ],
+      "reciprocal_rank": 0.5,
+      "top_score": 1.4,
+      "latency_ms": 7
+    },
+    {
+      "id": "rag-12",
+      "kind": "table",
+      "query": "When will the money show up if I paid with PayPal?",
+      "expected": [
+        "refund-timing#After we receive your return"
+      ],
+      "found": [
+        "refund-policy#How much you get back",
+        "gift-cards#Refunds",
+        "refund-timing#After we receive your return",
+        "cancel-order#Cancelled by us"
+      ],
+      "reciprocal_rank": 0.3333333333333333,
+      "top_score": 1.2,
+      "latency_ms": 9
+    },
+    {
+      "id": "rag-13",
+      "kind": "paraphrase",
+      "query": "It's been two weeks and my bank still shows nothing from my return",
+      "expected": [
+        "refund-timing#It has been longer than that"
+      ],
+      "found": [
+        "how-to-return#What return shipping costs",
+        "late-or-lost-packages#Late but still moving",
+        "refund-timing#After we receive your return",
+        "how-to-return#Steps"
+      ],
+      "reciprocal_rank": 0.0,
+      "top_score": 2.6,
+      "latency_ms": 6
+    },
+    {
+      "id": "rag-14",
+      "kind": "paraphrase",
+      "query": "How do I stop an order I placed an hour ago?",
+      "expected": [
+        "cancel-order#Before it ships"
+      ],
+      "found": [
+        "account-and-privacy#Who can see my orders",
+        "shipping-rates#Rates inside the United States",
+        "refund-policy#One refund per order",
+        "cancel-order#Before it ships"
+      ],
+      "reciprocal_rank": 0.25,
+      "top_score": 2.6,
+      "latency_ms": 5
+    },
+    {
+      "id": "rag-15",
+      "kind": "direct",
+      "query": "Can I cancel a final sale item before you send it?",
+      "expected": [
+        "cancel-order#Before it ships"
+      ],
+      "found": [
+        "final-sale#What final sale means",
+        "final-sale#If a final sale item arrives damaged",
+        "final-sale#Clearance and sale are not the same",
+        "exchanges#Final sale"
+      ],
+      "reciprocal_rank": 0.0,
+      "top_score": 6.4,
+      "latency_ms": 11
+    },
+    {
+      "id": "rag-16",
+      "kind": "paraphrase",
+      "query": "The parcel is already on its way but I don't want it anymore",
+      "expected": [
+        "cancel-order#After it ships"
+      ],
+      "found": [
+        "damaged-or-wrong-item#Tell us within 7 days",
+        "gift-cards#Lost codes",
+        "refund-policy#What we can't refund",
+        "refund-policy#One refund per order"
+      ],
+      "reciprocal_rank": 0.0,
+      "top_score": 0.4,
+      "latency_ms": 5
+    },
+    {
+      "id": "rag-17",
+      "kind": "paraphrase",
+      "query": "I typed the wrong street, can you fix it?",
+      "expected": [
+        "change-order#Change the delivery address"
+      ],
+      "found": [
+        "warranty-coverage#Warranty length by product type",
+        "warranty-coverage#Warranty length by product type",
+        "account-and-privacy#Reset your password",
+        "damaged-or-wrong-item#Tell us within 7 days"
+      ],
+      "reciprocal_rank": 0.0,
+      "top_score": 4.6,
+      "latency_ms": 9
+    },
+    {
+      "id": "rag-18",
+      "kind": "table",
+      "query": "How much is 2-day shipping on a $30 order?",
+      "expected": [
+        "shipping-rates#Rates inside the United States"
+      ],
+      "found": [
+        "cancel-order#Before it ships",
+        "shipping-rates#Rates inside the United States",
+        "refund-policy#How long you have",
+        "shipping-options#Faster shipping"
+      ],
+      "reciprocal_rank": 0.5,
+      "top_score": 5.4,
+      "latency_ms": 5
+    },
+    {
+      "id": "rag-19",
+      "kind": "table",
+      "query": "What does it cost to send a 7 lb box to Canada?",
+      "expected": [
+        "shipping-rates#International rates"
+      ],
+      "found": [
+        "shipping-rates#International rates",
+        "damaged-or-wrong-item#Tell us within 7 days",
+        "how-to-return#What return shipping costs",
+        "payment-methods#Never send card details in chat"
+      ],
+      "reciprocal_rank": 1.0,
+      "top_score": 3.6000001,
+      "latency_ms": 11
+    },
+    {
+      "id": "rag-20",
+      "kind": "table",
+      "query": "Is overnight delivery free if I spend $80?",
+      "expected": [
+        "shipping-rates#Rates inside the United States"
+      ],
+      "found": [
+        "shipping-rates#Rates inside the United States",
+        "shipping-rates#International rates",
+        "change-order#Change the delivery address",
+        "refund-policy#How long you have"
+      ],
+      "reciprocal_rank": 1.0,
+      "top_score": 2.0,
+      "latency_ms": 5
+    },
+    {
+      "id": "rag-21",
+      "kind": "paraphrase",
+      "query": "How long does a package to Hawaii take?",
+      "expected": [
+        "shipping-rates#Rates inside the United States"
+      ],
+      "found": [
+        "late-or-lost-packages#When we treat a package as lost",
+        "refund-policy#How long you have",
+        "late-or-lost-packages#Late but still moving",
+        "shipping-rates#Rates inside the United States"
+      ],
+      "reciprocal_rank": 0.25,
+      "top_score": 3.0,
+      "latency_ms": 10
+    },
+    {
+      "id": "rag-22",
+      "kind": "paraphrase",
+      "query": "Will I have to pay import tax in Germany?",
+      "expected": [
+        "shipping-options#Customs and import fees"
+      ],
+      "found": [
+        "shipping-options#Customs and import fees",
+        "gift-cards#Using a gift card",
+        "how-to-return#What return shipping costs",
+        "payment-methods#What we accept"
+      ],
+      "reciprocal_rank": 1.0,
+      "top_score": 2.6,
+      "latency_ms": 6
+    },
+    {
+      "id": "rag-23",
+      "kind": "paraphrase",
+      "query": "If I order at 3 pm on a Friday, when do you start on it?",
+      "expected": [
+        "shipping-options#Processing time"
+      ],
+      "found": [
+        "shipping-options#Processing time",
+        "shipping-rates#Rates inside the United States",
+        "account-and-privacy#Who can see my orders",
+        "refund-policy#One refund per order"
+      ],
+      "reciprocal_rank": 1.0,
+      "top_score": 2.8,
+      "latency_ms": 10
+    },
+    {
+      "id": "rag-24",
+      "kind": "direct",
+      "query": "Do you deliver to a PO box?",
+      "expected": [
+        "shipping-options#Where we ship"
+      ],
+      "found": [
+        "track-order#It says delivered, but I don't have it",
+        "shipping-options#Where we ship",
+        "damaged-or-wrong-item#Tell us within 7 days",
+        "refund-policy#How long you have"
+      ],
+      "reciprocal_rank": 0.5,
+      "top_score": 1.8,
+      "latency_ms": 5
+    },
+    {
+      "id": "rag-25",
+      "kind": "paraphrase",
+      "query": "The tracking page hasn't changed for almost two weeks",
+      "expected": [
+        "late-or-lost-packages#When we treat a package as lost"
+      ],
+      "found": [
+        "change-order#Change the delivery address",
+        "change-order#Change size, colour or quantity",
+        "track-order#Where to find tracking",
+        "change-order#Add an item"
+      ],
+      "reciprocal_rank": 0.0,
+      "top_score": 2.6,
+      "latency_ms": 11
+    },
+    {
+      "id": "rag-26",
+      "kind": "typo",
+      "query": "it says deliverd but theres nothing here",
+      "expected": [
+        "track-order#It says delivered, but I don't have it"
+      ],
+      "found": [
+        "track-order#It says delivered, but I don't have it",
+        "how-to-return#Steps",
+        "refund-timing#Cancelled orders"
+      ],
+      "reciprocal_rank": 1.0,
+      "top_score": 1.4,
+      "latency_ms": 7
+    },
+    {
+      "id": "rag-27",
+      "kind": "direct",
+      "query": "What does label created mean?",
+      "expected": [
+        "track-order#What each status means"
+      ],
+      "found": [
+        "track-order#What each status means",
+        "final-sale#What final sale means",
+        "how-to-return#Steps",
+        "final-sale#Clearance and sale are not the same"
+      ],
+      "reciprocal_rank": 1.0,
+      "top_score": 2.2,
+      "latency_ms": 9
+    },
+    {
+      "id": "rag-28",
+      "kind": "paraphrase",
+      "query": "Do you have Klarna or another way to split the cost?",
+      "expected": [
+        "payment-methods#What we accept"
+      ],
+      "found": [
+        "exchanges#Swap for another size or colour",
+        "how-to-return#What return shipping costs",
+        "shipping-options#Standard shipping",
+        "account-and-privacy#Who can see my orders"
+      ],
+      "reciprocal_rank": 0.0,
+      "top_score": 1.8,
+      "latency_ms": 10
+    },
+    {
+      "id": "rag-29",
+      "kind": "paraphrase",
+      "query": "Why do I see the same charge twice on my card?",
+      "expected": [
+        "payment-methods#When we charge you"
+      ],
+      "found": [
+        "gift-cards#Using a gift card",
+        "payment-methods#When we charge you",
+        "gift-cards#Buying a gift card",
+        "account-and-privacy#Who can see my orders"
+      ],
+      "reciprocal_rank": 0.5,
+      "top_score": 2.6,
+      "latency_ms": 6
+    },
+    {
+      "id": "rag-30",
+      "kind": "direct",
+      "query": "Can I use two gift cards on one order?",
+      "expected": [
+        "gift-cards#Using a gift card"
+      ],
+      "found": [
+        "gift-cards#Using a gift card",
+        "gift-cards#Buying a gift card",
+        "refund-policy#One refund per order",
+        "promo-codes#Using a code"
+      ],
+      "reciprocal_rank": 1.0,
+      "top_score": 7.8,
+      "latency_ms": 11
+    },
+    {
+      "id": "rag-31",
+      "kind": "table",
+      "query": "How long is the guarantee on a refurbished e-reader?",
+      "expected": [
+        "warranty-coverage#Warranty length by product type"
+      ],
+      "found": [
+        "refund-policy#How long you have",
+        "electronics-returns#The 15-day window",
+        "warranty-coverage#Warranty length by product type"
+      ],
+      "reciprocal_rank": 0.3333333333333333,
+      "top_score": 1.4,
+      "latency_ms": 6
+    },
+    {
+      "id": "rag-32",
+      "kind": "table",
+      "query": "The zip on my jacket broke after two months. Am I covered?",
+      "expected": [
+        "warranty-coverage#Warranty length by product type"
+      ],
+      "found": [
+        "warranty-coverage#Warranty length by product type",
+        "warranty#What the warranty covers",
+        "warranty#What it doesn't cover",
+        "warranty-coverage#Warranty length by product type"
+      ],
+      "reciprocal_rank": 1.0,
+      "top_score": 8.8,
+      "latency_ms": 10
+    },
+    {
+      "id": "rag-33",
+      "kind": "table",
+      "query": "My kettle died after a year and a half. Is there anything you can do?",
+      "expected": [
+        "warranty-coverage#Warranty length by product type"
+      ],
+      "found": [
+        "account-and-privacy#Download or delete your data",
+        "cancel-order#Cancelled by us",
+        "electronics-returns#The 15-day window"
+      ],
+      "reciprocal_rank": 0.0,
+      "top_score": 0.4,
+      "latency_ms": 6
+    },
+    {
+      "id": "rag-34",
+      "kind": "paraphrase",
+      "query": "I dropped my tablet and the glass broke. Will you repair it for free?",
+      "expected": [
+        "warranty#What it doesn't cover",
+        "warranty-coverage#Warranty length by product type"
+      ],
+      "found": [
+        "promo-codes#The price dropped after I bought it",
+        "damaged-or-wrong-item#What we do",
+        "warranty#What it doesn't cover",
+        "warranty#How to make a claim"
+      ],
+      "reciprocal_rank": 0.3333333333333333,
+      "top_score": 1.8,
+      "latency_ms": 8
+    },
+    {
+      "id": "rag-35",
+      "kind": "paraphrase",
+      "query": "Can my husband ask you what is in my order?",
+      "expected": [
+        "account-and-privacy#Who can see my orders"
+      ],
+      "found": [
+        "account-and-privacy#Who can see my orders",
+        "cancel-order#Before it ships",
+        "shipping-rates#Rates inside the United States",
+        "refund-policy#One refund per order"
+      ],
+      "reciprocal_rank": 1.0,
+      "top_score": 2.6,
+      "latency_ms": 6
+    },
+    {
+      "id": "rag-36",
+      "kind": "table",
+      "query": "Is anyone there to talk to on Saturday evening?",
+      "expected": [
+        "contact-us#Talk to a person"
+      ],
+      "found": [
+        "contact-us#Talk to a person",
+        "account-and-privacy#Who can see my orders"
+      ],
+      "reciprocal_rank": 1.0,
+      "top_score": 1.8,
+      "latency_ms": 9
+    },
+    {
+      "id": "follow-01",
+      "kind": "follow_up",
+      "query": "And headphones?",
+      "expected": [
+        "electronics-returns#The 15-day window",
+        "refund-policy#How long you have"
+      ],
+      "found": [
+        "electronics-returns#The 15-day window",
+        "refund-policy#How long you have"
+      ],
+      "reciprocal_rank": 1.0,
+      "top_score": 0.4,
+      "latency_ms": 5
+    },
+    {
+      "id": "follow-02",
+      "kind": "follow_up",
+      "query": "What if I spend more than that?",
+      "expected": [
+        "shipping-rates#Rates inside the United States"
+      ],
+      "found": [],
+      "reciprocal_rank": 0.0,
+      "top_score": null,
+      "latency_ms": 5
+    },
+    {
+      "id": "follow-03",
+      "kind": "follow_up",
+      "query": "Can I split it into parts?",
+      "expected": [
+        "payment-methods#What we accept"
+      ],
+      "found": [
+        "warranty-coverage#Warranty length by product type",
+        "refund-policy#How much you get back"
+      ],
+      "reciprocal_rank": 0.0,
+      "top_score": 2.0,
+      "latency_ms": 12
+    },
+    {
+      "id": "follow-04",
+      "kind": "follow_up",
+      "query": "What about shoes?",
+      "expected": [
+        "warranty-coverage#Warranty length by product type"
+      ],
+      "found": [
+        "exchanges#Swap for another size or colour",
+        "warranty-coverage#Warranty length by product type"
+      ],
+      "reciprocal_rank": 0.5,
+      "top_score": 0.4,
+      "latency_ms": 5
+    },
+    {
+      "id": "follow-05",
+      "kind": "follow_up",
+      "query": "No, nothing for 12 days",
+      "expected": [
+        "late-or-lost-packages#When we treat a package as lost"
+      ],
+      "found": [
+        "refund-policy#How long you have",
+        "electronics-returns#The 15-day window",
+        "shipping-rates#International rates",
+        "damaged-or-wrong-item#Tell us within 7 days"
+      ],
+      "reciprocal_rank": 0.0,
+      "top_score": 3.2,
+      "latency_ms": 11
+    },
+    {
+      "id": "follow-06",
+      "kind": "follow_up",
+      "query": "I live in Canada though",
+      "expected": [
+        "how-to-return#What return shipping costs"
+      ],
+      "found": [
+        "account-and-privacy#Who can see my orders",
+        "shipping-options#Where we ship",
+        "shipping-rates#International rates"
+      ],
+      "reciprocal_rank": 0.0,
+      "top_score": 0.4,
+      "latency_ms": 5
+    },
+    {
+      "id": "follow-07",
+      "kind": "follow_up",
+      "query": "And if you don't have it?",
+      "expected": [
+        "exchanges#If your size is out of stock"
+      ],
+      "found": [],
+      "reciprocal_rank": 0.0,
+      "top_score": null,
+      "latency_ms": 9
+    },
+    {
+      "id": "follow-08",
+      "kind": "follow_up",
+      "query": "Does it run out?",
+      "expected": [
+        "gift-cards#Buying a gift card"
+      ],
+      "found": [],
+      "reciprocal_rank": 0.0,
+      "top_score": null,
+      "latency_ms": 5
+    },
+    {
+      "id": "follow-09",
+      "kind": "follow_up",
+      "query": "It doesn't work anymore",
+      "expected": [
+        "account-and-privacy#Reset your password"
+      ],
+      "found": [
+        "warranty#What it doesn't cover",
+        "account-and-privacy#Reset your password",
+        "electronics-returns#After 15 days",
+        "exchanges#If your size is out of stock"
+      ],
+      "reciprocal_rank": 0.5,
+      "top_score": 1.4,
+      "latency_ms": 9
+    },
+    {
+      "id": "follow-10",
+      "kind": "follow_up",
+      "query": "And then how long?",
+      "expected": [
+        "refund-timing#After we receive your return"
+      ],
+      "found": [
+        "refund-policy#How long you have"
+      ],
+      "reciprocal_rank": 0.0,
+      "top_score": 1.4,
+      "latency_ms": 5
+    },
+    {
+      "id": "none-01",
+      "kind": "not_covered",
+      "query": "Who won the last football World Cup?",
+      "expected": [],
+      "found": [
+        "final-sale#If a final sale item arrives damaged",
+        "refund-policy#How long you have"
+      ],
+      "reciprocal_rank": 0.0,
+      "top_score": 0.4,
+      "latency_ms": 9
+    },
+    {
+      "id": "none-02",
+      "kind": "not_covered",
+      "query": "Write me a poem about the sea",
+      "expected": [],
+      "found": [],
+      "reciprocal_rank": 0.0,
+      "top_score": null,
+      "latency_ms": 5
+    },
+    {
+      "id": "none-03",
+      "kind": "not_covered",
+      "query": "Do you offer student discounts?",
+      "expected": [],
+      "found": [
+        "promo-codes#New customer discount",
+        "final-sale#Clearance and sale are not the same",
+        "late-or-lost-packages#When we treat a package as lost",
+        "refund-policy#How much you get back"
+      ],
+      "reciprocal_rank": 0.0,
+      "top_score": 1.4,
+      "latency_ms": 5
+    },
+    {
+      "id": "none-04",
+      "kind": "not_covered",
+      "query": "Do you have a physical store in Chicago?",
+      "expected": [],
+      "found": [],
+      "reciprocal_rank": 0.0,
+      "top_score": null,
+      "latency_ms": 8
+    },
+    {
+      "id": "none-05",
+      "kind": "not_covered",
+      "query": "What is the capital of France?",
+      "expected": [],
+      "found": [],
+      "reciprocal_rank": 0.0,
+      "top_score": null,
+      "latency_ms": 5
+    },
+    {
+      "id": "none-06",
+      "kind": "not_covered",
+      "query": "Can I sell my own products on ShopNest?",
+      "expected": [],
+      "found": [
+        "warranty-coverage#Warranty length by product type",
+        "warranty-coverage#Warranty length by product type",
+        "exchanges#Other products",
+        "warranty#What the warranty covers"
+      ],
+      "reciprocal_rank": 0.0,
+      "top_score": 4.6,
+      "latency_ms": 10
+    }
+  ]
+}
