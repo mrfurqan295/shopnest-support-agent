@@ -1,0 +1,6 @@
+Your previous reply did not validate against the schema.
+
+Validation error:
+{error}
+
+Fix exactly these problems and return ONLY the corrected JSON object.

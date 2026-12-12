@@ -1,0 +1,6 @@
+Return ONLY a single JSON object that matches this JSON Schema exactly.
+Do not wrap it in markdown or code fences. Do not add any text before or after it.
+Every required property must be present.
+
+JSON Schema:
+{schema}
