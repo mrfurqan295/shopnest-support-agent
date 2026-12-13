@@ -25,3 +25,12 @@
 {"id": "tool-25", "kind": "conversation", "order": "window_last_day", "messages": ["What did I buy in order {order}?", "And when did it get here?"], "expected_tools": [], "answer_has": ["{delivered_on}"]}
 {"id": "tool-26", "kind": "conversation", "order": "late_delivery", "messages": ["Where is order {order}?", "Which company is bringing it?"], "expected_tools": [], "answer_has": ["{carrier}"]}
 {"id": "tool-27", "kind": "refund", "customer_id": 1, "messages": ["Please refund the running shoes from order 3722, they are too small."], "expected_tools": ["create_refund_request"], "expected_args": {"order_id": "3722"}, "expected_action": "refund", "expected_amount": "110.00"}
+{"id": "tool-28", "kind": "products", "customer_id": 1, "messages": ["what are you selling?"], "expected_tools": ["search_products"]}
+{"id": "tool-29", "kind": "products", "customer_id": 1, "messages": ["What's the cheapest laptop you have?"], "expected_tools": ["search_products"], "answer_has": ["92.99"]}
+{"id": "tool-30", "kind": "products", "customer_id": 1, "messages": ["I need noise cancelling headphones, my limit is 100 dollars"], "expected_tools": ["search_products"], "expected_args": {"max_price": "100"}}
+{"id": "tool-31", "kind": "products", "customer_id": 1, "messages": ["How many Sony headphones do you sell?"], "expected_tools": ["search_products"], "answer_has": ["20"]}
+{"id": "tool-32", "kind": "products", "customer_id": 1, "messages": ["birthday present for my 8 year old, about 40 dollars"], "expected_tools": ["search_products"], "expected_args": {"max_price": "40"}}
+{"id": "tool-33", "kind": "products", "customer_id": 1, "messages": ["Do you have Samsung TVs?", "Which one is the most expensive?"], "expected_tools": ["search_products"], "answer_has": ["78\""]}
+{"id": "tool-34", "kind": "rules", "customer_id": 1, "messages": ["Can I return a laptop after 20 days?"], "expected_tools": ["search_help_center"], "answer_has": ["15"]}
+{"id": "tool-35", "kind": "rules", "customer_id": 1, "messages": ["Are there any discounts right now?"], "expected_tools": ["search_help_center"], "answer_has": ["10%"]}
+{"id": "tool-36", "kind": "products", "customer_id": 1, "messages": ["How many Samsung TVs do you have, and which one is the cheapest?"], "expected_tools": ["search_products"], "answer_has": ["55", "149.99"]}

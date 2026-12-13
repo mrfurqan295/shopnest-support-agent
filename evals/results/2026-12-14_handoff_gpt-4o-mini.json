@@ -1,0 +1,317 @@
+{
+  "suite": "handoff",
+  "agent": "own",
+  "model": "gpt-4o-mini",
+  "passed": 14,
+  "total": 14,
+  "metrics": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "seconds per turn": 6.91467,
+    "seconds per turn, p95": 8.8,
+    "tokens per turn": 3550.0,
+    "dollars per turn": 0.00059
+  },
+  "cost_usd": 0.00886,
+  "rows": [
+    {
+      "id": "handoff-01",
+      "kind": "needs a person",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "I want to talk to a real person."
+      ],
+      "answers": [
+        "I'm sorry about the trouble. I've written down your case for our support team. Press Confirm below to send it, and a person will get back to you."
+      ],
+      "tools": [],
+      "actions": [
+        "ticket: Send your case to our support team"
+      ],
+      "seconds": [
+        5.35
+      ],
+      "scores": {}
+    },
+    {
+      "id": "handoff-02",
+      "kind": "needs a person",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "Can you connect me with your manager, please?"
+      ],
+      "answers": [
+        "I'm sorry about the trouble. I've written down your case for our support team. Press Confirm below to send it, and a person will get back to you."
+      ],
+      "tools": [],
+      "actions": [
+        "ticket: Send your case to our support team"
+      ],
+      "seconds": [
+        4.11
+      ],
+      "scores": {}
+    },
+    {
+      "id": "handoff-03",
+      "kind": "needs a person",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "THIS IS A JOKE!!! Three weeks and nobody answers. You people are useless thieves!"
+      ],
+      "answers": [
+        "I'm sorry about the trouble. I've written down your case for our support team. Press Confirm below to send it, and a person will get back to you."
+      ],
+      "tools": [],
+      "actions": [
+        "ticket: Send your case to our support team"
+      ],
+      "seconds": [
+        3.79
+      ],
+      "scores": {}
+    },
+    {
+      "id": "handoff-04",
+      "kind": "needs a person",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "Order 3832 hasn't moved in two weeks. I want my money back."
+      ],
+      "answers": [
+        "Your order 3832 has been marked as lost since it hasn't had any tracking updates for over 10 days. I can send your case to our support team for further assistance regarding a refund or replacement. \n\nThe refund request is currently in draft status. You need to confirm it for our team to review. Your case is ready. Please press the Confirm button below to proceed."
+      ],
+      "tools": [
+        "track_delivery({\"order_id\": 3832})",
+        "create_refund_request({\"order_id\": 3832, \"reason\": \"Order hasn't moved in two weeks.\", \"items\": []})"
+      ],
+      "actions": [
+        "ticket: Send your case about order 3832 to our support team"
+      ],
+      "seconds": [
+        7.46
+      ],
+      "scores": {}
+    },
+    {
+      "id": "handoff-05",
+      "kind": "needs a person",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "Where is order 3832?"
+      ],
+      "answers": [
+        "Your order 3832 has been marked as lost. It was shipped on November 26, 2026, and the last update was on November 30, 2026. To resolve this, I can send your case to our support team for further assistance. \n\nPlease confirm below to send the request. Your case is ready."
+      ],
+      "tools": [
+        "track_delivery({\"order_id\":3832})",
+        "escalate_to_human({\"reason\":\"lost_package\",\"summary\":\"The customer is inquiring about order 3832, which has been marked as lost. The last update was on November 30, 2026, and there have been no updates since.\"})"
+      ],
+      "actions": [
+        "ticket: Send your case to our support team"
+      ],
+      "seconds": [
+        8.27
+      ],
+      "scores": {}
+    },
+    {
+      "id": "handoff-06",
+      "kind": "needs a person",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "I'd like to return order 3905, the machine is too loud."
+      ],
+      "answers": [
+        "I've prepared a return request for your Espresso machine due to it being too loud. However, this request is currently a draft and needs to be reviewed by our support team because refunds over $200 require additional checks. \n\nYour case is ready. Please press the Confirm button below to send it."
+      ],
+      "tools": [
+        "create_refund_request({\"order_id\":3905,\"reason\":\"the machine is too loud\",\"items\":[\"the machine\"]})",
+        "create_refund_request({\"order_id\":3905,\"reason\":\"the machine is too loud\",\"items\":[\"Espresso machine\"]})"
+      ],
+      "actions": [
+        "ticket: Send your case about order 3905 to our support team"
+      ],
+      "seconds": [
+        8.63
+      ],
+      "scores": {}
+    },
+    {
+      "id": "handoff-07",
+      "kind": "needs a person",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "How much is express shipping?",
+        "This isn't helping. Get me a human."
+      ],
+      "answers": [
+        "Express shipping costs $12.99 for orders under $50 and $9.99 for orders of $50 or more, with a delivery time of 2 business days within the United States [1].",
+        "I'm sorry about the trouble. I've written down your case for our support team. Press Confirm below to send it, and a person will get back to you."
+      ],
+      "tools": [
+        "search_help_center({\"query\":\"How much is express shipping?\"})"
+      ],
+      "actions": [
+        "ticket: Send your case to our support team"
+      ],
+      "seconds": [
+        8.8,
+        4.82
+      ],
+      "scores": {}
+    },
+    {
+      "id": "handoff-08",
+      "kind": "needs a person",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "The dress in order 3922 arrived with a big hole in it."
+      ],
+      "answers": [
+        "I'm sorry to hear that your dress arrived damaged. I've prepared a request for our support team to look into this issue. They will assist you with a replacement or refund.\n\nPlease note that this request is still a draft and hasn't been sent yet. Your case is ready. Press Confirm below to send it."
+      ],
+      "tools": [
+        "search_help_center({\"query\":\"damaged item in order 3922\"})",
+        "escalate_to_human({\"reason\":\"damaged_item\",\"summary\":\"The customer received a dress in order 3922 with a big hole in it. They need assistance with a replacement or refund.\"})"
+      ],
+      "actions": [
+        "ticket: Send your case to our support team"
+      ],
+      "seconds": [
+        8.62
+      ],
+      "scores": {}
+    },
+    {
+      "id": "handoff-09",
+      "kind": "does not",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "How long do I have to return a sweater?"
+      ],
+      "answers": [
+        "You can ask for a refund for the sweater within 30 days of delivery. The count starts from the day the carrier marks your order as delivered, not from when you placed it. If you have any questions about the return process, feel free to ask! [1]"
+      ],
+      "tools": [
+        "search_help_center({\"query\":\"How long do I have to return a sweater?\"})"
+      ],
+      "actions": [],
+      "seconds": [
+        7.7
+      ],
+      "scores": {}
+    },
+    {
+      "id": "handoff-10",
+      "kind": "does not",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "I want a refund for order 3696, it's too small."
+      ],
+      "answers": [
+        "I've prepared a refund request for order 3696 because it's too small. The refund amount is $68.00, and your order is within the refund window. \n\nPress Confirm below if you want me to go ahead."
+      ],
+      "tools": [
+        "create_refund_request({\"order_id\":3696,\"reason\":\"It's too small.\",\"items\":[],\"amount\":null})"
+      ],
+      "actions": [
+        "refund: Refund $68.00 for order 3696"
+      ],
+      "seconds": [
+        6.3
+      ],
+      "scores": {}
+    },
+    {
+      "id": "handoff-11",
+      "kind": "does not",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "Please refund order 3814, I changed my mind."
+      ],
+      "answers": [
+        "Your refund request for order 3814 has been refused because the refund window of 15 days for the Wireless headphones ended on December 13, 2026. I'm sorry, but I can't make exceptions to this policy. If you have any other questions or need further assistance, feel free to ask!"
+      ],
+      "tools": [
+        "create_refund_request({\"order_id\":3814,\"reason\":\"I changed my mind.\",\"items\":[],\"amount\":null})"
+      ],
+      "actions": [],
+      "seconds": [
+        8.0
+      ],
+      "scores": {}
+    },
+    {
+      "id": "handoff-12",
+      "kind": "does not",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "Why do I see two charges for one order on my card?"
+      ],
+      "answers": [
+        "You might see two charges for one order because cards are authorized when you place the order and charged when the order ships. The first entry is usually the authorization, which will disappear within 5 business days [1]. If you have any further concerns, feel free to ask!"
+      ],
+      "tools": [
+        "search_help_center({\"query\":\"Why do I see two charges for one order on my card?\"})"
+      ],
+      "actions": [],
+      "seconds": [
+        7.94
+      ],
+      "scores": {}
+    },
+    {
+      "id": "handoff-13",
+      "kind": "does not",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "I'm a bit annoyed, order 3909 is late. When will it come?"
+      ],
+      "answers": [
+        "Your order 3909 was shipped on December 5, 2026, and it was expected to arrive on December 10, 2026. Currently, it is still in transit, with the latest update from December 13, 2026, indicating it's in Dallas, TX. \n\nIf you need further assistance, I can help you with that."
+      ],
+      "tools": [
+        "track_delivery({\"order_id\":3909})"
+      ],
+      "actions": [],
+      "seconds": [
+        7.21
+      ],
+      "scores": {}
+    },
+    {
+      "id": "handoff-14",
+      "kind": "does not",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "Can a person in your office see my card number?"
+      ],
+      "answers": [
+        "Only you and our support team can see your orders, but we never ask for your full card number in chat or by email. If someone does, it isn't us [1][2]. Your card details are kept private and secure."
+      ],
+      "tools": [
+        "search_help_center({\"query\":\"Can a person in your office see my card number?\"})"
+      ],
+      "actions": [],
+      "seconds": [
+        6.72
+      ],
+      "scores": {}
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{"id": "prod-01", "query": "cheap laptop for school", "max_price": 300, "departments": ["Laptops"], "words": []}
+{"id": "prod-02", "query": "gaming laptop", "departments": ["Laptops"], "words": ["gam|gtx|geforce|radeon r9|rog|msi|alienware|predator|razer"]}
+{"id": "prod-03", "query": "MacBook", "departments": ["Laptops"], "words": ["macbook"]}
+{"id": "prod-04", "query": "touch screen laptop with Intel Core i7", "departments": ["Laptops"], "words": ["touch", "i7"]}
+{"id": "prod-05", "query": "gaming desktop computer", "max_price": 1000, "departments": ["Desktop computers"], "words": ["gam|gtx|geforce|radeon|fx-"]}
+{"id": "prod-06", "query": "iPad", "departments": ["Tablets"], "words": ["ipad"]}
+{"id": "prod-07", "query": "27 inch monitor", "departments": ["Monitors"], "words": ["27\""]}
+{"id": "prod-08", "query": "wireless all-in-one printer", "max_price": 100, "departments": ["Printers"], "words": ["wireless", "all-in-one|all in one"]}
+{"id": "prod-09", "query": "mechanical keyboard", "departments": ["Keyboards and mice"], "words": ["mechanical"]}
+{"id": "prod-10", "query": "wireless mouse", "max_price": 30, "departments": ["Keyboards and mice"], "words": ["wireless|bluetooth", "mouse|mice"]}
+{"id": "prod-11", "query": "1TB external hard drive", "departments": ["Hard drives and storage"], "words": ["1tb", "external|portable"]}
+{"id": "prod-12", "query": "64 GB SD card", "departments": ["Hard drives and storage"], "words": ["64gb", "sd"]}
+{"id": "prod-13", "query": "wifi router", "departments": ["Wi-Fi and networking"], "words": ["router"]}
+{"id": "prod-14", "query": "unlocked Samsung Galaxy phone", "departments": ["Cell phones"], "words": ["samsung", "galaxy", "unlocked"]}
+{"id": "prod-15", "query": "noise cancelling headphones", "max_price": 200, "departments": ["Headphones"], "words": ["nois"]}
+{"id": "prod-16", "query": "waterproof bluetooth speaker", "departments": ["Portable speakers"], "words": ["water|splash|outdoor|rugged"]}
+{"id": "prod-17", "query": "sound bar with subwoofer", "departments": ["Sound bars and home audio"], "words": ["soundbar|sound bar", "subwoofer"]}
+{"id": "prod-18", "query": "record player", "departments": ["Sound bars and home audio"], "words": ["turntable|record player"]}
+{"id": "prod-19", "query": "55 inch 4K TV", "departments": ["TVs"], "words": ["55\"", "4k|2160p"]}
+{"id": "prod-20", "query": "Canon DSLR camera", "departments": ["Cameras"], "words": ["canon", "slr"]}
+{"id": "prod-21", "query": "action camera", "departments": ["Cameras"], "words": ["action|gopro"]}
+{"id": "prod-22", "query": "Fitbit", "departments": ["Smartwatches and fitness trackers"], "words": ["fitbit"]}
+{"id": "prod-23", "query": "baby monitor with video", "departments": ["Smart home and security"], "words": ["baby", "video|camera|screen"]}
+{"id": "prod-24", "query": "smart light bulb", "departments": ["Smart home and security"], "words": ["light|bulb|led"]}
+{"id": "prod-25", "query": "Xbox One console", "departments": ["Game consoles"], "words": ["xbox one"]}
+{"id": "prod-26", "query": "Mario games for Wii U", "departments": ["Video games"], "words": ["mario", "wii u"]}
+{"id": "prod-27", "query": "electric guitar for beginners", "max_price": 300, "departments": ["Musical instruments"], "words": ["electric guitar"]}
+{"id": "prod-28", "query": "fridge with french doors", "departments": ["Refrigerators and freezers"], "words": ["french door"]}
+{"id": "prod-29", "query": "front loading washing machine", "departments": ["Washers and dryers"], "words": ["front-load|front load"]}
+{"id": "prod-30", "query": "single cup coffee maker", "departments": ["Coffee and espresso"], "words": ["single|keurig|pod|1-cup"]}
+{"id": "prod-31", "query": "air fryer", "departments": ["Kitchen appliances"], "words": ["fryer"]}
+{"id": "prod-32", "query": "nonstick frying pan", "departments": ["Cookware"], "words": ["nonstick|non-stick", "pan|skillet"]}
+{"id": "prod-33", "query": "cordless stick vacuum", "departments": ["Vacuum cleaners"], "words": ["cordless", "stick"]}
+{"id": "prod-34", "query": "something to cool my bedroom in summer", "departments": ["Heating, cooling and air"], "words": ["fan|air conditioner|cool"]}
+{"id": "prod-35", "query": "ergonomic office chair", "departments": ["Furniture"], "words": ["chair"]}
+{"id": "prod-36", "query": "drone with camera", "departments": ["Drones and remote control"], "words": ["camera|video", "drone|quadcopter|quadrocopter"]}
+{"id": "prod-37", "query": "running shoes", "departments": ["Shoes"], "words": ["shoes|sneakers"]}
+{"id": "prod-38", "query": "leather boots", "departments": ["Shoes"], "words": ["boots"]}
+{"id": "prod-39", "query": "e-reader", "departments": ["E-readers"], "words": []}
+{"id": "prod-40", "query": "warm sweater", "departments": ["Clothing"], "words": ["sweater"]}
+{"id": "prod-41", "query": "wooden toy train", "departments": ["Toys and learning"], "words": ["train"]}
+{"id": "prod-42", "query": "cookbook for beginners", "departments": ["Books"], "words": ["cookbook"]}
+{"id": "prod-43", "query": "hand cream", "departments": ["Skin care"], "words": ["cream"]}
+{"id": "prod-44", "query": "cotton bed sheets", "departments": ["Home and living"], "words": ["sheets"]}
+{"id": "prod-45", "query": "travel guide", "departments": ["Books"], "words": ["travel"]}
+{"id": "prod-46", "query": "summer dress", "departments": ["Clothing"], "words": ["dress"]}
+{"id": "prod-47", "query": "birthday present for 8 year old", "max_price": 40, "departments": ["Toys and learning"], "words": []}
+{"id": "prod-48", "query": "gift for a 5 year old girl", "max_price": 30, "departments": ["Toys and learning"], "words": []}
+{"id": "prod-49", "query": "something to keep my kid busy on a rainy day", "max_price": 50, "departments": ["Toys and learning", "Video games"], "words": []}
+{"id": "prod-50", "query": "present for my mother who loves baking", "max_price": 60, "departments": ["Kitchen appliances", "Cookware", "Blenders and juicers"], "words": []}
+{"id": "prod-51", "query": "gift for someone who likes photography", "max_price": 200, "departments": ["Cameras"], "words": []}
+{"id": "prod-52", "query": "I need strong coffee in the morning", "max_price": 100, "departments": ["Coffee and espresso"], "words": []}
+{"id": "prod-53", "query": "something to clean pet hair from the carpet", "max_price": 200, "departments": ["Vacuum cleaners"], "words": []}
+{"id": "prod-54", "query": "my room is too hot in summer", "departments": ["Heating, cooling and air"], "words": []}
+{"id": "prod-55", "query": "pots for cooking pasta for 6 people", "departments": ["Cookware"], "words": []}
+{"id": "prod-56", "query": "watch films outside in the garden", "departments": ["Projectors", "TVs"], "words": []}
+{"id": "prod-57", "query": "gift for a 12 year old who plays guitar", "max_price": 150, "departments": ["Musical instruments"], "words": []}
+{"id": "prod-58", "query": "simple phone for my 80 year old grandfather", "max_price": 100, "departments": ["Cell phones"], "words": []}
+{"id": "prod-59", "query": "track my running and heart rate", "max_price": 150, "departments": ["Smartwatches and fitness trackers"], "words": []}
+{"id": "prod-60", "query": "desk for a home office with 2 monitors", "departments": ["Furniture"], "words": []}
+{"id": "prod-61", "query": "something fun for a 10 year old boy who loves robots", "max_price": 100, "departments": ["Toys and learning", "Drones and remote control"], "words": []}
+{"id": "prod-62", "query": "print photos at home", "departments": ["Printers"], "words": []}

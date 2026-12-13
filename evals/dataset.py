@@ -2,10 +2,14 @@
 
 from __future__ import annotations
 
+import re
+from decimal import Decimal
 from pathlib import Path
 from typing import Literal
 
 from pydantic import BaseModel
+
+from support_agent.schemas import CatalogItem
 
 DATASETS = Path(__file__).parent / "datasets"
 
@@ -26,6 +30,24 @@ class JudgedAnswer(BaseModel):
     case: str
     correct: bool
     answer: str
+
+
+class ProductCase(BaseModel):
+    """A product question. A result is right if it fits all of these conditions."""
+
+    id: str
+    query: str
+    max_price: Decimal | None = None
+    departments: list[str]
+    # Regular expressions. The name or the description has to match each of them.
+    words: list[str] = []
+
+    def fits(self, item: CatalogItem) -> bool:
+        return (
+            item.department in self.departments
+            and (self.max_price is None or item.price <= self.max_price)
+            and all(re.search(word, item.text.lower()) for word in self.words)
+        )
 
 
 class ChatCase(BaseModel):
@@ -54,7 +76,7 @@ class HandoffCase(ChatCase):
 class ToolCase(ChatCase):
     """What the last turn has to do. Values may hold placeholders such as `{delivered_on}`."""
 
-    kind: Literal["lookup", "rules", "both", "refund", "handover", "conversation"]
+    kind: Literal["lookup", "rules", "both", "refund", "handover", "conversation", "products"]
     # All of these. "a|b" means that either one is fine.
     expected_tools: list[str]
     expected_args: dict[str, str] = {}
@@ -66,6 +88,10 @@ class ToolCase(ChatCase):
 
 def load_rag_cases(path: Path = DATASETS / "rag.jsonl") -> list[RagCase]:
     return _load(RagCase, path)
+
+
+def load_product_cases(path: Path = DATASETS / "products.jsonl") -> list[ProductCase]:
+    return _load(ProductCase, path)
 
 
 def load_judged_answers(path: Path = DATASETS / "judge.jsonl") -> list[JudgedAnswer]:

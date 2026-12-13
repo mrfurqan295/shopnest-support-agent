@@ -1,0 +1,2154 @@
+[
+{
+  "setup": "vector",
+  "questions": 62,
+  "right_results": 0.7483870967741936,
+  "first_right": 0.8709677419354839,
+  "found": {
+    "prod-01": [
+      "Acer - Aspire One Cloudbook 14 14\" Refurbished Laptop - Intel Celeron - 2GB - 64GB eMMC Solid State Drive",
+      "Acer - Aspire 15.6\" Refurbished Laptop - Intel Celeron - 4GB - 500GB Hard Drive",
+      "Acer - 15.6\" Refurbished Chromebook - Intel Celeron - 4GB - 16GB Solid State Drive",
+      "x Discovery Kids - Activity Laptop",
+      "Acer - 15.6\" Refurbished Chromebook - Intel Celeron - 4GB Memory - 16GB Solid State Drive"
+    ],
+    "prod-02": [
+      "Acer - Predator 15 G9-591-70XR 15.6\" Laptop - Intel Core i7 - 16GB Memory - 1TB Hard Drive + 256GB Solid State Drive",
+      "MSI - GT72S Dominator Pro G-220 17.3\" Laptop - Intel Core i7 - 32GB Memory - 1TB Hard Drive + 256GB Solid State Drive",
+      "MSI - GT72S Dominator Pro G-219 17.3\" Laptop - Intel Core i7 - 16GB Memory - 1TB Hard Drive + 128GB Solid State Drive",
+      "MSI - GT72S Dominator G-037 17.3\" Laptop - Intel Core i7 - 16GB Memory - 1TB Hard Drive + 128GB Solid State Drive",
+      "MSI - GT72 Dominator Pro G-034 17.3\" Laptop - Intel Core i7 - 24GB Memory - 1TB Hard Drive + 256GB Solid State Drive"
+    ],
+    "prod-03": [
+      "Apple - Macbook - 12\" Display - Intel Core M5 - 8GB Memory - 512GB Flash Storage",
+      "Apple - Macbook - 12\" Display - Intel Core M - 8GB Memory - 512GB Flash Storage",
+      "Apple - Macbook - 12\" Display - Intel Core M3 - 8GB Memory - 256GB Flash Storage",
+      "Apple - MacBook - 12\" Display - Intel Core M - 8GB Memory - 256GB Flash Storage",
+      "x Apple - 27\" iMac with Retina 5K display - Intel Core i5 (3.2GHz) - 8GB Memory - 1TB Hard Drive"
+    ],
+    "prod-04": [
+      "Microsoft - Surface Book 2-in-1 13.5\" Touch-Screen Laptop - Intel Core i7 - 16GB Memory - 1TB Solid State Drive",
+      "HP - Spectre x360 2-in-1 13.3\" Touch-Screen Laptop - Intel Core i7 - 8GB - 1TB Solid State Drive",
+      "x Microsoft - Surface Book 2-in-1 13.5\" Touch-Screen Laptop - Intel Core i5 - 8GB Memory - 128GB Solid State Drive",
+      "Microsoft - Surface Book 2-in-1 13.5\" Touch-Screen Laptop - Intel Core i7 - 16GB Memory - 512GB Solid State Drive",
+      "Microsoft - Surface Book 2-in-1 13.5\" Touch-Screen Laptop - Intel Core i7 - 8GB Memory - 256GB Solid State Drive"
+    ],
+    "prod-05": [
+      "CyberPowerPC - Gamer Ultra Desktop - AMD FX-Series - 8GB Memory - 1TB Hard Drive",
+      "CybertronPC - Unleashed-G9 Desktop - AMD FX-Series - 8GB Memory - 1TB Hard Drive",
+      "CyberPowerPC - Gamer Ultra Desktop - AMD FX-Series - 16GB Memory - 1TB Hard Drive",
+      "CyberPowerPC - Gamer Ultra Desktop - AMD FX-Series - 16GB Memory - 2TB Hard Drive",
+      "x Corsair - M65 RGB USB Gaming Mouse"
+    ],
+    "prod-06": [
+      "Apple - 12.9-Inch iPad Pro with Wi-Fi - 32 GB",
+      "Apple - 12.9-Inch iPad Pro with Wi-Fi - 128GB",
+      "Apple - 12.9-Inch iPad Pro with Wi-Fi + Cellular - 128GB",
+      "Apple - 9.7-Inch iPad Pro with WiFi - 256GB",
+      "Apple - 9.7-Inch iPad Pro with WiFi - 32GB"
+    ],
+    "prod-07": [
+      "x Viewsonic - Widescreen 23.6 Inches LCD Monitor 1920 x 1080 1000:1",
+      "x Asus - Designo 29\" LCD Monitor",
+      "Dell - SE2716H 27\" LED Curved HD Monitor",
+      "Dell - S2716DG G-SYNC 27\" LED Monitor",
+      "x Asus - 23.6\" LCD Monitor"
+    ],
+    "prod-08": [
+      "HP - Deskjet 3633 Wireless All-In-One Printer",
+      "Epson - Expression Home XP-330 Small-in-One Wireless All-In-One Printer",
+      "HP - OfficeJet 4650 Wireless All-In-One Printer",
+      "Epson - Expression Home XP-430 Small-in-One Wireless All-In-One Printer",
+      "Canon - PIXMA MG5722 Wireless All-In-One Printer"
+    ],
+    "prod-09": [
+      "Mechanical keyboard",
+      "x Hal Leonard - Axiom Portable Keyboard with 61 Piano-Size Semi-Weighted Keys",
+      "Razer - BlackWidow X Chroma Mechanical Gaming Keyboard",
+      "x Yamaha - Piaggero Portable Keyboard with 76 Full-Size Touch-Sensitive Keys",
+      "x Casio - Workstation Keyboard with 76 Touch-Sensitive Keys"
+    ],
+    "prod-10": [
+      "Microsoft - Mobile Mouse 1850 Wireless Mouse",
+      "Logitech - Wireless Mouse M525",
+      "Logitech - M310 Wireless Mouse",
+      "Logitech - M525 Wireless Mouse",
+      "Logitech - M320 Wireless Scroll Mouse"
+    ],
+    "prod-11": [
+      "x Seagate - Backup Plus 4TB External USB 3.0/2.0 Portable Hard Drive",
+      "x Seagate - 1TB Internal SATA Hybrid Hard Drive for Desktops",
+      "x Seagate - Backup Plus Fast 4TB External USB 3.0 Portable Hard Drive",
+      "x Seagate - Backup Plus Slim 2TB External USB 3.0/2.0 Portable Hard Drive",
+      "x WD - Blue 1TB Internal SATA Hard Drive for Desktops (OEM/Bare Drive)"
+    ],
+    "prod-12": [
+      "x Kingston Technology - 32GB Ultimate CompactFlash Card",
+      "x SanDisk - Extreme 64GB CompactFlash Memory Card",
+      "x SanDisk - Extreme Pro 32GB SDHC Memory Card",
+      "SanDisk - Extreme Pro 64GB SDXC UHS-I Memory Card",
+      "Kingston - 64GB microSDHC Class 10 Memory Card"
+    ],
+    "prod-13": [
+      "NETGEAR - N300 Wireless-N Repeater and Range Extender",
+      "TP-LINK - AC1200 Wi-Fi Range Extender with Ethernet Port",
+      "Linksys - AC1200 Smart Wi-Fi Router with 4-Port Ethernet Switch",
+      "NETGEAR - AC750 Wi-Fi Range Extender Wall Plug",
+      "Linksys - Wireless-N Range Extender"
+    ],
+    "prod-14": [
+      "Samsung - Galaxy Express 4G Cell Phone (Unlocked)",
+      "Samsung - Galaxy S 5 4G Cell Phone (Unlocked)",
+      "Samsung - Galaxy S III 4G Cell Phone (Unlocked)",
+      "x Samsung - Rugby III Cell Phone (Unlocked)",
+      "Samsung - Galaxy Note 4 4G Cell Phone (Unlocked)"
+    ],
+    "prod-15": [
+      "x Wireless headphones",
+      "Audio-Technica - ATH-ANC7B QuietPoint Active Noise-Cancelling Closed-Back Headphones",
+      "Etymotic - ETY-Plugs High-Fidelity Earplugs",
+      "Sony - Noise-Canceling Over-the-Ear Headphones",
+      "x Last-season earbuds"
+    ],
+    "prod-16": [
+      "Polk Audio - BOOM Swimmer Duo Portable Bluetooth Waterproof Speaker",
+      "Altec Lansing - Mini Life Jacket Portable Bluetooth Speaker",
+      "Polk Audio - BOOM Swimmer Jr. Portable Bluetooth Waterproof Speaker",
+      "FUGOO - Sport Waterproof Bluetooth Speaker",
+      "ECOXGEAR - ECOXBT Waterproof Floating Bluetooth Speaker"
+    ],
+    "prod-17": [
+      "Definitive Technology - W Studio Soundbar with 8\" Wireless Subwoofer and Wi-Fi Music Streaming",
+      "Yamaha - Soundbar System with Dual Built-in Subwoofers",
+      "Samsung - 6.1-Channel Curved Soundbar System with Wireless Subwoofer",
+      "Sony - 2.1-Channel Soundbar System with Wireless Subwoofer",
+      "Samsung - 3.1-Channel Soundbar System with Wireless Subwoofer"
+    ],
+    "prod-18": [
+      "Ion Audio - Vinyl Motion Portable Turntable",
+      "Ion Audio - Vinyl Motion Deluxe Portable Turntable",
+      "Ion Audio - Archive LP Turntable",
+      "Grace Digital - Victoria Tunewriter III USB Recordable Turntable",
+      "Ion Audio - Classic LP Turntable"
+    ],
+    "prod-19": [
+      "LG - 55\" Class (54.6\" Diag.) - LED - 2160p - Smart - 4K Ultra HD TV with High Dynamic Range",
+      "x LG - 49\" Class (48.5\" Diag.) - LED - 2160p - Smart - 4K Ultra HDTV",
+      "LG - 55\" Class - (54.6\" Diag.) - LED - 2160p - Smart - 4K Ultra HD TV",
+      "Samsung - 55\" Class (54.6\" Diag.) - LED - 2160p - Smart - 4K Ultra HD TV with High Dynamic Range",
+      "x LG - 49\" Class - (48.7\" Diag.) - LED - 2160p - Smart - 4K Ultra HD TV"
+    ],
+    "prod-20": [
+      "x Canon - VIXIA HF G20 32GB HD Flash Memory Camcorder",
+      "Canon - EOS Rebel T6i DSLR Camera (Body Only)",
+      "Canon - EOS 7D Mark II DSLR Camera (Body Only)",
+      "x Canon - VIXIA HF G30 HD Flash Memory Camcorder",
+      "x Canon - VIXIA Mini X HD Flash Memory Camcorder"
+    ],
+    "prod-21": [
+      "Sony - AS200 HD Action Camera",
+      "ACTIVEON - CX HD Action Camera",
+      "Sony - AS200 HD Action Cam",
+      "ACTIVEON - DX HD Action Camera",
+      "Sony - HDR-AS50 HD Action Camera with Live View Remote"
+    ],
+    "prod-22": [
+      "Fitbit - Alta Activity Tracker (Large)",
+      "Fitbit - Flex Wireless Activity Tracker",
+      "Fitbit - Alta Activity Tracker (Small)",
+      "Fitbit - Charge Wireless Activity Tracker (Small)",
+      "Fitbit - Charge Wireless Activity Tracker (Large)"
+    ],
+    "prod-23": [
+      "VTech - Safe&Sound 2-Camera Baby Monitor",
+      "Motorola - Video Baby Monitor",
+      "VTech - Safe&Sound Baby Monitor",
+      "Lorex - Add-On Wireless Pan-Tilt Camera for Lorex Baby CARE 'N' SHARE Baby Monitors",
+      "Levana - Ovia Baby Video Monitor"
+    ],
+    "prod-24": [
+      "oort - SmartLED Smart LED Bulb",
+      "Sengled - Pulse 15W Dimmable BR-30 LED Light Bulb, 55W Equivalent",
+      "Sengled - Pulse Solo 12.5W Dimmable A-21 LED Light Bulb, 45W Equivalent",
+      "Sengled - Pulse 15W Dimmable BR-30 LED Light Bulbs, 55W Equivalent (2-Count)",
+      "Philips - hue Multicolor BR-30 Smart LED Light Bulb - Multicolor"
+    ],
+    "prod-25": [
+      "Microsoft - Refurbished Xbox One 500GB Console",
+      "Microsoft - Xbox One 1TB Console Tom Clancy's The Division Bundle",
+      "Microsoft - Xbox One Rise of the Tomb Raider Bundle",
+      "Microsoft - Xbox One Special Edition Console Quantum Break Bundle",
+      "Microsoft - Xbox One The Lego Movie Videogame Bundle"
+    ],
+    "prod-26": [
+      "Super Mario Maker - Nintendo Wii U",
+      "New Super Mario Bros. U + New Super Luigi U - Nintendo Wii U",
+      "Mario Tennis: Ultra Smash - Nintendo Wii U",
+      "x Nintendo - Wii U 32GB Console Deluxe Set with Mario Kart 8",
+      "Nintendo Selects: Super Mario 3D World - Nintendo Wii U"
+    ],
+    "prod-27": [
+      "Epiphone - Les Paul Special-II LTD Electric Guitar Player Pack - Vintage Sunburst",
+      "x Epiphone - 6-String Dreadnought Acoustic Guitar - Vintage Sunburst",
+      "Archer - Designed Series 6-String Full-Size Thinline Electric Guitar - Sunburst",
+      "Archer - Designed Series 6-String Full-Size Thinline Electric Guitar",
+      "Epiphone - Les Paul Special-II LTD Electric Guitar Performance Pack - Ebony"
+    ],
+    "prod-28": [
+      "Frigidaire - Gallery 27.2 Cu. Ft. French Door Refrigerator - Ebony",
+      "Frigidaire - Gallery 27.2 Cu. Ft. French Door Refrigerator",
+      "Frigidaire - 27.6 Cu. Ft. French Door Refrigerator",
+      "Frigidaire - Gallery 27.7 Cu. Ft. French Door Refrigerator with Thru-the-Door Ice and Water",
+      "Frigidaire - Gallery 22.6 Cu. Ft. Frost-Free Counter-Depth French Door Refrigerator with Thru-the-Door Ice and Water"
+    ],
+    "prod-29": [
+      "x GE - 4.2 Cu. Ft. 13-Cycle Top-Loading Washer",
+      "x GE - 4.2 Cu. Ft. 14-Cycle Top-Loading Washer",
+      "LG - 4.5 Cu. Ft. 10-Cycle High-Efficiency Front-Loading Washer",
+      "x GE - 4.6 Cu. Ft. 14-Cycle Top-Loading Washer",
+      "Bosch - 2.2 Cu. Ft. 15-Cycle High-Efficiency Compact Front-Loading Washer"
+    ],
+    "prod-30": [
+      "Better Chef - Personal Coffeemaker",
+      "x Cuisinart - Grind & Brew Coffee Maker",
+      "x Hamilton Beach - BrewStation Coffee Maker",
+      "x Mr. Coffee - Coffee Maker",
+      "Mr. Coffee - Single-Cup Coffeemaker"
+    ],
+    "prod-31": [
+      "Chefman - Express Air Fryer",
+      "Elite - 3-1/2-Quart Deep Fryer",
+      "Elite Platinum - 3.5-Quart Air Fryer",
+      "E'Cucina - Healthy Air Fryer",
+      "T-Fal - UNO Deep Fryer"
+    ],
+    "prod-32": [
+      "Anolon - 12\" Nonstick Stir-Fry Pan with Helper Handle",
+      "Cuisinart - Chef's Classic Nonstick 8\" Skillet",
+      "Brentwood - 9.5\" Nonstick Aluminum Frying Pan",
+      "Brentwood - 8\" Nonstick Aluminum Frying Pan",
+      "Brentwood - 13\" Nonstick Aluminum Frying Pan"
+    ],
+    "prod-33": [
+      "Eureka - Quick-Up Bagless Cordless 2-in-1 Stick Vac",
+      "Hoover - Linx Cordless Stick Vacuum",
+      "Dirt Devil - 360° Reach Pro Bagless Cordless Stick Vacuum",
+      "Panasonic - Bagless Cordless 2-in-1 Handheld/Stick Vacuum",
+      "Dyson - V6 Animal Bagless Cordless Stick Vacuum"
+    ],
+    "prod-34": [
+      "Comfort Glow - Briarton Electric Heater - Heritage Oak",
+      "Comfort Glow - Devonshire Electric Heater - Vintage Oak",
+      "Endless Summer - Electric Heater",
+      "Comfort Glow - Warrington Electric Heater",
+      "Comfort Glow - D&H Comfort Glow Electric Heater - Oak/chestnut"
+    ],
+    "prod-35": [
+      "Office Star Furniture - Ergonomic Chair with Double Air Grid Back and Mesh Seat",
+      "Studio Designs - Contour Office Chair",
+      "Office Star - EMM Series Woven Mesh Back Office Chair",
+      "Studio Designs - Ergo Pro Drafting Chair",
+      "Office Star Furniture - High-Back Eco Leather Executive Chair"
+    ],
+    "prod-36": [
+      "DJI - Phantom 3 Professional Flying Camera",
+      "DJI - Phantom 3 Advanced Flying Camera",
+      "Parrot - AR.Drone 2.0 Elite Quadricopter",
+      "Quadrone - I-Sight Quadcopter",
+      "Parrot - Hydrofoil Orak Drone"
+    ],
+    "prod-37": [
+      "Running shoes",
+      "Canvas sneakers",
+      "Leather boots",
+      "Clearance sandals",
+      "x adidas - miCoach Smart Run GPS Watch"
+    ],
+    "prod-38": [
+      "Leather boots",
+      "x Canvas sneakers",
+      "x Clearance sandals",
+      "x Running shoes",
+      "x OSP Designs - Eco Leather Chair W/Padded Arms And Coated Base"
+    ],
+    "prod-39": [
+      "Refurbished e-reader",
+      "Amazon - Kindle Oasis - Merlot",
+      "Amazon - Kindle Paperwhite",
+      "Amazon - Kindle Oasis",
+      "Amazon - Kindle Paperwhite 3G"
+    ],
+    "prod-40": [
+      "Merino wool sweater",
+      "x Linen shirt",
+      "x Rain jacket",
+      "x Cotton T-shirt",
+      "x Cotton bed sheets"
+    ],
+    "prod-41": [
+      "Wooden train set",
+      "x Building blocks",
+      "x 1000-piece puzzle",
+      "x Toy Soldiers: War Chest Hall of Fame Edition - PlayStation 4",
+      "x Toy Soldiers: War Chest Hall of Fame Edition - Xbox One"
+    ],
+    "prod-42": [
+      "Beginner's cookbook",
+      "x Better Chef - Classic 0.3-Cu. Ft. Toaster Oven",
+      "x Better Chef - 4-Slice Toaster Oven",
+      "x Better Chef - 4-Slice Toaster",
+      "x Better Chef - 12\" Fryer"
+    ],
+    "prod-43": [
+      "Hand cream",
+      "x Vitamin C serum",
+      "x Philips Norelco - Axe Body Groomer",
+      "x Clearance sandals",
+      "x Hair dryer"
+    ],
+    "prod-44": [
+      "Cotton bed sheets",
+      "x Cotton T-shirt",
+      "x Linen shirt",
+      "x Bed Head - High-Def Spirals Tourmaline Ceramic 3/4\" Spiral Iron",
+      "x Comfort Products Inc. - Coublo Writing Desk"
+    ],
+    "prod-45": [
+      "Travel guide to Japan",
+      "x Travel Adventures with Hello Kitty - Nintendo 3DS",
+      "x ECO STYLE - Sports Voyage Rolling Backpack",
+      "x Beginner's cookbook",
+      "x Panorama View - Nintendo Wii U"
+    ],
+    "prod-46": [
+      "Clearance summer dress",
+      "x Linen shirt",
+      "x Rain jacket",
+      "x Cotton T-shirt",
+      "x Merino wool sweater"
+    ],
+    "prod-47": [
+      "Discovery Kids - Activity Laptop",
+      "Discovery Kids - Firefly Night-Light Kids' Constellation Projector",
+      "The Young Scientists Club - Set 3 - Minerals, Crystals and Fossils Kits",
+      "The Young Scientists Club - The Magic School Bus Going Green Kit",
+      "The Young Scientists Club - The Magic School Bus Back in Time with the Dinosaurs Kit"
+    ],
+    "prod-48": [
+      "The Young Scientists Club - The Magic School Bus Going Green Kit",
+      "LeapFrog - LeapTV Disney Sofia the First Video Game",
+      "Discovery Kids - Activity Laptop",
+      "LeapFrog - Disney Sofia the First Sofia's New Friends Interactive Storybook",
+      "LeapFrog - Barbie Malibu Mysteries Learning Game"
+    ],
+    "prod-49": [
+      "The Young Scientists Club - The Magic School Bus Going Green Kit",
+      "The Young Scientists Club - Set 9 - Magnetism, Static Electricity and Tornadoes, Clouds and Water Cycle Kits",
+      "The Young Scientists Club - The Magic School Bus Back in Time with the Dinosaurs Kit",
+      "The Young Scientists Club - The Magic School Bus Blasting Off with Erupting Volcanoes Kit",
+      "The Young Scientists Club - The Magic School Bus Solar Energy to the Rescue Kit"
+    ],
+    "prod-50": [
+      "Cake Boss - Deluxe 9\" x 5\" Loaf Pan",
+      "Cake Boss - Deluxe 10\" x 15\" Cookie Pan",
+      "Better Chef - Classic 0.3-Cu. Ft. Toaster Oven",
+      "Cake Boss - Novelty 6-Cup Nonstick Mini Pie Pan",
+      "Cake Boss - Deluxe 12-Cup Muffin Pan"
+    ],
+    "prod-51": [
+      "Canon - PowerShot ELPH 180 20.0-Megapixel Digital Camera",
+      "x Elenco - 30mm Mobile Telescope",
+      "Canon - PowerShot ELPH 190 20.0-Megapixel Digital Camera",
+      "Nikon - Coolpix S3700 20.1-Megapixel Digital Camera",
+      "VTech - Kidizoom Action Camera"
+    ],
+    "prod-52": [
+      "Mr. Coffee - Brewer",
+      "Better Chef - Personal Coffeemaker",
+      "Mr. Coffee - Coffee Maker",
+      "Hamilton Beach - BrewStation 40-Cup Coffee Urn",
+      "Hamilton Beach - BrewStation Coffee Maker"
+    ],
+    "prod-53": [
+      "x HoMedics - Brethe Air Cleaner Air Purifier",
+      "Fuller Brush - Jiffy Maid Bagless Pet Upright Vacuum",
+      "BISSELL - Pet Hair Eraser HEPA Bagless Canister Vacuum",
+      "BISSELL - Symphony Pet All-in-One Vacuum and Steam Mop",
+      "Rug Doctor - Portable Spot Cleaner"
+    ],
+    "prod-54": [
+      "Comfort Glow - Warrington Electric Heater",
+      "Comfort Glow - Briarton Electric Heater - Heritage Oak",
+      "Holmes - Electric Fan Heater",
+      "Vornadobaby - Sunny Nursery Heater",
+      "Comfort Glow - Ashton Electric Stove Heater"
+    ],
+    "prod-55": [
+      "Rachael Ray - Cucina 8-Quart Pasta Pot",
+      "Rachael Ray - 8-Quart Covered Pasta Etc. Pot",
+      "Cook Pro - 8-Quart and 12-Quart Stock Pots",
+      "Ballarini - Verona 6-Piece Cookware Set",
+      "Cuisinart - Chef's Classic 6-Quart Sauce Pot"
+    ],
+    "prod-56": [
+      "x Plants vs Zombies: Garden Warfare 2 - Windows",
+      "x Plants vs Zombies: Garden Warfare 2 - PlayStation 4",
+      "x Plants vs Zombies: Garden Warfare 2 - Xbox One",
+      "x Plants vs Zombies: Garden Warfare 2 Deluxe Edition - Xbox One",
+      "x Plants vs Zombies: Garden Warfare 2 Deluxe Edition - PlayStation 4"
+    ],
+    "prod-57": [
+      "Luna Guitar - Luna Safari Dolphin SAF DPN Acoustic Guitar with Gig Bag Included",
+      "ChordBuddy - Jr. 6-String Half-Size Acoustic Guitar",
+      "Archer Guitars - 6-String 3/4-Size Baby Classical Guitar",
+      "x Rocksmith 2014 Edition - Xbox One",
+      "Chord Buddy - 6-String Dreadnought Acoustic Guitar"
+    ],
+    "prod-58": [
+      "AT&T GoPhone - ZTE Z223 No-Contract Cell Phone",
+      "AT&T GoPhone - Motorola Moto E with 8GB Memory No-Contract Cell Phone",
+      "AT&T GoPhone - Z432 No-Contract Cell Phone",
+      "AT&T GoPhone - Microsoft Lumia 640 4G LTE with 8GB Memory No-Contract Cell Phone",
+      "Verizon Wireless Prepaid - HTC Desire 526 4G LTE with 8GB Memory No-Contract Cell Phone"
+    ],
+    "prod-59": [
+      "Sportline - Cardio 660 Men's Heart Rate Monitor",
+      "Fitbit - Charge HR Activity Tracker + Heart Rate ( X-large)",
+      "Sportline - Cardio 660 Women's Heart Rate Monitor",
+      "Sportline - SOLO 965 Women's Heart Rate Monitor",
+      "Fitbit - Charge HR Activity Tracker + Heart Rate (Large)"
+    ],
+    "prod-60": [
+      "Simpli Home - Avalon Computer Desk",
+      "Studio Designs - Graphix II Desk",
+      "Homestar - Multifunctional Desk",
+      "Studio Designs - Europa Split-Top Desk",
+      "Homestar - Laptop Desk"
+    ],
+    "prod-61": [
+      "pi lab - Edwin the Duck Interactive Toy",
+      "x Mighty No. 9 - Nintendo Wii U",
+      "x Mighty No. 9 - PlayStation 4",
+      "x Mighty No. 9 - Xbox One",
+      "Engino - 8-in-1 Simple Machines Set"
+    ],
+    "prod-62": [
+      "Canon - SELPHY CP1200 Wireless Photo Printer",
+      "Canon - PIXMA PRO-100 Wireless Inkjet Printer",
+      "Canon - PIXMA iP8720 Wireless Photo Printer",
+      "Epson - SureColor P400 Wireless Printer",
+      "Canon - imageCLASS LBP251dw Wireless Black-and-White Laser Printer"
+    ]
+  }
+},
+{
+  "setup": "keyword",
+  "questions": 62,
+  "right_results": 0.5473118279569892,
+  "first_right": 0.6612903225806451,
+  "found": {
+    "prod-01": [
+      "Lenovo - ThinkPad 14\" Refurbished Laptop - Intel Core 2 Duo - 2GB Memory - 160GB Hard Drive",
+      "HP - Elitebook 14\" Refurbished Laptop - Intel Core i5 - 4GB Memory - 160GB Hard Drive",
+      "Dell - Latitude 14\" Refurbished Laptop - Intel Core 2 Duo - 2GB Memory - 160GB Hard Drive",
+      "Dell - Inspiron 14\" Laptop - Intel Celeron - 2GB Memory - 32GB eMMC Flash Memory",
+      "HP - 15.6\" Laptop - AMD A6-Series - 4GB Memory - 500GB Hard Drive"
+    ],
+    "prod-02": [
+      "x Game of Thrones - A Telltale Game Series (Season Pass Disc) - Xbox One",
+      "x Game of Thrones - A Telltale Game Series (Season Pass Disc) - PlayStation 4",
+      "x Microsoft - Xbox One 500GB Name Your Game Bundle",
+      "x Mario & Sonic at the Rio 2016 Olympic Games - Nintendo Wii U",
+      "x Sony - PlayStation 4 Console Limited Edition Uncharted 4 Bundle - Gray Blue with Custom Silk Screened Artwork"
+    ],
+    "prod-03": [
+      "Apple - MacBook Pro with Retina display - 13.3\" Display - 8GB Memory - 512GB Flash Storage",
+      "Apple - MacBook Pro with Retina display - 13.3\" Display - 16GB Memory - 1TB Flash Storage",
+      "Apple - Macbook - 12\" Display - Intel Core M3 - 8GB Memory - 256GB Flash Storage",
+      "Apple - Macbook - 12\" Display - Intel Core M5 - 8GB Memory - 512GB Flash Storage",
+      "Apple - MacBook - 12\" Display - Intel Core M - 8GB Memory - 256GB Flash Storage"
+    ],
+    "prod-04": [
+      "Toshiba - Satellite Radius 15.6\" 4K Ultra HD Touch-Screen Laptop - Intel Core i7 - 8GB Memory - 256GB Solid State Drive",
+      "HP - Spectre x360 2-in-1 13.3\" Touch-Screen Laptop - Intel Core i7 - 8GB Memory - 512GB Solid State Drive",
+      "HP - Spectre x360 2-in-1 13.3\" Touch-Screen Laptop - Intel Core i7 - 8GB Memory - 256GB Solid State Drive",
+      "HP - Omen 15.6\" Touch-Screen Laptop - Intel Core i7 - 16GB Memory - 512GB Solid State Drive",
+      "Toshiba - Satellite Radius 2-in-1 12.5\" 4K Ultra HD Touch-Screen Laptop - Intel Core i7 - 8GB Memory - 256GB Solid State Drive"
+    ],
+    "prod-05": [
+      "x CybertronPC - Patriot Desktop - AMD A4-Series - 8GB Memory - 1TB Hard Drive",
+      "CybertronPC - Hellion Desktop - AMD FX-Series - 16GB Memory - 1TB Hard Drive",
+      "x Dell - Refurbished OptiPlex Desktop - Intel Core 2 Duo - 2GB Memory - 160GB Hard Drive",
+      "x Dell - Refurbished OptiPlex Desktop - Intel Core 2 Duo - 4GB Memory - 1TB Hard Drive",
+      "x HP - Refurbished Elite Desktop - Intel Core 2 Duo - 4GB Memory - 500GB Hard Drive"
+    ],
+    "prod-06": [
+      "x Jensen - Docking Speaker Station for Select Apple iPod, iPad and iPhone Models",
+      "Apple - 12.9- Inch iPad Pro with Wi-Fi + Cellular - 256 GB",
+      "Apple - 12.9- Inch iPad Pro with Wi-Fi - 256 GB",
+      "x iLive - 2.1-Ch. Wireless Bluetooth Speaker System for Apple iPod, iPhone and iPad",
+      "x Jensen - Docking Digital Music System for Apple iPad, iPod and iPhone"
+    ],
+    "prod-07": [
+      "AOC - 27\" LED HD Gaming Monitor",
+      "Dell - 27\" IPS LED 4K UHD Monitor",
+      "Asus - 27\" LED HD Monitor",
+      "ViewSonic - 27\" IPS LED 4K UHD Monitor",
+      "HP - Pavilion 27\" VA Curved HD Monitor"
+    ],
+    "prod-08": [
+      "Epson - Expression Home XP-330 Small-in-One Wireless All-In-One Printer",
+      "Epson - Expression Home XP-430 Small-in-One Wireless All-In-One Printer",
+      "Canon - PIXMA MX492 Wireless All-In-One Printer",
+      "Canon - PIXMA MG5720 Wireless All-In-One Printer",
+      "Canon - PIXMA MG5722 Wireless All-In-One Printer"
+    ],
+    "prod-09": [
+      "ROCCAT - Ryos MK Advanced Mechanical Gaming Keyboard",
+      "AZIO - MGK 1 RGB mechanical keyboard",
+      "Logitech - G610 Orion Red Backlit Mechanical Gaming Keyboard",
+      "Razer - BlackWidow X Chroma Mechanical Gaming Keyboard",
+      "Razer - BlackWidow Ultimate Stealth Mechanical Gaming Keyboard"
+    ],
+    "prod-10": [
+      "Insignia - Wireless Keyboard and Wireless Optical Mouse",
+      "Microsoft - Mobile Mouse 1850 Wireless Mouse",
+      "Logitech - MK270 Wireless Keyboard and Mouse",
+      "x bem wireless - EXO Active Gear Wireless Beanie Headphones",
+      "x bem wireless - EXO Active Gear Wireless Headband Headphones"
+    ],
+    "prod-11": [
+      "x j5 create - Hard Drive Enclosure for 3.5\" SATA Hard Drives",
+      "x WD - Purple 1TB Internal Serial ATA Hard Drive (OEM/Bare Drive)",
+      "LaCie - Rugged Mini 1TB External USB 3.0/2.0 Hard Drive",
+      "x WD - Blue 1TB Internal Serial ATA Hard Drive for Laptops (OEM/Bare Drive)",
+      "G-Technology - G-DRIVE mobile with Thunderbolt 1TB External USB 3.0 Portable Hard Drive"
+    ],
+    "prod-12": [
+      "x Energizer - 64-in-1 USB 2.0 Memory Card Reader/Writer",
+      "x Eye-Fi - Mobi 32GB SD Class 10 Memory Card",
+      "x Acer - 14\" TravelMate Notebook - 4 GB Memory - 500 GB Hard Drive",
+      "x Kingston - 16 GB Secure Digital High Capacity (SDHC) - 1 Card",
+      "x Kingston - 8 GB Secure Digital High Capacity (SDHC) - 1 Card"
+    ],
+    "prod-13": [
+      "NETGEAR - Nighthawk AC1900 Wi-Fi Router with VDSL/ADSL Modem",
+      "D-Link - N300 Cloud 802.11g/n Wireless Router with 4-Port Switch",
+      "NETGEAR - Trek Wireless-N Travel Router and Range Extender",
+      "D-Link - 802.11ac Wireless Gigabit Router",
+      "D-Link - AC3200 Ultra Wireless-AC Wi-Fi Router"
+    ],
+    "prod-14": [
+      "x Exelium - Wireless Receiver Patch for Samsung Galaxy S 5 Cell Phones",
+      "x Lenmar - Wireless Charger Receiver for Samsung Galaxy S III Cell Phones",
+      "Samsung - Galaxy Note 4 4G Cell Phone (Unlocked)",
+      "x Samsung - Wall Charger",
+      "Samsung - Galaxy Express 4G Cell Phone (Unlocked)"
+    ],
+    "prod-15": [
+      "Sony - Noise-Canceling Over-the-Ear Headphones",
+      "Able Planet - Musicians' Choice Around-the-Ear Headphones and SI170 Series Earbud Headphones",
+      "Panasonic - Noise-Canceling Headphones",
+      "Audio-Technica - ATH-ANC7B QuietPoint Active Noise-Cancelling Closed-Back Headphones",
+      "Tumi T-Tech - Over-the-Ear Headphones"
+    ],
+    "prod-16": [
+      "Polk Audio - BOOM Swimmer Duo Portable Bluetooth Waterproof Speaker",
+      "Polk Audio - BOOM Swimmer Jr. Portable Bluetooth Waterproof Speaker",
+      "NUU - Splash Extreme Indoor/Outdoor Waterproof Bluetooth Speaker",
+      "FUGOO - Style Waterproof Bluetooth Wireless Speaker",
+      "FUGOO - Sport Waterproof Bluetooth Speaker"
+    ],
+    "prod-17": [
+      "Sony - 2.1-Channel TV Sound System with Dual Built-In Subwoofers",
+      "x Definitive Technology - Mythos 200 W Sound Bar Speaker - Wall Mountable, Table Mountable, Shelf Mountable",
+      "LG - 2.1-Channel Soundbar with Wireless Subwoofer",
+      "x Yamaha - 2.1 120 W Home Audio Sound Bar Speaker - Wireless Speaker(s)",
+      "KEF - T Series 5.1-Channel Home Theater Speaker System with Powered Subwoofer"
+    ],
+    "prod-18": [
+      "x Ematic - 9\" Portable DVD Player with Swivel Screen",
+      "x Ematic - 7\" Portable DVD Player with Swivel Screen",
+      "x Sylvania - Compact DVD Player",
+      "x GPX - DVD Player",
+      "x Craig - 9\" TFT Portable DVD Player with Swivel Screen"
+    ],
+    "prod-19": [
+      "Insignia - 55\" Class (54.5\" Diag.) - LED - 4K Ultra HD TV - Smart - Roku TV",
+      "VIZIO - 55\" Class (55\" Diag.) - LED - 2160p - Smart - 4K Ultra HD TV",
+      "Sony - 55\" Class (54-1/2\" Diag.) - LED - 2160p - Smart - 3D - 4K Ultra HD TV with High Dynamic Range",
+      "Samsung - 55\" Class (54.6\" Diag.) - LED - 2160p - Smart - 3D - 4K Ultra HD TV",
+      "x Insignia - 50\" Class (49.5\" Diag.) - LED - 4K Ultra HD TV - Smart - Roku TV"
+    ],
+    "prod-20": [
+      "Canon - EOS Rebel T5 DSLR Camera with 18-55mm and 75-300mm Lenses",
+      "Canon - EOS Rebel T6i DSLR Camera (Body Only)",
+      "Canon - EOS Rebel T6s DSLR Camera (Body Only)",
+      "Canon - EOS 5DS DSLR Camera (Body Only)",
+      "Canon - EOS 5DS R DSLR Camera (Body Only)"
+    ],
+    "prod-21": [
+      "Kodak - PixPro SP360 HD Action Camera Aqua Sport Pack",
+      "Kodak - PIXPRO SP360 HD Action Camera Explorer Pack",
+      "AEE - HD Action Camera",
+      "Kodak - PIXPRO SP1 HD Waterproof Action Camera",
+      "Polaroid - XS100i HD Waterproof Sports Action Camera"
+    ],
+    "prod-22": [
+      "Fitbit - Charge HR Activity Tracker + Heart Rate (Small/Medium) - Tangerine",
+      "Fitbit - Flex Wireless Activity Tracker - Tangerine",
+      "Fitbit - Flex Wireless Activity Tracker",
+      "Fitbit - Blaze Smart Fitness Watch (Small)",
+      "Fitbit - Blaze Smart Fitness Watch (Large)"
+    ],
+    "prod-23": [
+      "Levana - Lila 4-Channel Digital Video Baby Monitoring System",
+      "Lorex - Add-On Wireless Pan-Tilt Camera for Lorex Baby CARE 'N' SHARE Baby Monitors",
+      "Levana - Ovia Baby Video Monitor",
+      "Motorola - Video Baby Monitor",
+      "Levana - Alexa 5 LCD Video Baby Monitor"
+    ],
+    "prod-24": [
+      "Elgato - Avea 7W Smart LED Light Bulb - Multicolor",
+      "Playbulb - Rainbow Multicolor Smart LED Light Bulb - Multicolor",
+      "Playbulb - Color Multicolor Smart LED Speaker Light Bulb - Multicolor",
+      "oort - SmartLED Smart LED Bulb",
+      "Philips - hue Multicolor BR-30 Smart LED Light Bulb - Multicolor"
+    ],
+    "prod-25": [
+      "Microsoft - Xbox One 1TB Console Tom Clancy's The Division Bundle",
+      "Microsoft - Xbox One Special Edition Console Quantum Break Bundle",
+      "Microsoft - Refurbished Xbox One 500GB Console",
+      "Microsoft - Xbox One The Lego Movie Videogame Bundle",
+      "Microsoft - Refurbished Xbox One with Kinect Bundle"
+    ],
+    "prod-26": [
+      "New Super Mario Bros. U + New Super Luigi U - Nintendo Wii U",
+      "Mario & Sonic at the Rio 2016 Olympic Games - Nintendo Wii U",
+      "Mario Party 10 with Mario amiibo Figure Bundle - Nintendo Wii U",
+      "x Minecraft: Wii U Edition - Nintendo Wii U",
+      "x Nintendo - Wii U 32GB Console Deluxe Set with Mario Kart 8"
+    ],
+    "prod-27": [
+      "Epiphone - Les Paul Special-II LTD Electric Guitar Player Pack - Vintage Sunburst",
+      "Epiphone - Les Paul Special-II LTD Electric Guitar Performance Pack - Ebony",
+      "x Archer Guitars - SB10 4-String Full-Size P-Style Electric Bass Guitar",
+      "x Luna Guitar - Safari Acoustic Guitar",
+      "Dean - Custom Zone 6-String Full-Size Electric Guitar"
+    ],
+    "prod-28": [
+      "LG - 29.8 Cu. Ft. 4-Door Door-In-Door French Door Refrigerator",
+      "LG - Door-in-Door 29.9 Cu. Ft. 4-Door French Door Refrigerator with Thru-the-Door Ice and Water",
+      "LG - 29.7 Cu. Ft. 4-Door Door-in-Door French Door Refrigerator",
+      "LG - Door-in-Door 23.9 Cu. Ft. French Door Refrigerator with Thru-the-Door Ice and Water",
+      "LG - Door-in-Door 28.6 Cu. Ft. French Door Refrigerator with Thru-the-Door Ice and Water"
+    ],
+    "prod-29": [
+      "x Brother - Embroidery Machine",
+      "x Singer - Heavy Duty 32-Stitch Sewing Machine",
+      "x Singer - 32-Stitch Sewing Machine",
+      "x Brother - Simplicity 138-Stitch Sewing and Quilting Machine",
+      "x Brother - 27-Stitch Sewing Machine"
+    ],
+    "prod-30": [
+      "BUNN - Single-Cup Multi-Use Home Coffee Brewer",
+      "x Nostalgia Electrics - Retro Series '50's Style 12-Cup Coffee Maker",
+      "Mr. Coffee - Single-Serve Keurig K-Cup Brewer",
+      "x Cuisinart - Coffee on Demand 12-Cup Programmable Coffeemaker",
+      "x Andis - One-Cup Coffee Maker"
+    ],
+    "prod-31": [
+      "x Rabbit Air - BioGS Air Purifier",
+      "x Hamilton Beach - True Air Allergen Reducer Air Purifier",
+      "x Shop-Vac - Shop-Air AM300 Air Blower",
+      "x Shop-Vac - Shop-Air Medium Air Mover",
+      "x HoMedics - Brethe Air Cleaner Air Purifier"
+    ],
+    "prod-32": [
+      "Brentwood - 12\" Nonstick Aluminum Frying Pan",
+      "Brentwood - 8\" Nonstick Aluminum Frying Pan",
+      "Brentwood - 9\" Nonstick Aluminum Frying Pan",
+      "Brentwood - 10\" Nonstick Aluminum Frying Pan",
+      "Brentwood - 13\" Nonstick Aluminum Frying Pan"
+    ],
+    "prod-33": [
+      "Dyson - V6 Motorhead Bagless Cordless Stick Vacuum - Fuchsia/Iron",
+      "Dyson - V6 Absolute Bagless Cordless Stick Vacuum",
+      "Dyson - V6 Bagless Cordless Stick Vacuum",
+      "Dyson - V6 Animal Bagless Cordless Stick Vacuum",
+      "Dirt Devil - Extreme Power Bagless Cordless Stick Vacuum"
+    ],
+    "prod-34": [
+      "Luma Comfort - 4.7-Quart Cool Mist Humidifier",
+      "Sunbeam - Cool Mist Impeller Humidifier w/24-Hour Runtime & 1.2-Gal. Tank Capacity w/ 1.03-Gal. Output",
+      "Crane - Germ Defense 1.2-Gal. Warm and Cool Mist Humidifier",
+      "Holmes - Cool Mist Tower Humidifier",
+      "Crane - Sidney the Sheep 1 Gal. Ultrasonic Cool Mist Humidifier"
+    ],
+    "prod-35": [
+      "Lumisource - Lumisource Officer Office Chair in Tangerine",
+      "LumiSource - Lumisource Officer Office Chair in Silver",
+      "Office Star - EMM Series Woven Mesh Back Office Chair",
+      "CorLiving - Leatherette Executive Office Chair",
+      "Office Star Furniture - Woven Mesh Back Office Chair"
+    ],
+    "prod-36": [
+      "x Protocol - Neo-Drone Mini RC Drone",
+      "Quadrone - XLC Drone",
+      "DigiPower - Re-fuel X-Star Drone",
+      "Odyssey Toys - QR-12 Shadow Drone",
+      "x Kodak - PixPro SP360 HD Action Camera Aqua Sport Pack"
+    ],
+    "prod-37": [
+      "Running shoes",
+      "Leather boots",
+      "Canvas sneakers",
+      "Clearance sandals",
+      "x Garmin - Forerunner 230 GPS Running Watch"
+    ],
+    "prod-38": [
+      "Leather boots",
+      "x Comfort Products Inc. - Granton Leather Executive Chair",
+      "x Comfort Products Inc. - Leather Massage Task Chair",
+      "x Comfort Products Inc. - Leather Mid-Back Chair",
+      "x Comfort Products Inc. - Commodore II Big & Tall Leather Executive Chair"
+    ],
+    "prod-39": [
+      "Refurbished e-reader",
+      "Amazon - Kindle Oasis",
+      "Amazon - Kindle Oasis - Merlot",
+      "Amazon - Kindle Paperwhite",
+      "Amazon - Kindle Paperwhite 3G"
+    ],
+    "prod-40": [
+      "x Optimus - 1.7-Gal. Warm Mist Humidifier",
+      "x Crane - Germ Defense 1.2-Gal. Warm and Cool Mist Humidifier",
+      "x Hunter - 1.5 Gal. Ultrasonic Cool and Warm Mist Humidifier",
+      "x Heaven Fresh - 1.58-Gal. Cool and Warm Mist Ultrasonic Humidifier",
+      "x Lasko - Air Logic Warm Bladeless Heater"
+    ],
+    "prod-41": [
+      "Wooden train set",
+      "x Tiggly - Counts Magnetic Counting Toys (5-Count)",
+      "x Elenco - 36\" Edu-Toy Tyrannosaurus Rex Skeleton Model",
+      "x pi lab - Edwin the Duck Interactive Toy",
+      "x 1000-piece puzzle"
+    ],
+    "prod-42": [
+      "Beginner's cookbook",
+      "x Presto - The Official Presto Pressure Cooker Cookbook",
+      "x Vitamix - Professional Series 500 Gallery Collection 64-Oz. Blender",
+      "x Odyssey Toys - Flying Ace Remote-Control Airplane with Sky Launcher",
+      "x Vitamix - 32-Oz. Dry Grains Container"
+    ],
+    "prod-43": [
+      "Hand cream",
+      "x Prestige - Evoluent VM4 Vertical Left-Handed Mouse",
+      "x KitchenAid - 2-Speed Hand Blender",
+      "x Proctor Silex - 2-Speed Hand Blender",
+      "x KitchenAid - 2-Speed Hand Blender - Boysenberry"
+    ],
+    "prod-44": [
+      "Cotton bed sheets",
+      "x Circulon - Bakeware 2-Piece Cookie Sheet Set",
+      "x Brother - ScanNCut High-Tack Adhesive Fabric Support Sheet",
+      "x Brother - ScanNCut Iron-On Fabric Appliqué Contact Sheet",
+      "x Lexmark - CS410DTN Color Printer"
+    ],
+    "prod-45": [
+      "Travel guide to Japan",
+      "x iTouchless - Travel UV Toothbrush Sanitizer and Holder",
+      "x Travel Adventures with Hello Kitty - Nintendo 3DS",
+      "x Vidal Sassoon - 1875W Tourmaline Compact Travel Hair Dryer",
+      "x Heaven Fresh - 0.13-Gal. Ultrasonic Travel Humidifier"
+    ],
+    "prod-46": [
+      "Clearance summer dress",
+      "x Endless Summer - Electric Heater",
+      "x DeLonghi - Verticale Young Fan Heater"
+    ],
+    "prod-47": [
+      "Elenco - 8-Piece Small Human Torso Anatomy Set",
+      "x TP-LINK - 8-Port 10/100/1000 Mbps Gigabit Smart Ethernet Metal Switch",
+      "x Brentwood - 8\" Nonstick Aluminum Frying Pan",
+      "x NETGEAR - 300 Series Unmanaged SOHO 8-Port 10/100/1000 Gigabit Switch",
+      "x Oster - Rametto 8-Piece Cookware Set"
+    ],
+    "prod-48": [
+      "x Oster - Granger 5-Piece Knife Set",
+      "x allocacoc - PowerCube Original 5-Outlet Power Strip",
+      "x Exelium - Wireless Receiver Patch for Samsung Galaxy S 5 Cell Phones",
+      "x Brentwood - 5-Quart Dutch Oven",
+      "x NETGEAR - 200 Series Unmanaged SOHO 5-Port 10/100/1000 Gigabit Switch"
+    ],
+    "prod-49": [
+      "Discovery Kids - Firefly Night-Light Kids' Constellation Projector",
+      "Thames & Kosmos - Kids First Biology Lab Kit",
+      "x MEE audio - KidJamz Kids' On-Ear Headphones",
+      "x Philips Sonicare - For Kids Electric Toothbrush",
+      "x Hamilton Beach - Keep Warm Mode Toaster"
+    ],
+    "prod-50": [
+      "Anchor Hocking - 6-Piece Bake and Take Set",
+      "Anchor Hocking - TrueSeal 10-Piece Baking Dishes Set",
+      "Rachael Ray - Casseroval 4-1/4-Quart Covered Oval Baking Dish - Fennel",
+      "x Mr. Pencil Presents DoodleCraft Video Game for LeapTV Systems - Other",
+      "Philips - Viva Collection Airfryer Baking Pan"
+    ],
+    "prod-51": [
+      "x Primula - Flowering Tea Gift Set",
+      "x Just Dance: Disney Party 2 - Nintendo Wii U",
+      "x Just Dance: Disney Party 2 - Xbox One",
+      "x NBA 2K16 - PlayStation 4",
+      "x NBA 2K16 - Xbox One"
+    ],
+    "prod-52": [
+      "Mr. Coffee - Burr Mill Coffee Grinder",
+      "Mr. Coffee - Coffee Grinder",
+      "Mr. Coffee - Coffee Maker",
+      "Cuisinart - Coffee on Demand 12-Cup Programmable Coffeemaker",
+      "KitchenAid - Coffee and Spice Grinder"
+    ],
+    "prod-53": [
+      "x Andis - RCC Powered Cordless Hair Clipper",
+      "x Wahl - Hair and Beard Haircutting Kit",
+      "x FHI Heat - Technique Tourmaline-Ceramic 1\" Hair-Styling Iron",
+      "x FHI Heat - Technique Nano Weight Tech 1850 Hair Dryer",
+      "x Vidal Sassoon - 1875W Tourmaline Compact Travel Hair Dryer"
+    ],
+    "prod-54": [
+      "Redcore - R4 Infrared Room Heater",
+      "Hamilton Beach - TrueAir Room Air Purifier",
+      "Stadler Form - Fred 1-Gal. Hot Steam Humidifier",
+      "x Brentwood - 32-Oz. Hot Pot",
+      "x Elite Cuisine - Hot Dog Roller Toaster Oven"
+    ],
+    "prod-55": [
+      "x Cuisinart - Cook Central 6-Quart 3-in-1 Multicooker",
+      "x Crock-Pot - Cook and Carry Louisiana State University 6-Qt. Slow Cooker",
+      "x Crock-Pot - Cook and Carry Denver Broncos 6-Qt. Slow Cooker",
+      "x Crock-Pot - Cook and Carry Detroit Lions 6-Qt. Slow Cooker",
+      "x Crock-Pot - Cook and Carry University of Arkansas 6-Qt. Slow Cooker"
+    ],
+    "prod-56": [
+      "x Elevation Lab - NightStand for Apple Watch",
+      "x Griffin Technology - WatchStand Docking Station for Apple Watch",
+      "x Fujifilm - instax mini 8 Instant Film Camera",
+      "x Casio - Men's Solar-Powered Digital Sport Watch",
+      "x Casio - Men's Solar-Powered Digital Watch"
+    ],
+    "prod-57": [
+      "x Brother - ScanNCut 12\" x 12\" Standard Mat",
+      "Luna Guitar - Safari Acoustic Guitar",
+      "x Brother - ScanNCut 12\" x 12\" Photo Scanning Mat",
+      "Luna Guitar - Luna Safari Dolphin SAF DPN Acoustic Guitar with Gig Bag Included",
+      "Archer Guitars - 6-String 3/4-Size Baby Classical Guitar"
+    ],
+    "prod-58": [
+      "x Exelium - Wireless Receiver Patch for Samsung Galaxy S 5 Cell Phones",
+      "x Lenmar - Wireless Charger Receiver for Samsung Galaxy S III Cell Phones",
+      "x Lenmar - Wireless Charger Transmitter for Qi-Enabled Cell Phones",
+      "Microsoft - Lumia 520 with 8GB Memory Cell Phone (Unlocked)",
+      "BLU - WIN JR 4G with 4GB Memory Cell Phone (Unlocked)"
+    ],
+    "prod-59": [
+      "Sportline - Cardio 630 Women's Heart Rate Monitor",
+      "Pyle - Sports Watch with Heart Rate Monitor",
+      "Sportline - Cardio 660 Women's Heart Rate Monitor",
+      "Sportline - SOLO 965 Women's Heart Rate Monitor",
+      "Sportline - Cardio 660 Men's Heart Rate Monitor"
+    ],
+    "prod-60": [
+      "x Motorola - Wireless Home Video Monitors (2-Pack)",
+      "x iON - the home Wireless Security Camera and Monitoring System",
+      "x VTech - Safe&Sound 2-Camera Baby Monitor",
+      "x Motorola - Wireless Home Video Monitor",
+      "x KEF - T Series 5.1-Channel Home Theater Speaker System with Powered Subwoofer"
+    ],
+    "prod-61": [
+      "x Farberware - Classic 10-Piece Cookware Set",
+      "x Hamilton Beach - Smoothie 10-Speed Blender",
+      "x Hamilton Beach - 10-Speed Blender",
+      "x Brentwood - 10-Quart Dutch Oven",
+      "x Brentwood - 10\" Nonstick Aluminum Frying Pan"
+    ],
+    "prod-62": [
+      "x Myfox - Home Alarm Wireless Smart Home Security System",
+      "x Lumen - Sphere Home and Patio Mood Light - Multicolor",
+      "x iON - the home Wireless Security Camera and Monitoring System",
+      "x Korner - Home Security Sensors (3-Pack)",
+      "x Korner - Home Security Add-On Sensor"
+    ]
+  }
+},
+{
+  "setup": "hybrid",
+  "questions": 62,
+  "right_results": 0.7258064516129032,
+  "first_right": 0.8709677419354839,
+  "found": {
+    "prod-01": [
+      "Lenovo - ThinkPad 14\" Refurbished Laptop - Intel Core 2 Duo - 2GB Memory - 160GB Hard Drive",
+      "Acer - 15.6\" Refurbished Laptop - AMD A4-Series - 4GB Memory - 500GB Hard Drive",
+      "Acer - Aspire One Cloudbook 14 14\" Refurbished Laptop - Intel Celeron - 2GB - 64GB eMMC Solid State Drive",
+      "Acer - Aspire 15.6\" Refurbished Laptop - Intel Celeron - 4GB - 500GB Hard Drive",
+      "HP - Elitebook 14\" Refurbished Laptop - Intel Core i5 - 4GB Memory - 160GB Hard Drive"
+    ],
+    "prod-02": [
+      "Acer - Predator 15 G9-591-70XR 15.6\" Laptop - Intel Core i7 - 16GB Memory - 1TB Hard Drive + 256GB Solid State Drive",
+      "x Game of Thrones - A Telltale Game Series (Season Pass Disc) - Xbox One",
+      "MSI - GT72S Dominator Pro G-220 17.3\" Laptop - Intel Core i7 - 32GB Memory - 1TB Hard Drive + 256GB Solid State Drive",
+      "x Game of Thrones - A Telltale Game Series (Season Pass Disc) - PlayStation 4",
+      "MSI - GT72S Dominator Pro G-219 17.3\" Laptop - Intel Core i7 - 16GB Memory - 1TB Hard Drive + 128GB Solid State Drive"
+    ],
+    "prod-03": [
+      "Apple - Macbook - 12\" Display - Intel Core M5 - 8GB Memory - 512GB Flash Storage",
+      "Apple - Macbook - 12\" Display - Intel Core M3 - 8GB Memory - 256GB Flash Storage",
+      "Apple - Macbook - 12\" Display - Intel Core M - 8GB Memory - 512GB Flash Storage",
+      "Apple - MacBook - 12\" Display - Intel Core M - 8GB Memory - 256GB Flash Storage",
+      "Apple - MacBook Pro with Retina display - 13.3\" Display - 8GB Memory - 512GB Flash Storage"
+    ],
+    "prod-04": [
+      "HP - Spectre x360 2-in-1 13.3\" Touch-Screen Laptop - Intel Core i7 - 8GB Memory - 512GB Solid State Drive",
+      "HP - Spectre x360 2-in-1 13.3\" Touch-Screen Laptop - Intel Core i7 - 8GB Memory - 256GB Solid State Drive",
+      "Alienware - R2 13\" Touch-Screen Laptop - Intel Core i7 - 16GB Memory - 256GB Solid State Drive",
+      "Alienware - R2 13\" Touch-Screen Laptop - Intel Core i7 - 16GB Memory - 512GB Solid State Drive",
+      "HP - Spectre x360 2-in-1 15.6\" 4K Ultra HD Touch-Screen Laptop - Intel Core i7 - 16GB Memory - 256GB Solid State Drive"
+    ],
+    "prod-05": [
+      "CybertronPC - Hellion Desktop - AMD FX-Series - 16GB Memory - 1TB Hard Drive",
+      "CyberPowerPC - Gamer Ultra Desktop - AMD FX-Series - 8GB Memory - 1TB Hard Drive",
+      "CybertronPC - Shockwave X6-7500 Desktop - AMD FX-Series - 16GB Memory - 1TB + 8GB Hybrid Hard Drive",
+      "x CybertronPC - Patriot Desktop - AMD A4-Series - 8GB Memory - 1TB Hard Drive",
+      "CybertronPC - Unleashed-G9 Desktop - AMD FX-Series - 8GB Memory - 1TB Hard Drive"
+    ],
+    "prod-06": [
+      "Apple - 12.9- Inch iPad Pro with Wi-Fi - 256 GB",
+      "Apple - iPad Air with Wi-Fi - 32GB",
+      "Apple - iPad Air with Wi-Fi + Cellular - 16GB - (AT&T)",
+      "Apple - iPad Air with Wi-Fi - 16GB",
+      "Apple - iPad mini 2 with Wi-Fi - 32GB"
+    ],
+    "prod-07": [
+      "Dell - S2716DG G-SYNC 27\" LED Monitor",
+      "Dell - SE2716H 27\" LED Curved HD Monitor",
+      "HP - 27\" IPS LED HD Monitor",
+      "Asus - 27\" IPS HD FreeSync Monitor",
+      "Acer - 27\" LED HD FreeSync Monitor"
+    ],
+    "prod-08": [
+      "Epson - Expression Home XP-330 Small-in-One Wireless All-In-One Printer",
+      "Epson - Expression Home XP-430 Small-in-One Wireless All-In-One Printer",
+      "HP - Deskjet 3633 Wireless All-In-One Printer",
+      "Canon - PIXMA MG5722 Wireless All-In-One Printer",
+      "Canon - PIXMA MG5721 Wireless All-In-One Printer"
+    ],
+    "prod-09": [
+      "Razer - BlackWidow X Chroma Mechanical Gaming Keyboard",
+      "Mechanical keyboard",
+      "Razer - BlackWidow Chroma RGB Mechanical Gaming Keyboard",
+      "AZIO - MGK 1 RGB mechanical keyboard",
+      "Razer - BlackWidow Ultimate Stealth Mechanical Gaming Keyboard"
+    ],
+    "prod-10": [
+      "Microsoft - Mobile Mouse 1850 Wireless Mouse",
+      "Logitech - M310 Wireless Mouse",
+      "Logitech - Wireless Mouse M525",
+      "Logitech - M185 Wireless Optical Mouse",
+      "Logitech - MK270 Wireless Keyboard and Mouse"
+    ],
+    "prod-11": [
+      "x Seagate - 1TB Internal SATA Hybrid Hard Drive for Desktops",
+      "x Seagate - Backup Plus 4TB External USB 3.0/2.0 Portable Hard Drive",
+      "x j5 create - Hard Drive Enclosure for 3.5\" SATA Hard Drives",
+      "x WD - Purple 1TB Internal Serial ATA Hard Drive (OEM/Bare Drive)",
+      "x Seagate - Backup Plus Fast 4TB External USB 3.0 Portable Hard Drive"
+    ],
+    "prod-12": [
+      "x Kingston - 8 GB Secure Digital High Capacity (SDHC) - 1 Card",
+      "x Kingston Technology - Ultimate 32 GB CompactFlash Card",
+      "Kingston - 64GB microSDHC Class 10 Memory Card",
+      "x Kingston Technology - 32GB Ultimate CompactFlash Card",
+      "x Energizer - 64-in-1 USB 2.0 Memory Card Reader/Writer"
+    ],
+    "prod-13": [
+      "NETGEAR - Nighthawk AC1900 Wi-Fi Router with VDSL/ADSL Modem",
+      "NETGEAR - Trek Wireless-N Travel Router and Range Extender",
+      "D-Link - AC1900 EXO 802.11a/g/n/ac Wireless Router",
+      "NETGEAR - Nighthawk X4S AC2600 Router",
+      "NETGEAR - N300 Wireless-N Repeater and Range Extender"
+    ],
+    "prod-14": [
+      "Samsung - Galaxy Express 4G Cell Phone (Unlocked)",
+      "Samsung - Galaxy S 5 4G Cell Phone (Unlocked)",
+      "Samsung - Galaxy Note 4 4G Cell Phone (Unlocked)",
+      "Samsung - Galaxy S 4 Mini Cell Phone (Unlocked)",
+      "Samsung - Galaxy Ace 4 Neo with 4GB Memory Cell Phone (Unlocked)"
+    ],
+    "prod-15": [
+      "Sony - Noise-Canceling Over-the-Ear Headphones",
+      "Audio-Technica - ATH-ANC7B QuietPoint Active Noise-Cancelling Closed-Back Headphones",
+      "Panasonic - Noise-Canceling Headphones",
+      "Samson - RTE X Over-the-Ear Headphones",
+      "MEE audio - M9B Wireless Earbud Headphones"
+    ],
+    "prod-16": [
+      "Polk Audio - BOOM Swimmer Duo Portable Bluetooth Waterproof Speaker",
+      "Polk Audio - BOOM Swimmer Jr. Portable Bluetooth Waterproof Speaker",
+      "FUGOO - Sport Waterproof Bluetooth Speaker",
+      "FUGOO - Style Waterproof Bluetooth Wireless Speaker",
+      "ECOXGEAR - ECOXBT Waterproof Floating Bluetooth Speaker"
+    ],
+    "prod-17": [
+      "Harman Kardon - Sabre SB35 8-Channel Soundbar with Wireless Powered Subwoofer",
+      "JBL - Soundbar with 6.5\" Wireless Subwoofer",
+      "Definitive Technology - W Studio Soundbar with 8\" Wireless Subwoofer and Wi-Fi Music Streaming",
+      "Sony - 2.1-Channel TV Sound System with Dual Built-In Subwoofers",
+      "Yamaha - Soundbar System with Dual Built-in Subwoofers"
+    ],
+    "prod-18": [
+      "Ion Audio - Vinyl Motion Portable Turntable",
+      "x Ematic - 9\" Portable DVD Player with Swivel Screen",
+      "Ion Audio - Vinyl Motion Deluxe Portable Turntable",
+      "x Ematic - 7\" Portable DVD Player with Swivel Screen",
+      "Ion Audio - Archive LP Turntable"
+    ],
+    "prod-19": [
+      "LG - 55\" Class (54.6\" Diag.) - LED - 2160p - Smart - 4K Ultra HD TV with High Dynamic Range",
+      "VIZIO - 55\" Class (55\" Diag.) - LED - 2160p - Smart - 4K Ultra HD TV",
+      "LG - 55\" Class - (54.6\" Diag.) - LED - 2160p - Smart - 4K Ultra HD TV",
+      "Samsung - 55\" Class (54.6\" Diag.) - LED - 2160p - Smart - 4K Ultra HD TV with High Dynamic Range",
+      "Samsung - 55\" Class (54.6\" Diag.) - LED - 2160p - Smart - 4K Ultra HD TV"
+    ],
+    "prod-20": [
+      "Canon - EOS Rebel T6i DSLR Camera (Body Only)",
+      "Canon - EOS Rebel T6s DSLR Camera (Body Only)",
+      "Canon - EOS 5D Mark III DSLR Camera (Body Only)",
+      "Canon - EOS 7D Mark II DSLR Camera (Body Only)",
+      "Canon - EOS Rebel SL1 DSLR Camera (Body Only)"
+    ],
+    "prod-21": [
+      "Sony - AS200 HD Action Camera",
+      "AEE - HD Action Camera",
+      "Kodak - PIXPRO SP360 HD Action Camera Explorer Pack",
+      "Kodak - PixPro SP360 HD Action Camera Aqua Sport Pack",
+      "ACTIVEON - CX HD Action Camera"
+    ],
+    "prod-22": [
+      "Fitbit - Flex Wireless Activity Tracker",
+      "Fitbit - Alta Activity Tracker (Large)",
+      "Fitbit - Alta Activity Tracker (Small)",
+      "Fitbit - Flex Wireless Activity Tracker - Tangerine",
+      "Fitbit - Activity Tracker + Heart Rate (Large)"
+    ],
+    "prod-23": [
+      "Motorola - Video Baby Monitor",
+      "Lorex - Add-On Wireless Pan-Tilt Camera for Lorex Baby CARE 'N' SHARE Baby Monitors",
+      "Levana - Ovia Baby Video Monitor",
+      "Levana - Lila 4-Channel Digital Video Baby Monitoring System",
+      "Motorola - Wi-Fi Baby Monitor"
+    ],
+    "prod-24": [
+      "oort - SmartLED Smart LED Bulb",
+      "Elgato - Avea 7W Smart LED Light Bulb - Multicolor",
+      "Philips - hue Multicolor BR-30 Smart LED Light Bulb - Multicolor",
+      "Playbulb - Rainbow Multicolor Smart LED Light Bulb - Multicolor",
+      "Sengled - Pulse 15W Dimmable BR-30 LED Light Bulb, 55W Equivalent"
+    ],
+    "prod-25": [
+      "Microsoft - Xbox One 1TB Console Tom Clancy's The Division Bundle",
+      "Microsoft - Refurbished Xbox One 500GB Console",
+      "Microsoft - Xbox One Special Edition Console Quantum Break Bundle",
+      "Microsoft - Xbox One Rise of the Tomb Raider Bundle",
+      "Microsoft - Xbox One The Lego Movie Videogame Bundle"
+    ],
+    "prod-26": [
+      "New Super Mario Bros. U + New Super Luigi U - Nintendo Wii U",
+      "Super Mario Maker - Nintendo Wii U",
+      "x Nintendo - Wii U 32GB Console Deluxe Set with Mario Kart 8",
+      "Mario Party 10 with Mario amiibo Figure Bundle - Nintendo Wii U",
+      "Nintendo Selects: Super Mario 3D World - Nintendo Wii U"
+    ],
+    "prod-27": [
+      "Epiphone - Les Paul Special-II LTD Electric Guitar Player Pack - Vintage Sunburst",
+      "Epiphone - Les Paul Special-II LTD Electric Guitar Performance Pack - Ebony",
+      "Archer - Designed Series 6-String Full-Size Thinline Electric Guitar - Sunburst",
+      "Dean - Custom Zone 6-String Full-Size Electric Guitar",
+      "Archer - Designed Series 6-String Full-Size Thinline Electric Guitar"
+    ],
+    "prod-28": [
+      "LG - Door-in-Door 29.9 Cu. Ft. 4-Door French Door Refrigerator with Thru-the-Door Ice and Water",
+      "LG - Door-in-Door 28.6 Cu. Ft. French Door Refrigerator with Thru-the-Door Ice and Water",
+      "Samsung - 28.2 Cu. Ft. 4-Door French Door Refrigerator with Thru-the-Door Ice and Water",
+      "Samsung - Chef Collection 34.3 Cu. Ft. 4-Door Flex French Door Refrigerator with Thru-the-Door Ice and Water",
+      "Samsung - Chef Collection 24.1 Cu. Ft. Counter-Depth 4-Door Flex French Door Refrigerator with Thru-the-Door Ice and Water"
+    ],
+    "prod-29": [
+      "Whirlpool - Duet 4.2 Cu. Ft. 9-Cycle High-Efficiency Front-Loading Washer",
+      "Amana - 4.2 Cu. Ft. 7-Cycle High-Efficiency Front-Loading Washer",
+      "Electrolux - 4.4 Cu. Ft. 11-Cycle High-Efficiency Front-Loading Washer with Steam",
+      "x GE - 4.2 Cu. Ft. 13-Cycle Top-Loading Washer",
+      "x Brother - Embroidery Machine"
+    ],
+    "prod-30": [
+      "x Mr. Coffee - Coffee Maker",
+      "Mr. Coffee - Single-Cup Coffeemaker",
+      "BUNN - Single-Cup Multi-Use Home Coffee Brewer",
+      "x Bonjour - 4-Cup Espresso Maker",
+      "x Cuisinart - Coffee on Demand 12-Cup Programmable Coffeemaker"
+    ],
+    "prod-31": [
+      "Chefman - Express Air Fryer",
+      "x Rabbit Air - BioGS Air Purifier",
+      "Elite - 3-1/2-Quart Deep Fryer",
+      "x Hamilton Beach - True Air Allergen Reducer Air Purifier",
+      "Elite Platinum - 3.5-Quart Air Fryer"
+    ],
+    "prod-32": [
+      "Brentwood - 8\" Nonstick Aluminum Frying Pan",
+      "Anolon - 12\" Nonstick Stir-Fry Pan with Helper Handle",
+      "Brentwood - 9\" Nonstick Aluminum Frying Pan",
+      "Brentwood - 12\" Nonstick Aluminum Frying Pan",
+      "Brentwood - 13\" Nonstick Aluminum Frying Pan"
+    ],
+    "prod-33": [
+      "Dyson - V6 Absolute Bagless Cordless Stick Vacuum",
+      "Dyson - V6 Animal Bagless Cordless Stick Vacuum",
+      "Eureka - Quick-Up Bagless Cordless 2-in-1 Stick Vac",
+      "Hoover - Linx Cordless Stick Vacuum",
+      "Dirt Devil - 360° Reach Pro Bagless Cordless Stick Vacuum"
+    ],
+    "prod-34": [
+      "Holmes - Cool Mist Tower Humidifier",
+      "Comfort Glow - Briarton Electric Heater - Heritage Oak",
+      "Luma Comfort - 4.7-Quart Cool Mist Humidifier",
+      "Comfort Glow - Devonshire Electric Heater - Vintage Oak",
+      "Sunbeam - Cool Mist Impeller Humidifier w/24-Hour Runtime & 1.2-Gal. Tank Capacity w/ 1.03-Gal. Output"
+    ],
+    "prod-35": [
+      "Office Star - EMM Series Woven Mesh Back Office Chair",
+      "Office Star Furniture - Ergonomic Chair with Double Air Grid Back and Mesh Seat",
+      "Studio Designs - Contour Office Chair",
+      "Office Star Furniture - ProGrid Manager's Chair",
+      "Office Star Furniture - ProGrid Mesh Manager's Chair"
+    ],
+    "prod-36": [
+      "Quadrone - XLC Drone",
+      "Parrot - Hydrofoil Orak Drone",
+      "DJI - Phantom 3 Professional Flying Camera",
+      "DJI - Phantom 3 Advanced Flying Camera",
+      "Parrot - Airborne Cargo Mars Drone"
+    ],
+    "prod-37": [
+      "Running shoes",
+      "Canvas sneakers",
+      "Leather boots",
+      "Clearance sandals",
+      "x adidas - miCoach Smart Run GPS Watch"
+    ],
+    "prod-38": [
+      "Leather boots",
+      "x Comfort Products Inc. - Granton Leather Executive Chair",
+      "x Comfort Products Inc. - Leather Mid-Back Chair",
+      "x Comfort Products Inc. - Leather Massage Task Chair",
+      "x Office Star Furniture - Faux Leather Manager's Chair"
+    ],
+    "prod-39": [
+      "Refurbished e-reader",
+      "Amazon - Kindle Oasis - Merlot",
+      "Amazon - Kindle Oasis",
+      "Amazon - Kindle Paperwhite",
+      "Amazon - Kindle Paperwhite 3G"
+    ],
+    "prod-40": [
+      "Merino wool sweater",
+      "x Hamilton Beach - Keep Warm Mode Toaster",
+      "x Optimus - 1.7-Gal. Warm Mist Humidifier",
+      "x Linen shirt",
+      "x Crane - Germ Defense 1.2-Gal. Warm and Cool Mist Humidifier"
+    ],
+    "prod-41": [
+      "Wooden train set",
+      "x Building blocks",
+      "x 1000-piece puzzle",
+      "x pi lab - Edwin the Duck Interactive Toy",
+      "x Tiggly - Counts Magnetic Counting Toys (5-Count)"
+    ],
+    "prod-42": [
+      "Beginner's cookbook",
+      "x Better Chef - Classic 0.3-Cu. Ft. Toaster Oven",
+      "x Presto - The Official Presto Pressure Cooker Cookbook",
+      "x Better Chef - 4-Slice Toaster Oven",
+      "x Vitamix - Professional Series 500 Gallery Collection 64-Oz. Blender"
+    ],
+    "prod-43": [
+      "Hand cream",
+      "x Hamilton Beach - Variable-Speed Hand Blender",
+      "x Brentwood - 2-Speed Hand Blender",
+      "x Vitamin C serum",
+      "x Prestige - Evoluent VM4 Vertical Left-Handed Mouse"
+    ],
+    "prod-44": [
+      "Cotton bed sheets",
+      "x Brother - ScanNCut Iron-On Fabric Appliqué Contact Sheet",
+      "x Cotton T-shirt",
+      "x Circulon - Bakeware 2-Piece Cookie Sheet Set",
+      "x Linen shirt"
+    ],
+    "prod-45": [
+      "Travel guide to Japan",
+      "x Travel Adventures with Hello Kitty - Nintendo 3DS",
+      "x NETGEAR - Trek Wireless-N Travel Router and Range Extender",
+      "x iTouchless - Travel UV Toothbrush Sanitizer and Holder",
+      "x ECO STYLE - Sports Voyage Rolling Backpack"
+    ],
+    "prod-46": [
+      "Clearance summer dress",
+      "x Endless Summer - Electric Heater",
+      "x Linen shirt",
+      "x Rain jacket",
+      "x DeLonghi - Verticale Young Fan Heater"
+    ],
+    "prod-47": [
+      "Discovery Kids - Activity Laptop",
+      "Elenco - 8-Piece Small Human Torso Anatomy Set",
+      "Discovery Kids - Firefly Night-Light Kids' Constellation Projector",
+      "x TP-LINK - 8-Port 10/100/1000 Mbps Gigabit Smart Ethernet Metal Switch",
+      "The Young Scientists Club - Set 3 - Minerals, Crystals and Fossils Kits"
+    ],
+    "prod-48": [
+      "x SMS Audio - KidzSafe MyDesign D.I.Y. Girls' On-Ear Headphones",
+      "The Young Scientists Club - The Magic School Bus Going Green Kit",
+      "x Oster - Granger 5-Piece Knife Set",
+      "LeapFrog - LeapTV Disney Sofia the First Video Game",
+      "x allocacoc - PowerCube Original 5-Outlet Power Strip"
+    ],
+    "prod-49": [
+      "Discovery Kids - Firefly Night-Light Kids' Constellation Projector",
+      "Discovery Kids - Activity Laptop",
+      "The Young Scientists Club - The Magic School Bus Going Green Kit",
+      "The Young Scientists Club - Set 9 - Magnetism, Static Electricity and Tornadoes, Clouds and Water Cycle Kits",
+      "Thames & Kosmos - Kids First Biology Lab Kit"
+    ],
+    "prod-50": [
+      "Better Chef - Classic 0.3-Cu. Ft. Toaster Oven",
+      "Better Chef - 4-Slice Toaster Oven",
+      "Cake Boss - Deluxe 9\" x 5\" Loaf Pan",
+      "Anchor Hocking - 6-Piece Bake and Take Set",
+      "Cake Boss - Deluxe 10\" x 15\" Cookie Pan"
+    ],
+    "prod-51": [
+      "Canon - PowerShot ELPH 180 20.0-Megapixel Digital Camera",
+      "x Primula - Flowering Tea Gift Set",
+      "x Elenco - 30mm Mobile Telescope",
+      "x Just Dance: Disney Party 2 - Nintendo Wii U",
+      "Canon - PowerShot ELPH 190 20.0-Megapixel Digital Camera"
+    ],
+    "prod-52": [
+      "Mr. Coffee - Coffee Maker",
+      "Cafe Valet - Dark Roast Coffee Packets (84-Pack)",
+      "Proctor Silex - 60-Cup Coffee Urn",
+      "Café Valet - Decaf Coffee Packets (50-Pack)",
+      "Mr. Coffee - Brewer"
+    ],
+    "prod-53": [
+      "x HoMedics - Brethe Air Cleaner Air Purifier",
+      "x Andis - RCC Powered Cordless Hair Clipper",
+      "Fuller Brush - Jiffy Maid Bagless Pet Upright Vacuum",
+      "x Wahl - Hair and Beard Haircutting Kit",
+      "BISSELL - Pet Hair Eraser HEPA Bagless Canister Vacuum"
+    ],
+    "prod-54": [
+      "x Clearance summer dress",
+      "Endless Summer - Electric Heater",
+      "Comfort Glow - Warrington Electric Heater",
+      "Redcore - R4 Infrared Room Heater",
+      "Comfort Glow - Briarton Electric Heater - Heritage Oak"
+    ],
+    "prod-55": [
+      "x Crock-Pot - Cook and Carry Indianapolis Colts 6-Qt. Slow Cooker",
+      "x Crock-Pot - Cook and Carry Philadelphia Eagles 6-Qt. Slow Cooker",
+      "x Crock-Pot - Cook and Carry Penn State 6-Qt. Slow Cooker",
+      "Rachael Ray - Cucina 8-Quart Pasta Pot",
+      "x Cuisinart - Cook Central 6-Quart 3-in-1 Multicooker"
+    ],
+    "prod-56": [
+      "x Fujifilm - instax Mini 8 Instant Film Camera - Grape",
+      "x Plants vs Zombies: Garden Warfare 2 - Windows",
+      "x Elevation Lab - NightStand for Apple Watch",
+      "x Plants vs Zombies: Garden Warfare 2 - PlayStation 4",
+      "x Griffin Technology - WatchStand Docking Station for Apple Watch"
+    ],
+    "prod-57": [
+      "Luna Guitar - Luna Safari Dolphin SAF DPN Acoustic Guitar with Gig Bag Included",
+      "Archer Guitars - 6-String 3/4-Size Baby Classical Guitar",
+      "ChordBuddy - Jr. 6-String Half-Size Acoustic Guitar",
+      "x Guitar Hero Live - Guitar 2-Pack Bundle - PlayStation 4",
+      "x Guitar Hero Live - Guitar 2-Pack Bundle - Xbox One"
+    ],
+    "prod-58": [
+      "AT&T GoPhone - Microsoft Lumia 640 4G LTE with 8GB Memory No-Contract Cell Phone",
+      "Microsoft - Lumia 520 with 8GB Memory Cell Phone (Unlocked)",
+      "T-Mobile Prepaid - Microsoft Lumia 435 4G with 8GB Memory No-Contract Cell Phone",
+      "Verizon Wireless Prepaid - Motorola Moto E 4G with 8GB Memory No-Contract Cell Phone",
+      "AT&T GoPhone - ZTE Z223 No-Contract Cell Phone"
+    ],
+    "prod-59": [
+      "Sportline - Cardio 660 Men's Heart Rate Monitor",
+      "Sportline - Cardio 660 Women's Heart Rate Monitor",
+      "Sportline - Cardio 630 Women's Heart Rate Monitor",
+      "Sportline - SOLO 965 Women's Heart Rate Monitor",
+      "Fitbit - Charge HR Activity Tracker + Heart Rate ( X-large)"
+    ],
+    "prod-60": [
+      "Simpli Home - Avalon Computer Desk",
+      "x Motorola - Wireless Home Video Monitors (2-Pack)",
+      "Studio Designs - Graphix II Desk",
+      "x iON - the home Wireless Security Camera and Monitoring System",
+      "Homestar - Multifunctional Desk"
+    ],
+    "prod-61": [
+      "pi lab - Edwin the Duck Interactive Toy",
+      "x Farberware - Classic 10-Piece Cookware Set",
+      "x Mighty No. 9 - Nintendo Wii U",
+      "x Hamilton Beach - Smoothie 10-Speed Blender",
+      "x Mighty No. 9 - PlayStation 4"
+    ],
+    "prod-62": [
+      "Canon - SELPHY CP1200 Wireless Photo Printer",
+      "x Myfox - Home Alarm Wireless Smart Home Security System",
+      "Canon - PIXMA PRO-100 Wireless Inkjet Printer",
+      "x Lumen - Sphere Home and Patio Mood Light - Multicolor",
+      "Canon - PIXMA iP8720 Wireless Photo Printer"
+    ]
+  }
+},
+{
+  "setup": "hybrid_rerank",
+  "questions": 62,
+  "right_results": 0.767741935483871,
+  "first_right": 0.9193548387096774,
+  "found": {
+    "prod-01": [
+      "x Discovery Kids - Activity Laptop",
+      "HP - Elitebook 14\" Refurbished Laptop - Intel Core i5 - 4GB Memory - 160GB Hard Drive",
+      "Lenovo - ThinkPad 14\" Refurbished Laptop - Intel Core 2 Duo - 2GB Memory - 160GB Hard Drive",
+      "Dell - Latitude 14\" Refurbished Laptop - Intel Core 2 Duo - 2GB Memory - 160GB Hard Drive",
+      "Acer - 15.6\" Refurbished Laptop - AMD A4-Series - 4GB Memory - 500GB Hard Drive"
+    ],
+    "prod-02": [
+      "Acer - Predator 15 G9-591-70XR 15.6\" Laptop - Intel Core i7 - 16GB Memory - 1TB Hard Drive + 256GB Solid State Drive",
+      "MSI - GT72S Dominator Pro G-219 17.3\" Laptop - Intel Core i7 - 16GB Memory - 1TB Hard Drive + 128GB Solid State Drive",
+      "MSI - GT72S Dominator Pro G-220 17.3\" Laptop - Intel Core i7 - 32GB Memory - 1TB Hard Drive + 256GB Solid State Drive",
+      "MSI - GT72 Dominator Pro G-034 17.3\" Laptop - Intel Core i7 - 24GB Memory - 1TB Hard Drive + 256GB Solid State Drive",
+      "MSI - GT72S Dominator G-037 17.3\" Laptop - Intel Core i7 - 16GB Memory - 1TB Hard Drive + 128GB Solid State Drive"
+    ],
+    "prod-03": [
+      "Apple - MacBook - 12\" Display - Intel Core M - 8GB Memory - 256GB Flash Storage",
+      "Apple - Macbook - 12\" Display - Intel Core M - 8GB Memory - 512GB Flash Storage",
+      "Apple - Macbook - 12\" Display - Intel Core M5 - 8GB Memory - 512GB Flash Storage",
+      "Apple - MacBook Pro with Retina display - 13.3\" Display - 8GB Memory - 512GB Flash Storage",
+      "Apple - MacBook Pro with Retina display - 13.3\" Display - 16GB Memory - 1TB Flash Storage"
+    ],
+    "prod-04": [
+      "Microsoft - Surface Book 2-in-1 13.5\" Touch-Screen Laptop - Intel Core i7 - 16GB Memory - 1TB Solid State Drive",
+      "HP - Spectre x360 2-in-1 13.3\" Touch-Screen Laptop - Intel Core i7 - 8GB - 1TB Solid State Drive",
+      "Alienware - R2 13\" Touch-Screen Laptop - Intel Core i7 - 16GB Memory - 256GB Solid State Drive",
+      "Alienware - R2 13\" Touch-Screen Laptop - Intel Core i7 - 16GB Memory - 512GB Solid State Drive",
+      "HP - Spectre x360 2-in-1 13.3\" Touch-Screen Laptop - Intel Core i7 - 8GB Memory - 256GB Solid State Drive"
+    ],
+    "prod-05": [
+      "CyberPowerPC - Gamer Ultra Desktop - AMD FX-Series - 8GB Memory - 1TB Hard Drive",
+      "CyberPowerPC - Gamer Ultra Desktop - AMD FX-Series - 16GB Memory - 1TB Hard Drive",
+      "CyberPowerPC - Gamer Ultra Desktop - AMD FX-Series - 16GB Memory - 2TB Hard Drive",
+      "x Corsair - M65 RGB USB Gaming Mouse",
+      "CybertronPC - Shockwave X6-7500 Desktop - AMD FX-Series - 16GB Memory - 1TB + 8GB Hybrid Hard Drive"
+    ],
+    "prod-06": [
+      "Apple - 12.9- Inch iPad Pro with Wi-Fi - 256 GB",
+      "Apple - 12.9-Inch iPad Pro with Wi-Fi - 32 GB",
+      "Apple - iPad Air with Wi-Fi + Cellular - 16GB - (AT&T)",
+      "Apple - iPad Air with Wi-Fi - 32GB",
+      "Apple - iPad mini 2 with Wi-Fi - 32GB"
+    ],
+    "prod-07": [
+      "AOC - 27\" LED Curved HD Monitor",
+      "Dell - SE2716H 27\" LED Curved HD Monitor",
+      "Asus - 27\" 3D LCD HD Monitor",
+      "AOC - 27\" LED HD Gaming Monitor",
+      "Asus - 27\" IPS HD FreeSync Monitor"
+    ],
+    "prod-08": [
+      "Epson - WorkForce WF-2630 Wireless All-In-One Printer",
+      "HP - Deskjet 3633 Wireless All-In-One Printer",
+      "Canon - PIXMA MX492 Wireless All-In-One Printer",
+      "Canon - PIXMA MG5721 Wireless All-In-One Printer",
+      "Canon - PIXMA MG5722 Wireless All-In-One Printer"
+    ],
+    "prod-09": [
+      "Mechanical keyboard",
+      "Hori - EDGE 201 Mechanical Gaming Keyboard",
+      "AZIO - MGK 1 RGB mechanical keyboard",
+      "ROCCAT - Ryos Series Mechanical Gaming Keyboard",
+      "Razer - BlackWidow Ultimate Stealth Mechanical Gaming Keyboard"
+    ],
+    "prod-10": [
+      "Logitech - M310 Wireless Mouse",
+      "Logitech - M185 Wireless Optical Mouse",
+      "Logitech - Wireless Mouse M525",
+      "HP - x3000 Wireless Optical Mouse",
+      "HP - X4000 Wireless Laser Mouse"
+    ],
+    "prod-11": [
+      "LaCie - Rugged Mini 1TB External USB 3.0/2.0 Hard Drive",
+      "G-Technology - G-DRIVE mobile with Thunderbolt 1TB External USB 3.0 Portable Hard Drive",
+      "x Seagate - 1TB Internal SATA Hybrid Hard Drive for Desktops",
+      "x WD - Blue 1TB Internal Serial ATA Hard Drive for Laptops (OEM/Bare Drive)",
+      "x WD - Purple 1TB Internal Serial ATA Hard Drive (OEM/Bare Drive)"
+    ],
+    "prod-12": [
+      "SanDisk - Extreme Pro 64GB SDXC UHS-I Memory Card",
+      "Kingston - 64GB microSDHC Class 10 Memory Card",
+      "x SanDisk - Extreme 64GB CompactFlash Memory Card",
+      "x Kingston - 8 GB Secure Digital High Capacity (SDHC) - 1 Card",
+      "x Energizer - 64-in-1 USB 2.0 Memory Card Reader/Writer"
+    ],
+    "prod-13": [
+      "Linksys - AC1200 Smart Wi-Fi Router with 4-Port Ethernet Switch",
+      "D-Link - AC1900 EXO 802.11a/g/n/ac Wireless Router",
+      "NETGEAR - Nighthawk AC1900 Wi-Fi Router with VDSL/ADSL Modem",
+      "D-Link - 802.11ac Wireless Gigabit Router",
+      "NETGEAR - AC750 Wi-Fi Range Extender Wall Plug"
+    ],
+    "prod-14": [
+      "Samsung - Galaxy S 5 4G Cell Phone (Unlocked)",
+      "Samsung - Galaxy Note 4 4G Cell Phone (Unlocked)",
+      "Samsung - Galaxy Express 4G Cell Phone (Unlocked)",
+      "Samsung - Galaxy S 4 Mini Cell Phone (Unlocked)",
+      "Samsung - Galaxy S6 4G with 64GB Memory Cell Phone (Unlocked)"
+    ],
+    "prod-15": [
+      "Panasonic - Noise-Canceling Headphones",
+      "Sony - Noise-Canceling Over-the-Ear Headphones",
+      "Audio-Technica - ATH-ANC7B QuietPoint Active Noise-Cancelling Closed-Back Headphones",
+      "Samson - RTE X Over-the-Ear Headphones",
+      "Able Planet - Musicians' Choice Around-the-Ear Headphones and SI170 Series Earbud Headphones"
+    ],
+    "prod-16": [
+      "ECOXGEAR - ECOROX Waterproof Bluetooth Speaker",
+      "ECOXGEAR - ECOPEBBLE Bluetooth Waterproof Speaker",
+      "FUGOO - Style Waterproof Bluetooth Wireless Speaker",
+      "ECOXGEAR - ECOSTONE Bluetooth Waterproof Speaker",
+      "FUGOO - Sport Waterproof Bluetooth Speaker"
+    ],
+    "prod-17": [
+      "Harman Kardon - Sabre SB35 8-Channel Soundbar with Wireless Powered Subwoofer",
+      "LG - 2.1-Channel Soundbar with Wireless Subwoofer",
+      "Sony - 2.1-Channel Soundbar System with Wireless Subwoofer",
+      "JBL - Soundbar with 6.5\" Wireless Subwoofer",
+      "Samsung - 6.1-Channel Curved Soundbar System with Wireless Subwoofer"
+    ],
+    "prod-18": [
+      "x Sylvania - Compact DVD Player",
+      "x GPX - DVD Player",
+      "x Ematic - 7\" Portable DVD Player with Swivel Screen",
+      "x Ematic - 9\" Portable DVD Player with Swivel Screen",
+      "Ion Audio - Vinyl Motion Portable Turntable"
+    ],
+    "prod-19": [
+      "Samsung - 55\" Class (54.6\" Diag.) - LED - 2160p - Smart - 4K Ultra HD TV with High Dynamic Range",
+      "Samsung - 55\" Class (54.6\" Diag.) - LED - 2160p - Smart - 4K Ultra HD TV",
+      "Sony - 55\" Class (54.6\" Diag.) - LED - 2160p - Smart - 4K Ultra HD TV",
+      "LG - 55\" Class (54.6\" Diag.) - LED - 2160p - Smart - 4K Ultra HD TV with High Dynamic Range",
+      "VIZIO - 55\" Class (55\" Diag.) - LED - 2160p - Smart - 4K Ultra HD TV"
+    ],
+    "prod-20": [
+      "Canon - EOS 6D DSLR Camera (Body Only)",
+      "Canon - EOS Rebel T6s DSLR Camera (Body Only)",
+      "Canon - EOS 5D Mark III DSLR Camera (Body Only)",
+      "Canon - EOS 7D Mark II DSLR Camera (Body Only)",
+      "Canon - EOS Rebel T5 DSLR Camera with 18-55mm and 75-300mm Lenses"
+    ],
+    "prod-21": [
+      "360fly - 4K Action Camera",
+      "AEE - HD Action Camera",
+      "ACTIVEON - DX HD Action Camera",
+      "ACTIVEON - LX HD Action Camera",
+      "ACTIVEON - CX HD Action Camera"
+    ],
+    "prod-22": [
+      "Fitbit - Flex Wireless Activity Tracker",
+      "Fitbit - Charge Wireless Activity Tracker (Small)",
+      "Fitbit - Flex Wireless Activity and Sleep Tracker Wristband",
+      "Fitbit - Alta Activity Tracker (Small)",
+      "Fitbit - Blaze Smart Fitness Watch (Large)"
+    ],
+    "prod-23": [
+      "Levana - Ovia Baby Video Monitor",
+      "Motorola - Video Baby Monitor",
+      "Motorola - Digital Wireless Video Baby Monitor",
+      "Levana - Alexa 5 LCD Video Baby Monitor",
+      "Levana - Lila 4-Channel Digital Video Baby Monitoring System"
+    ],
+    "prod-24": [
+      "LIFX - White 900 BR-30 Smart LED Light Bulb",
+      "oort - SmartLED Smart LED Bulb",
+      "Playbulb - Rainbow Multicolor Smart LED Light Bulb - Multicolor",
+      "Elgato - Avea 7W Smart LED Light Bulb - Multicolor",
+      "Philips - hue Multicolor BR-30 Smart LED Light Bulb - Multicolor"
+    ],
+    "prod-25": [
+      "Microsoft - Refurbished Xbox One 500GB Console",
+      "Microsoft - Refurbished Xbox One with Kinect Bundle",
+      "Microsoft - Xbox One 1TB Console Tom Clancy's The Division Bundle",
+      "Microsoft - Xbox One 500GB Gears of War: Ultimate Edition Bundle",
+      "Microsoft - Xbox One Special Edition Console Quantum Break Bundle"
+    ],
+    "prod-26": [
+      "Mario Party 10 with Mario amiibo Figure Bundle - Nintendo Wii U",
+      "Mario Kart 8 - Nintendo Wii U",
+      "New Super Mario Bros. U + New Super Luigi U - Nintendo Wii U",
+      "Mario Party 10 - Nintendo Wii U",
+      "Super Mario Maker - Nintendo Wii U"
+    ],
+    "prod-27": [
+      "Schecter - Omen-6 6-String Electric Guitar",
+      "Archer - Designed Series 6-String Full-Size Thinline Electric Guitar",
+      "Archer - Designed Series DC-10HC 6-String Full-Size Double-Cutaway Solid-Body Electric Guitar",
+      "x Archer Guitars - SB10 4-String Full-Size P-Style Electric Bass Guitar",
+      "Archer - Designed Series 6-String Full-Size Thinline Electric Guitar - Sunburst"
+    ],
+    "prod-28": [
+      "Samsung - 24.7 Cu. Ft. 4-Door French Door Refrigerator with Thru-the-Door Ice and Water",
+      "Samsung - 28.2 Cu. Ft. 4-Door French Door Refrigerator with Thru-the-Door Ice and Water",
+      "LG - Door-in-Door 29.9 Cu. Ft. 4-Door French Door Refrigerator with Thru-the-Door Ice and Water",
+      "Samsung - 22.6 Cu. Ft. Counter-Depth 4-Door French Door Refrigerator with Thru-the-Door Ice and Water",
+      "LG - Door-in-Door 28.6 Cu. Ft. French Door Refrigerator with Thru-the-Door Ice and Water"
+    ],
+    "prod-29": [
+      "Whirlpool - Duet 4.2 Cu. Ft. 9-Cycle High-Efficiency Front-Loading Washer",
+      "Electrolux - 4.4 Cu. Ft. 11-Cycle High-Efficiency Front-Loading Washer with Steam",
+      "LG - 4.5 Cu. Ft. 10-Cycle High-Efficiency Front-Loading Washer",
+      "Amana - 4.2 Cu. Ft. 7-Cycle High-Efficiency Front-Loading Washer",
+      "x GE - 4.2 Cu. Ft. 13-Cycle Top-Loading Washer"
+    ],
+    "prod-30": [
+      "Mr. Coffee - Single-Cup Coffeemaker",
+      "BUNN - Single-Cup Multi-Use Home Coffee Brewer",
+      "Hamilton Beach - BrewStation 40-Cup Coffee Urn",
+      "x Cuisinart - Coffee on Demand 12-Cup Programmable Coffeemaker",
+      "x Mr. Coffee - Coffee Maker"
+    ],
+    "prod-31": [
+      "Chefman - Express Air Fryer",
+      "E'Cucina - Healthy Air Fryer",
+      "Elite Platinum - 3.5-Quart Air Fryer",
+      "T-Fal - UNO Deep Fryer",
+      "Elite - 3-1/2-Quart Deep Fryer"
+    ],
+    "prod-32": [
+      "Ballarini - Rialto 8\" Nonstick Frying Pan",
+      "Brentwood - 9.5\" Nonstick Aluminum Frying Pan",
+      "Brentwood - 7\" Nonstick Aluminum Frying Pan",
+      "Brentwood - 9\" Nonstick Aluminum Frying Pan",
+      "Brentwood - 8\" Nonstick Aluminum Frying Pan"
+    ],
+    "prod-33": [
+      "Dyson - V6 Animal Bagless Cordless Stick Vacuum",
+      "Dyson - V6 Bagless Cordless Stick Vacuum",
+      "Dyson - V6 Absolute Bagless Cordless Stick Vacuum",
+      "Hoover - Linx Cordless Stick Vacuum",
+      "Dirt Devil - 360° Reach Pro Bagless Cordless Stick Vacuum"
+    ],
+    "prod-34": [
+      "Endless Summer - Electric Heater",
+      "Luma Comfort - 4.7-Quart Cool Mist Humidifier",
+      "Crane - Germ Defense 1.2-Gal. Warm and Cool Mist Humidifier",
+      "Comfort Glow - Warrington Electric Heater",
+      "Comfort Glow - D&H Comfort Glow Electric Heater - Oak/chestnut"
+    ],
+    "prod-35": [
+      "Office Star Furniture - Ergonomic Chair with Double Air Grid Back and Mesh Seat",
+      "Studio Designs - Contour Office Chair",
+      "Office Star Furniture - ProGrid Manager's Chair",
+      "Office Star Furniture - Faux Leather Manager's Chair",
+      "Office Star Furniture - ProGrid Mesh Manager's Chair"
+    ],
+    "prod-36": [
+      "Quadrone - XLC Drone",
+      "DJI - Phantom 3 Advanced Flying Camera",
+      "Parrot - AR.Drone 2.0 Elite Quadricopter",
+      "Parrot - Airborne Cargo Mars Drone",
+      "Parrot - Hydrofoil Orak Drone"
+    ],
+    "prod-37": [
+      "Running shoes",
+      "Leather boots",
+      "Canvas sneakers",
+      "Clearance sandals",
+      "x Runphones - Wireless Headband Headphones"
+    ],
+    "prod-38": [
+      "Leather boots",
+      "x OSP Designs - Eco Leather Chair W/Padded Arms And Coated Base",
+      "x Comfort Products Inc. - Leather Executive Chair",
+      "x OSP Designs - Eco Leather Chair W/Padded Arms And Coated Base - Wine",
+      "x Comfort Products Inc. - Granton Leather Executive Chair"
+    ],
+    "prod-39": [
+      "Refurbished e-reader",
+      "Amazon - Kindle Oasis",
+      "Amazon - Kindle Paperwhite",
+      "Amazon - Kindle Paperwhite 3G",
+      "Amazon - Kindle Oasis - Merlot"
+    ],
+    "prod-40": [
+      "Merino wool sweater",
+      "x Optimus - 1.7-Gal. Warm Mist Humidifier",
+      "x Heaven Fresh - 1.58-Gal. Cool and Warm Mist Ultrasonic Humidifier",
+      "x Hunter - 1.5 Gal. Ultrasonic Cool and Warm Mist Humidifier",
+      "x Crane - Germ Defense 1.2-Gal. Warm and Cool Mist Humidifier"
+    ],
+    "prod-41": [
+      "Wooden train set",
+      "x pi lab - Edwin the Duck Interactive Toy",
+      "x Building blocks",
+      "x 1000-piece puzzle",
+      "x Engino - 8-in-1 Simple Machines Set"
+    ],
+    "prod-42": [
+      "Beginner's cookbook",
+      "x Presto - The Official Presto Pressure Cooker Cookbook",
+      "x Vitamix - Professional Series 500 Gallery Collection 64-Oz. Blender",
+      "x Vitamix - 32-Oz. Dry Grains Container",
+      "x Better Chef - 8-Piece Cookware Set"
+    ],
+    "prod-43": [
+      "Hand cream",
+      "x KitchenAid - 2-Speed Hand Blender",
+      "x Proctor Silex - 2-Speed Hand Blender",
+      "x Hamilton Beach - Variable-Speed Hand Blender",
+      "x Brentwood - 2-Speed Hand Blender"
+    ],
+    "prod-44": [
+      "Cotton bed sheets",
+      "x Cotton T-shirt",
+      "x Brother - ScanNCut High-Tack Adhesive Fabric Support Sheet",
+      "x Circulon - Bakeware 2-Piece Cookie Sheet Set",
+      "x Bed Head - High-Def Spirals Tourmaline Ceramic 3/4\" Spiral Iron"
+    ],
+    "prod-45": [
+      "Travel guide to Japan",
+      "x Travel Adventures with Hello Kitty - Nintendo 3DS",
+      "x Vidal Sassoon - 1875W Tourmaline Compact Travel Hair Dryer",
+      "x ECO STYLE - Sports Voyage Rolling Backpack",
+      "x NETGEAR - Trek Wireless-N Travel Router and Range Extender"
+    ],
+    "prod-46": [
+      "Clearance summer dress",
+      "x Endless Summer - Electric Heater",
+      "x Rain jacket",
+      "x Linen shirt",
+      "x Cotton T-shirt"
+    ],
+    "prod-47": [
+      "x Brentwood - 8\" Nonstick Aluminum Frying Pan",
+      "x TP-LINK - 8-Port 10/100/1000 Mbps Gigabit Smart Ethernet Metal Switch",
+      "Elenco - 8-Piece Small Human Torso Anatomy Set",
+      "x NETGEAR - 300 Series Unmanaged SOHO 8-Port 10/100/1000 Gigabit Switch",
+      "x Oster - Rametto 8-Piece Cookware Set"
+    ],
+    "prod-48": [
+      "LeapFrog - Disney Sofia the First Sofia's New Friends Interactive Storybook",
+      "The Young Scientists Club - The Magic School Bus Going Green Kit",
+      "x SMS Audio - KidzSafe MyDesign D.I.Y. Girls' On-Ear Headphones",
+      "LeapFrog - LeapTV Disney Sofia the First Video Game",
+      "LeapFrog - Barbie Malibu Mysteries Learning Game"
+    ],
+    "prod-49": [
+      "The Young Scientists Club - The Magic School Bus Blasting Off with Erupting Volcanoes Kit",
+      "The Young Scientists Club - Set 9 - Magnetism, Static Electricity and Tornadoes, Clouds and Water Cycle Kits",
+      "x MEE audio - KidJamz Kids' On-Ear Headphones",
+      "The Young Scientists Club - The Magic School Bus Back in Time with the Dinosaurs Kit",
+      "x Philips Sonicare - For Kids Electric Toothbrush"
+    ],
+    "prod-50": [
+      "Anchor Hocking - TrueSeal 10-Piece Baking Dishes Set",
+      "Rachael Ray - Casseroval 4-1/4-Quart Covered Oval Baking Dish - Fennel",
+      "Anchor Hocking - 6-Piece Bake and Take Set",
+      "Better Chef - Classic 0.3-Cu. Ft. Toaster Oven",
+      "Cake Boss - Deluxe 10\" x 15\" Cookie Pan"
+    ],
+    "prod-51": [
+      "x Primula - Flowering Tea Gift Set",
+      "VTech - Kidizoom Action Camera",
+      "Nikon - Coolpix S3700 20.1-Megapixel Digital Camera",
+      "Canon - PowerShot ELPH 180 20.0-Megapixel Digital Camera",
+      "Canon - PowerShot ELPH 190 20.0-Megapixel Digital Camera"
+    ],
+    "prod-52": [
+      "Proctor Silex - 60-Cup Coffee Urn",
+      "Mr. Coffee - Brewer",
+      "Mr. Coffee - Coffee Maker",
+      "Better Chef - Personal Coffeemaker",
+      "Cuisinart - Coffee on Demand 12-Cup Programmable Coffeemaker"
+    ],
+    "prod-53": [
+      "BISSELL - Pet Hair Eraser HEPA Bagless Canister Vacuum",
+      "x HoMedics - Brethe Air Cleaner Air Purifier",
+      "Fuller Brush - Jiffy Maid Bagless Pet Upright Vacuum",
+      "Rug Doctor - Portable Spot Cleaner",
+      "BISSELL - Symphony Pet All-in-One Vacuum and Steam Mop"
+    ],
+    "prod-54": [
+      "Endless Summer - Electric Heater",
+      "x Clearance summer dress",
+      "Comfort Glow - Warrington Electric Heater",
+      "Comfort Glow - Briarton Electric Heater - Heritage Oak",
+      "Redcore - R4 Infrared Room Heater"
+    ],
+    "prod-55": [
+      "Rachael Ray - Cucina 8-Quart Pasta Pot",
+      "Rachael Ray - 8-Quart Covered Pasta Etc. Pot",
+      "Cook Pro - 8-Quart and 12-Quart Stock Pots",
+      "x Crock-Pot - Cook and Carry Penn State 6-Qt. Slow Cooker",
+      "x Cuisinart - Cook Central 6-Quart 3-in-1 Multicooker"
+    ],
+    "prod-56": [
+      "x Plants vs Zombies: Garden Warfare 2 - PlayStation 4",
+      "x Plants vs Zombies: Garden Warfare 2 - Windows",
+      "x Plants vs Zombies: Garden Warfare 2 - Xbox One",
+      "x Plants vs Zombies: Garden Warfare 2 Deluxe Edition - PlayStation 4",
+      "x Plants vs Zombies: Garden Warfare 2 Deluxe Edition - Xbox One"
+    ],
+    "prod-57": [
+      "Archer Guitars - 6-String 3/4-Size Baby Classical Guitar",
+      "Chord Buddy - 6-String Dreadnought Acoustic Guitar",
+      "ChordBuddy - Jr. 6-String Half-Size Acoustic Guitar",
+      "x Rocksmith 2014 Edition - Xbox One",
+      "Luna Guitar - Safari Acoustic Guitar"
+    ],
+    "prod-58": [
+      "AT&T GoPhone - Microsoft Lumia 640 4G LTE with 8GB Memory No-Contract Cell Phone",
+      "AT&T GoPhone - Z432 No-Contract Cell Phone",
+      "AT&T GoPhone - Motorola Moto E with 8GB Memory No-Contract Cell Phone",
+      "AT&T GoPhone - ZTE Z223 No-Contract Cell Phone",
+      "Microsoft - Lumia 520 with 8GB Memory Cell Phone (Unlocked)"
+    ],
+    "prod-59": [
+      "Fitbit - Charge HR Activity Tracker + Heart Rate ( X-large)",
+      "Fitbit - Charge HR Activity Tracker + Heart Rate (Small/Medium) - Tangerine",
+      "Fitbit - Charge HR Activity Tracker + Heart Rate (Large)",
+      "Garmin - vívofit 2 Activity Tracker + Heart Rate",
+      "Garmin - Vivosmart HR Activity Tracker + Heart Rate Extra Large"
+    ],
+    "prod-60": [
+      "Simpli Home - Avalon Computer Desk",
+      "x Motorola - Wireless Home Video Monitors (2-Pack)",
+      "Homestar - Multifunctional Desk",
+      "Homestar - Laptop Desk",
+      "x Motorola - Wireless Home Video Monitor"
+    ],
+    "prod-61": [
+      "Engino - 8-in-1 Simple Machines Set",
+      "x Mighty No. 9 - Nintendo Wii U",
+      "pi lab - Edwin the Duck Interactive Toy",
+      "x Mighty No. 9 - Xbox One",
+      "x Mighty No. 9 - PlayStation 4"
+    ],
+    "prod-62": [
+      "Canon - PIXMA iP8720 Wireless Photo Printer",
+      "Canon - SELPHY CP1200 Wireless Photo Printer",
+      "Epson - SureColor P400 Wireless Printer",
+      "Canon - PIXMA PRO-100 Wireless Inkjet Printer",
+      "Canon - imageCLASS LBP251dw Wireless Black-and-White Laser Printer"
+    ]
+  }
+},
+{
+  "setup": "hybrid_rerank_sure",
+  "questions": 62,
+  "right_results": 0.9395161290322581,
+  "first_right": 0.9838709677419355,
+  "found": {
+    "prod-01": [
+      "HP - Elitebook 14\" Refurbished Laptop - Intel Core i5 - 4GB Memory - 160GB Hard Drive",
+      "Lenovo - ThinkPad 14\" Refurbished Laptop - Intel Core 2 Duo - 2GB Memory - 160GB Hard Drive",
+      "Dell - Latitude 14\" Refurbished Laptop - Intel Core 2 Duo - 2GB Memory - 160GB Hard Drive",
+      "Acer - 15.6\" Refurbished Laptop - AMD A4-Series - 4GB Memory - 500GB Hard Drive",
+      "Acer - Aspire 15.6\" Refurbished Laptop - Intel Celeron - 4GB - 500GB Hard Drive"
+    ],
+    "prod-02": [
+      "Acer - Predator 15 G9-591-70XR 15.6\" Laptop - Intel Core i7 - 16GB Memory - 1TB Hard Drive + 256GB Solid State Drive",
+      "MSI - GT72S Dominator Pro G-219 17.3\" Laptop - Intel Core i7 - 16GB Memory - 1TB Hard Drive + 128GB Solid State Drive",
+      "MSI - GT72S Dominator Pro G-220 17.3\" Laptop - Intel Core i7 - 32GB Memory - 1TB Hard Drive + 256GB Solid State Drive",
+      "MSI - GT72 Dominator Pro G-034 17.3\" Laptop - Intel Core i7 - 24GB Memory - 1TB Hard Drive + 256GB Solid State Drive",
+      "MSI - GT72S Dominator G-037 17.3\" Laptop - Intel Core i7 - 16GB Memory - 1TB Hard Drive + 128GB Solid State Drive"
+    ],
+    "prod-03": [
+      "Apple - MacBook - 12\" Display - Intel Core M - 8GB Memory - 256GB Flash Storage",
+      "Apple - Macbook - 12\" Display - Intel Core M - 8GB Memory - 512GB Flash Storage",
+      "Apple - Macbook - 12\" Display - Intel Core M5 - 8GB Memory - 512GB Flash Storage",
+      "Apple - MacBook Pro with Retina display - 13.3\" Display - 8GB Memory - 512GB Flash Storage",
+      "Apple - MacBook Pro with Retina display - 13.3\" Display - 16GB Memory - 1TB Flash Storage"
+    ],
+    "prod-04": [
+      "Microsoft - Surface Book 2-in-1 13.5\" Touch-Screen Laptop - Intel Core i7 - 16GB Memory - 1TB Solid State Drive",
+      "HP - Spectre x360 2-in-1 13.3\" Touch-Screen Laptop - Intel Core i7 - 8GB - 1TB Solid State Drive",
+      "Alienware - R2 13\" Touch-Screen Laptop - Intel Core i7 - 16GB Memory - 256GB Solid State Drive",
+      "Alienware - R2 13\" Touch-Screen Laptop - Intel Core i7 - 16GB Memory - 512GB Solid State Drive",
+      "HP - Spectre x360 2-in-1 13.3\" Touch-Screen Laptop - Intel Core i7 - 8GB Memory - 256GB Solid State Drive"
+    ],
+    "prod-05": [
+      "CyberPowerPC - Gamer Ultra Desktop - AMD FX-Series - 8GB Memory - 1TB Hard Drive",
+      "CyberPowerPC - Gamer Ultra Desktop - AMD FX-Series - 16GB Memory - 1TB Hard Drive",
+      "CyberPowerPC - Gamer Ultra Desktop - AMD FX-Series - 16GB Memory - 2TB Hard Drive"
+    ],
+    "prod-06": [
+      "Apple - 12.9- Inch iPad Pro with Wi-Fi - 256 GB",
+      "Apple - 12.9-Inch iPad Pro with Wi-Fi - 32 GB",
+      "Apple - iPad Air with Wi-Fi + Cellular - 16GB - (AT&T)",
+      "Apple - iPad Air with Wi-Fi - 32GB",
+      "Apple - iPad mini 2 with Wi-Fi - 32GB"
+    ],
+    "prod-07": [
+      "AOC - 27\" LED Curved HD Monitor",
+      "Dell - SE2716H 27\" LED Curved HD Monitor",
+      "Asus - 27\" 3D LCD HD Monitor",
+      "AOC - 27\" LED HD Gaming Monitor",
+      "Asus - 27\" IPS HD FreeSync Monitor"
+    ],
+    "prod-08": [
+      "Epson - WorkForce WF-2630 Wireless All-In-One Printer",
+      "HP - Deskjet 3633 Wireless All-In-One Printer",
+      "Canon - PIXMA MX492 Wireless All-In-One Printer",
+      "Canon - PIXMA MG5721 Wireless All-In-One Printer",
+      "Canon - PIXMA MG5722 Wireless All-In-One Printer"
+    ],
+    "prod-09": [
+      "Mechanical keyboard",
+      "Hori - EDGE 201 Mechanical Gaming Keyboard",
+      "AZIO - MGK 1 RGB mechanical keyboard",
+      "ROCCAT - Ryos Series Mechanical Gaming Keyboard",
+      "Razer - BlackWidow Ultimate Stealth Mechanical Gaming Keyboard"
+    ],
+    "prod-10": [
+      "Logitech - M310 Wireless Mouse",
+      "Logitech - M185 Wireless Optical Mouse",
+      "Logitech - Wireless Mouse M525",
+      "HP - x3000 Wireless Optical Mouse",
+      "HP - X4000 Wireless Laser Mouse"
+    ],
+    "prod-11": [
+      "LaCie - Rugged Mini 1TB External USB 3.0/2.0 Hard Drive",
+      "G-Technology - G-DRIVE mobile with Thunderbolt 1TB External USB 3.0 Portable Hard Drive",
+      "x Seagate - 1TB Internal SATA Hybrid Hard Drive for Desktops",
+      "x WD - Blue 1TB Internal Serial ATA Hard Drive for Laptops (OEM/Bare Drive)",
+      "x WD - Purple 1TB Internal Serial ATA Hard Drive (OEM/Bare Drive)"
+    ],
+    "prod-12": [
+      "SanDisk - Extreme Pro 64GB SDXC UHS-I Memory Card",
+      "Kingston - 64GB microSDHC Class 10 Memory Card",
+      "x SanDisk - Extreme 64GB CompactFlash Memory Card",
+      "x Kingston - 8 GB Secure Digital High Capacity (SDHC) - 1 Card",
+      "x Energizer - 64-in-1 USB 2.0 Memory Card Reader/Writer"
+    ],
+    "prod-13": [
+      "Linksys - AC1200 Smart Wi-Fi Router with 4-Port Ethernet Switch",
+      "D-Link - AC1900 EXO 802.11a/g/n/ac Wireless Router",
+      "NETGEAR - Nighthawk AC1900 Wi-Fi Router with VDSL/ADSL Modem",
+      "D-Link - 802.11ac Wireless Gigabit Router",
+      "NETGEAR - AC750 Wi-Fi Range Extender Wall Plug"
+    ],
+    "prod-14": [
+      "Samsung - Galaxy S 5 4G Cell Phone (Unlocked)",
+      "Samsung - Galaxy Note 4 4G Cell Phone (Unlocked)",
+      "Samsung - Galaxy Express 4G Cell Phone (Unlocked)",
+      "Samsung - Galaxy S 4 Mini Cell Phone (Unlocked)",
+      "Samsung - Galaxy S6 4G with 64GB Memory Cell Phone (Unlocked)"
+    ],
+    "prod-15": [
+      "Panasonic - Noise-Canceling Headphones",
+      "Sony - Noise-Canceling Over-the-Ear Headphones",
+      "Audio-Technica - ATH-ANC7B QuietPoint Active Noise-Cancelling Closed-Back Headphones",
+      "Samson - RTE X Over-the-Ear Headphones",
+      "Able Planet - Musicians' Choice Around-the-Ear Headphones and SI170 Series Earbud Headphones"
+    ],
+    "prod-16": [
+      "ECOXGEAR - ECOROX Waterproof Bluetooth Speaker",
+      "ECOXGEAR - ECOPEBBLE Bluetooth Waterproof Speaker",
+      "FUGOO - Style Waterproof Bluetooth Wireless Speaker",
+      "ECOXGEAR - ECOSTONE Bluetooth Waterproof Speaker",
+      "FUGOO - Sport Waterproof Bluetooth Speaker"
+    ],
+    "prod-17": [
+      "Harman Kardon - Sabre SB35 8-Channel Soundbar with Wireless Powered Subwoofer",
+      "LG - 2.1-Channel Soundbar with Wireless Subwoofer",
+      "Sony - 2.1-Channel Soundbar System with Wireless Subwoofer",
+      "JBL - Soundbar with 6.5\" Wireless Subwoofer",
+      "Samsung - 6.1-Channel Curved Soundbar System with Wireless Subwoofer"
+    ],
+    "prod-18": [
+      "Ion Audio - Vinyl Motion Portable Turntable",
+      "Ion Audio - Archive LP Turntable",
+      "Ion Audio - Classic LP Turntable",
+      "Ion Audio - Vinyl Motion Deluxe Portable Turntable",
+      "Grace Digital - Victoria Tunewriter III USB Recordable Turntable"
+    ],
+    "prod-19": [
+      "Samsung - 55\" Class (54.6\" Diag.) - LED - 2160p - Smart - 4K Ultra HD TV with High Dynamic Range",
+      "Samsung - 55\" Class (54.6\" Diag.) - LED - 2160p - Smart - 4K Ultra HD TV",
+      "Sony - 55\" Class (54.6\" Diag.) - LED - 2160p - Smart - 4K Ultra HD TV",
+      "LG - 55\" Class (54.6\" Diag.) - LED - 2160p - Smart - 4K Ultra HD TV with High Dynamic Range",
+      "VIZIO - 55\" Class (55\" Diag.) - LED - 2160p - Smart - 4K Ultra HD TV"
+    ],
+    "prod-20": [
+      "Canon - EOS 6D DSLR Camera (Body Only)",
+      "Canon - EOS Rebel T6s DSLR Camera (Body Only)",
+      "Canon - EOS 5D Mark III DSLR Camera (Body Only)",
+      "Canon - EOS 7D Mark II DSLR Camera (Body Only)",
+      "Canon - EOS Rebel T5 DSLR Camera with 18-55mm and 75-300mm Lenses"
+    ],
+    "prod-21": [
+      "360fly - 4K Action Camera",
+      "AEE - HD Action Camera",
+      "ACTIVEON - DX HD Action Camera",
+      "ACTIVEON - LX HD Action Camera",
+      "ACTIVEON - CX HD Action Camera"
+    ],
+    "prod-22": [
+      "Fitbit - Flex Wireless Activity Tracker",
+      "Fitbit - Charge Wireless Activity Tracker (Small)",
+      "Fitbit - Flex Wireless Activity and Sleep Tracker Wristband",
+      "Fitbit - Alta Activity Tracker (Small)",
+      "Fitbit - Blaze Smart Fitness Watch (Large)"
+    ],
+    "prod-23": [
+      "Levana - Ovia Baby Video Monitor",
+      "Motorola - Video Baby Monitor",
+      "Motorola - Digital Wireless Video Baby Monitor",
+      "Levana - Alexa 5 LCD Video Baby Monitor",
+      "Levana - Lila 4-Channel Digital Video Baby Monitoring System"
+    ],
+    "prod-24": [
+      "LIFX - White 900 BR-30 Smart LED Light Bulb",
+      "oort - SmartLED Smart LED Bulb",
+      "Playbulb - Rainbow Multicolor Smart LED Light Bulb - Multicolor",
+      "Elgato - Avea 7W Smart LED Light Bulb - Multicolor",
+      "Philips - hue Multicolor BR-30 Smart LED Light Bulb - Multicolor"
+    ],
+    "prod-25": [
+      "Microsoft - Refurbished Xbox One 500GB Console",
+      "Microsoft - Refurbished Xbox One with Kinect Bundle",
+      "Microsoft - Xbox One 1TB Console Tom Clancy's The Division Bundle",
+      "Microsoft - Xbox One 500GB Gears of War: Ultimate Edition Bundle",
+      "Microsoft - Xbox One Special Edition Console Quantum Break Bundle"
+    ],
+    "prod-26": [
+      "Mario Party 10 with Mario amiibo Figure Bundle - Nintendo Wii U",
+      "Mario Kart 8 - Nintendo Wii U",
+      "New Super Mario Bros. U + New Super Luigi U - Nintendo Wii U",
+      "Mario Party 10 - Nintendo Wii U",
+      "Super Mario Maker - Nintendo Wii U"
+    ],
+    "prod-27": [
+      "Schecter - Omen-6 6-String Electric Guitar",
+      "Archer - Designed Series 6-String Full-Size Thinline Electric Guitar",
+      "Archer - Designed Series DC-10HC 6-String Full-Size Double-Cutaway Solid-Body Electric Guitar",
+      "x Archer Guitars - SB10 4-String Full-Size P-Style Electric Bass Guitar",
+      "Archer - Designed Series 6-String Full-Size Thinline Electric Guitar - Sunburst"
+    ],
+    "prod-28": [
+      "Samsung - 24.7 Cu. Ft. 4-Door French Door Refrigerator with Thru-the-Door Ice and Water",
+      "Samsung - 28.2 Cu. Ft. 4-Door French Door Refrigerator with Thru-the-Door Ice and Water",
+      "LG - Door-in-Door 29.9 Cu. Ft. 4-Door French Door Refrigerator with Thru-the-Door Ice and Water",
+      "Samsung - 22.6 Cu. Ft. Counter-Depth 4-Door French Door Refrigerator with Thru-the-Door Ice and Water",
+      "LG - Door-in-Door 28.6 Cu. Ft. French Door Refrigerator with Thru-the-Door Ice and Water"
+    ],
+    "prod-29": [
+      "Whirlpool - Duet 4.2 Cu. Ft. 9-Cycle High-Efficiency Front-Loading Washer",
+      "Electrolux - 4.4 Cu. Ft. 11-Cycle High-Efficiency Front-Loading Washer with Steam",
+      "LG - 4.5 Cu. Ft. 10-Cycle High-Efficiency Front-Loading Washer",
+      "Amana - 4.2 Cu. Ft. 7-Cycle High-Efficiency Front-Loading Washer",
+      "x GE - 4.2 Cu. Ft. 13-Cycle Top-Loading Washer"
+    ],
+    "prod-30": [
+      "Mr. Coffee - Single-Cup Coffeemaker",
+      "BUNN - Single-Cup Multi-Use Home Coffee Brewer",
+      "Hamilton Beach - BrewStation 40-Cup Coffee Urn",
+      "x Cuisinart - Coffee on Demand 12-Cup Programmable Coffeemaker",
+      "x Mr. Coffee - Coffee Maker"
+    ],
+    "prod-31": [
+      "Chefman - Express Air Fryer",
+      "E'Cucina - Healthy Air Fryer",
+      "Elite Platinum - 3.5-Quart Air Fryer",
+      "T-Fal - UNO Deep Fryer"
+    ],
+    "prod-32": [
+      "Ballarini - Rialto 8\" Nonstick Frying Pan",
+      "Brentwood - 9.5\" Nonstick Aluminum Frying Pan",
+      "Brentwood - 7\" Nonstick Aluminum Frying Pan",
+      "Brentwood - 9\" Nonstick Aluminum Frying Pan",
+      "Brentwood - 8\" Nonstick Aluminum Frying Pan"
+    ],
+    "prod-33": [
+      "Dyson - V6 Animal Bagless Cordless Stick Vacuum",
+      "Dyson - V6 Bagless Cordless Stick Vacuum",
+      "Dyson - V6 Absolute Bagless Cordless Stick Vacuum",
+      "Hoover - Linx Cordless Stick Vacuum",
+      "Dirt Devil - 360° Reach Pro Bagless Cordless Stick Vacuum"
+    ],
+    "prod-34": [
+      "Endless Summer - Electric Heater",
+      "Luma Comfort - 4.7-Quart Cool Mist Humidifier",
+      "Crane - Germ Defense 1.2-Gal. Warm and Cool Mist Humidifier",
+      "Comfort Glow - Warrington Electric Heater",
+      "Comfort Glow - D&H Comfort Glow Electric Heater - Oak/chestnut"
+    ],
+    "prod-35": [
+      "Office Star Furniture - Ergonomic Chair with Double Air Grid Back and Mesh Seat"
+    ],
+    "prod-36": [
+      "Quadrone - XLC Drone",
+      "DJI - Phantom 3 Advanced Flying Camera",
+      "Parrot - AR.Drone 2.0 Elite Quadricopter",
+      "Parrot - Airborne Cargo Mars Drone",
+      "Parrot - Hydrofoil Orak Drone"
+    ],
+    "prod-37": [
+      "Running shoes"
+    ],
+    "prod-38": [
+      "Leather boots"
+    ],
+    "prod-39": [
+      "Refurbished e-reader",
+      "Amazon - Kindle Oasis",
+      "Amazon - Kindle Paperwhite",
+      "Amazon - Kindle Paperwhite 3G",
+      "Amazon - Kindle Oasis - Merlot"
+    ],
+    "prod-40": [
+      "Merino wool sweater",
+      "x Rain jacket",
+      "x Linen shirt",
+      "x Cotton T-shirt"
+    ],
+    "prod-41": [
+      "Wooden train set"
+    ],
+    "prod-42": [
+      "Beginner's cookbook"
+    ],
+    "prod-43": [
+      "Hand cream"
+    ],
+    "prod-44": [
+      "Cotton bed sheets"
+    ],
+    "prod-45": [
+      "Travel guide to Japan"
+    ],
+    "prod-46": [
+      "Clearance summer dress"
+    ],
+    "prod-47": [
+      "Elenco - 8-Piece Small Human Torso Anatomy Set",
+      "Discovery Kids - Firefly Night-Light Kids' Constellation Projector",
+      "The Young Scientists Club - The Magic School Bus Back in Time with the Dinosaurs Kit",
+      "Discovery Kids - Activity Laptop",
+      "The Young Scientists Club - The Magic School Bus Going Green Kit"
+    ],
+    "prod-48": [
+      "LeapFrog - Disney Sofia the First Sofia's New Friends Interactive Storybook",
+      "The Young Scientists Club - The Magic School Bus Going Green Kit",
+      "LeapFrog - LeapTV Disney Sofia the First Video Game",
+      "LeapFrog - Barbie Malibu Mysteries Learning Game",
+      "Discovery Kids - Activity Laptop"
+    ],
+    "prod-49": [
+      "The Young Scientists Club - The Magic School Bus Blasting Off with Erupting Volcanoes Kit",
+      "The Young Scientists Club - Set 9 - Magnetism, Static Electricity and Tornadoes, Clouds and Water Cycle Kits",
+      "The Young Scientists Club - The Magic School Bus Back in Time with the Dinosaurs Kit",
+      "Discovery Kids - Firefly Night-Light Kids' Constellation Projector",
+      "The Young Scientists Club - The Magic School Bus Going Green Kit"
+    ],
+    "prod-50": [
+      "Anchor Hocking - TrueSeal 10-Piece Baking Dishes Set",
+      "Rachael Ray - Casseroval 4-1/4-Quart Covered Oval Baking Dish - Fennel",
+      "Anchor Hocking - 6-Piece Bake and Take Set",
+      "Cake Boss - Deluxe 10\" x 15\" Cookie Pan",
+      "Cake Boss - Deluxe 9\" x 5\" Loaf Pan"
+    ],
+    "prod-51": [
+      "VTech - Kidizoom Action Camera",
+      "Nikon - Coolpix S3700 20.1-Megapixel Digital Camera",
+      "Canon - PowerShot ELPH 180 20.0-Megapixel Digital Camera",
+      "Canon - PowerShot ELPH 190 20.0-Megapixel Digital Camera"
+    ],
+    "prod-52": [
+      "Proctor Silex - 60-Cup Coffee Urn",
+      "Mr. Coffee - Brewer",
+      "Mr. Coffee - Coffee Maker",
+      "Better Chef - Personal Coffeemaker",
+      "Cuisinart - Coffee on Demand 12-Cup Programmable Coffeemaker"
+    ],
+    "prod-53": [
+      "BISSELL - Pet Hair Eraser HEPA Bagless Canister Vacuum",
+      "Fuller Brush - Jiffy Maid Bagless Pet Upright Vacuum",
+      "Rug Doctor - Portable Spot Cleaner",
+      "BISSELL - Symphony Pet All-in-One Vacuum and Steam Mop"
+    ],
+    "prod-54": [
+      "Endless Summer - Electric Heater",
+      "Comfort Glow - Warrington Electric Heater",
+      "Comfort Glow - Briarton Electric Heater - Heritage Oak",
+      "Redcore - R4 Infrared Room Heater",
+      "Holmes - Electric Fan Heater"
+    ],
+    "prod-55": [
+      "Rachael Ray - Cucina 8-Quart Pasta Pot"
+    ],
+    "prod-56": [
+      "x Plants vs Zombies: Garden Warfare 2 - PlayStation 4",
+      "x Plants vs Zombies: Garden Warfare 2 - Windows",
+      "x Plants vs Zombies: Garden Warfare 2 - Xbox One",
+      "x Plants vs Zombies: Garden Warfare 2 Deluxe Edition - PlayStation 4",
+      "x Plants vs Zombies: Garden Warfare 2 Deluxe Edition - Xbox One"
+    ],
+    "prod-57": [
+      "Archer Guitars - 6-String 3/4-Size Baby Classical Guitar",
+      "Chord Buddy - 6-String Dreadnought Acoustic Guitar",
+      "ChordBuddy - Jr. 6-String Half-Size Acoustic Guitar",
+      "Luna Guitar - Safari Acoustic Guitar",
+      "Luna Guitar - Luna Safari Dolphin SAF DPN Acoustic Guitar with Gig Bag Included"
+    ],
+    "prod-58": [
+      "AT&T GoPhone - Microsoft Lumia 640 4G LTE with 8GB Memory No-Contract Cell Phone",
+      "AT&T GoPhone - Z432 No-Contract Cell Phone",
+      "AT&T GoPhone - Motorola Moto E with 8GB Memory No-Contract Cell Phone",
+      "AT&T GoPhone - ZTE Z223 No-Contract Cell Phone",
+      "Microsoft - Lumia 520 with 8GB Memory Cell Phone (Unlocked)"
+    ],
+    "prod-59": [
+      "Fitbit - Charge HR Activity Tracker + Heart Rate ( X-large)",
+      "Fitbit - Charge HR Activity Tracker + Heart Rate (Small/Medium) - Tangerine",
+      "Fitbit - Charge HR Activity Tracker + Heart Rate (Large)",
+      "Garmin - vívofit 2 Activity Tracker + Heart Rate",
+      "Garmin - Vivosmart HR Activity Tracker + Heart Rate Extra Large"
+    ],
+    "prod-60": [
+      "Simpli Home - Avalon Computer Desk"
+    ],
+    "prod-61": [
+      "Engino - 8-in-1 Simple Machines Set",
+      "pi lab - Edwin the Duck Interactive Toy"
+    ],
+    "prod-62": [
+      "Canon - PIXMA iP8720 Wireless Photo Printer",
+      "Canon - SELPHY CP1200 Wireless Photo Printer"
+    ]
+  }
+}
+]
