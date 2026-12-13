@@ -91,22 +91,59 @@ function add(parent, tag, className, text) {
   return node;
 }
 
+// The model sometimes writes **bold**. Everything else stays plain text.
+function showText(node, text) {
+  node.replaceChildren(...text.split(/\*\*(.+?)\*\*/g).map((part, index) => {
+    if (index % 2 === 0) return part;
+    const bold = document.createElement("strong");
+    bold.textContent = part;
+    return bold;
+  }));
+}
+
 function scrollDown() {
   log.parentElement.scrollTop = log.parentElement.scrollHeight;
 }
 
-async function post(path, body) {
+class HttpError extends Error {
+  constructor(status) {
+    super(`HTTP ${status}`);
+    this.status = status;
+  }
+}
+
+async function post(path, body, retry = true) {
   const response = await fetch(path, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
   });
-  if (!response.ok) throw new Error(response.status);
+  if (response.status === 401 && retry) {
+    // The session expired or the server restarted. Sign in again and repeat the request once.
+    await startSession();
+    return post(path, body, false);
+  }
+  if (!response.ok) throw new HttpError(response.status);
   return response;
 }
 
+async function startSession() {
+  const response = await fetch("/session", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ customer_id: Number(picker.value) }),
+  });
+  if (!response.ok) throw new HttpError(response.status);
+}
+
+function problem(error) {
+  if (error.status === 429) return "You're sending messages very quickly. Please wait a minute and try again.";
+  if (error.status === 422) return "This message is too long. Please keep it under 2,000 characters.";
+  return "The connection was lost. Please send your message again.";
+}
+
 async function signIn() {
-  await post("/session", { customer_id: Number(picker.value) });
+  await startSession();
   log.replaceChildren();
   add(log, "div", "bubble agent", "Hi! I can answer questions about our store, look up your orders and prepare refunds.");
   const examples = add(log, "div", "examples");
@@ -142,6 +179,7 @@ async function ask(text) {
   add(log, "div", "bubble me", text);
   const status = add(log, "div", "status", "Thinking…");
   let answer = null;
+  let answerText = "";
   let sources = null;
   let finished = false;
   scrollDown();
@@ -151,7 +189,8 @@ async function ask(text) {
       if (type === "token") {
         answer ??= log.insertBefore(document.createElement("div"), status);
         answer.className = "bubble agent";
-        answer.textContent += data.text;
+        answerText += data.text;
+        showText(answer, answerText);
       }
       if (type === "citation") {
         sources ??= log.insertBefore(document.createElement("div"), status);
@@ -166,8 +205,8 @@ async function ask(text) {
       scrollDown();
     }
     if (!finished) throw new Error("the stream ended early");
-  } catch {
-    add(log, "div", "bubble agent error", "The connection was lost. Please send your message again.");
+  } catch (error) {
+    add(log, "div", "bubble agent error", problem(error));
   }
   status.remove();
   send.disabled = picker.disabled = false;
@@ -181,6 +220,7 @@ function addAction(action) {
   const confirm = add(card, "button", "primary", "Confirm");
   card.append(" ");
   const cancel = add(card, "button", "", "Cancel");
+  const error = add(card, "p", "result error");
   const decide = async (decision) => {
     confirm.disabled = cancel.disabled = true;
     try {
@@ -188,7 +228,9 @@ function addAction(action) {
       confirm.remove();
       cancel.remove();
       add(card, "p", "result", result.message);
+      error.remove();
     } catch {
+      error.textContent = "That didn't work. Please try again.";
       confirm.disabled = cancel.disabled = false;
     }
     scrollDown();
@@ -210,7 +252,9 @@ input.onkeydown = (event) => {
     form.requestSubmit();
   }
 };
-picker.onchange = signIn;
+picker.onchange = () => signIn().catch((error) => {
+  add(log, "div", "bubble agent error", problem(error));
+});
 
 (async () => {
   try {
