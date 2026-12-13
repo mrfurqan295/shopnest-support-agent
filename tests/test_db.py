@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import time
 from datetime import date
 
 import numpy as np
@@ -10,6 +11,7 @@ import pytest
 
 from data.seed.generate_data import Dataset, load
 from support_agent import db
+from tests.conftest import TEST_DATABASE_URL
 
 
 def _count(table: str) -> int:
@@ -84,3 +86,14 @@ def test_vectors_survive_a_round_trip(database: None) -> None:
     row = db.fetch_one("SELECT %s::vector AS v", (vector,))
     assert row is not None
     assert np.allclose(row["v"].to_numpy(), vector)
+
+
+def test_a_connection_that_the_server_closed_is_replaced(database: None) -> None:
+    """A hosted database that goes to sleep drops its connections."""
+    db.get_pool().wait()
+    others = "FROM pg_stat_activity WHERE datname = current_database() AND pid <> pg_backend_pid()"
+    with psycopg.connect(TEST_DATABASE_URL, autocommit=True) as server:
+        server.execute(f"SELECT pg_terminate_backend(pid) {others}")
+        while server.execute(f"SELECT 1 {others}").fetchone():
+            time.sleep(0.05)
+    assert db.fetch_one("SELECT 1 AS alive") == {"alive": 1}

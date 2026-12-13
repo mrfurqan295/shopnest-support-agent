@@ -32,6 +32,8 @@ def get_pool() -> ConnectionPool[Connection]:
         timeout=10,
         kwargs={"row_factory": dict_row},
         configure=register_vector,
+        # A hosted database drops idle connections. One small round trip finds that out.
+        check=ConnectionPool.check_connection,
         open=True,
     )
 

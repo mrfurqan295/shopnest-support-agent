@@ -202,7 +202,7 @@ def test_a_closed_window_is_explained_with_one_date(shop: Dataset) -> None:
 
 
 def test_one_item_is_refunded_for_the_price_the_shop_knows(shop: Dataset) -> None:
-    """The customer names an item, never its price. The model left the amount out 8 times of 8."""
+    """The customer names an item, never its price. The model left the amount out 6 times of 6."""
     result = run(
         "create_refund_request",
         context(4),

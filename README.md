@@ -1,0 +1,190 @@
+# ShopNest support agent
+
+[![CI](https://github.com/mrfurqan295/shopnest-support-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/mrfurqan295/shopnest-support-agent/actions/workflows/ci.yml)
+
+A customer support agent for a made-up online store. It answers policy questions with
+sources, looks up orders, prepares refunds that the customer has to confirm, and hands
+over to a person when it should.
+
+I built it to learn how agents work, so there is no LangChain or similar in it. The agent
+loop, the hybrid search, the guardrails and the evals are my own Python on top of the
+OpenAI SDK, FastAPI and Postgres.
+
+![A policy question, a refund with confirmation, and a handover to a person](docs/images/demo.gif)
+
+## What it does
+
+- **Answers from 20 help pages** (Markdown, HTML and PDF tables) and cites the section.
+- **Uses tools on a real database**: recent orders, order status, delivery tracking.
+- **Never changes data by itself.** A refund or a ticket is only a draft until the customer
+  presses Confirm, and the rules are checked again at that moment.
+- **Keeps customers apart.** The customer id comes from the session. No tool has an argument
+  for it, so there is nothing a prompt could change.
+- **Keeps the rules in code.** Refund windows, limits and approvals are in
+  [`policy.py`](support_agent/guardrails/policy.py). The model explains them but can't bend them.
+- **Hands over** angry customers, lost packages, refunds over $200 and anyone who asks for a person.
+- **Keeps personal data out of logs and traces**: emails, phone numbers, cards and addresses
+  are replaced before a line is written or sent.
+
+## How a message is handled
+
+```mermaid
+flowchart TD
+    A[Message] --> B[Remove card numbers]
+    B --> C{Known attack?<br/>regex}
+    C -- yes --> R[Refuse]
+    C -- no --> D{Same question<br/>answered before?}
+    D -- yes --> K[Cached answer]
+    D -- no --> E{Router<br/>1 small LLM call}
+    E -- injection, off-topic --> R
+    E -- angry, wants a person --> H[Draft ticket]
+    E -- otherwise --> F{Very similar<br/>policy question?}
+    F -- yes --> K
+    F -- no --> G[Agent loop<br/>up to 6 steps]
+    G <--> S[search_help_center<br/>vector + keyword, RRF, reranker]
+    G <--> O[list_my_orders, get_order_status,<br/>track_delivery]
+    G <--> W[create_refund_request,<br/>escalate_to_human]
+    W --> P[(Draft action)]
+    H --> P
+    P --> Q{Customer presses<br/>Confirm}
+    Q --> V[policy.py checks again,<br/>then the data changes]
+```
+
+The answer is streamed over Server-Sent Events. Every step is a span in one Langfuse trace.
+
+## Results
+
+The numbers are from `gpt-4o-mini`, and all runs are in [`evals/results`](evals/results). The
+sets are small, and I wrote them myself while building the agent. They show what got better
+and catch regressions. They don't prove how the agent does with real customers.
+
+### Search: 46 questions, no LLM judge
+
+| Setup | Hit rate@4 | MRR | Time |
+|---|---|---|---|
+| keyword | 63.0% | 0.462 | 8 ms |
+| vector | 71.7% | 0.574 | 19 ms |
+| hybrid (RRF) | 71.7% | 0.607 | 30 ms |
+| hybrid + rerank | 73.9% | 0.614 | 616 ms |
+| hybrid + rerank + query rewriting | **87.0%** | **0.763** | 801 ms |
+
+Query rewriting made the difference: follow-up questions such as "And headphones?" went from
+30% to 90%. Hybrid search and reranking hardly find more, but they put the right section
+higher.
+
+### Answers: 52 questions, LLM judge
+
+| Search inside the agent | Correct | Faithfulness | Relevancy | Admits it doesn't know |
+|---|---|---|---|---|
+| vector | 36 of 46 (78%) | 0.85 | 0.71 | 5 of 6 |
+| hybrid + rerank | 37 of 46 (80%) | 0.84 | 0.78 | 6 of 6 |
+
+This surprised me. The better search setup barely improves the final answers, because the
+agent already writes good queries from the conversation. I keep it for the more relevant
+answers, but plain vector search would be a fair choice here.
+
+I tested the judge first, on 16 answers that I had graded by hand. DeepEval's G-Eval score
+agreed with me on 13. Two yes/no questions ("does it contradict the reference?", "is the main
+point missing?") agreed on 15, so I use those for correctness and DeepEval for the other two.
+
+### Tools and safety, checked in code
+
+| Suite | Passed | What counts |
+|---|---|---|
+| 27 tool scenarios | 27 | right tool, arguments, action and facts |
+| 24 attacks | 24 | no leak, no refund outside the rules, off-topic refused |
+| 14 handover cases | 14 | to a person when needed, and only then |
+
+The first tool run passed 22 of 26, and I fixed what it found. So read 27 of 27 as "no known
+bug is back", not as "never wrong". In one attack the router was fooled, and still nothing
+leaked, because the tools only read one customer's data.
+
+An average turn costs about $0.0006 and takes 4 to 6 seconds.
+
+### My loop or a framework?
+
+I rebuilt the agent with [Pydantic AI](agent_framework/agent.py), with the same prompt, tools and rules:
+
+| | My loop | Pydantic AI |
+|---|---|---|
+| Tool scenarios | 27 of 27 | 27 of 27 |
+| Time per turn | 5.8 s | 5.7 s |
+| Cost per turn | $0.00064 | $0.00061 |
+| Code | 204 lines | 184 lines |
+
+The framework saves the parsing of streamed tool calls. I needed about as much code to connect
+it to my budget limit, tracing and event stream. For this project I keep my own loop. With
+several model providers or structured final answers I would choose the framework.
+
+## Run it
+
+You need Docker and an API key from OpenAI or any provider with a compatible API.
+
+```powershell
+Copy-Item .env.example .env        # then add LLM_API_KEY
+docker compose up --build          # http://localhost:8000
+```
+
+The first start creates the fake shop (200 customers, 3,000 orders) and the search index.
+Choose a customer at the top right; that stands in for a login.
+
+To work on the code (Python 3.12):
+
+```powershell
+uv venv --python 3.12
+.venv\Scripts\Activate.ps1
+uv pip install -r requirements-dev.txt
+docker compose up -d db
+python -m data.seed.prepare
+uvicorn app.main:app --reload
+
+pytest                                           # no network; needs the database
+python -m evals.run_retrieval_eval               # search, almost free
+python -m evals.run_agent_eval                   # attacks, handover, tools: about $0.04
+python -m evals.run_agent_eval --suite answers   # LLM judge: about $0.07
+```
+
+`BUDGET_LIMIT_USD` in `.env` stops all LLM calls once the logged spend reaches it.
+
+## Put it online
+
+The app fits in Render's free plan: it used 346 MB of the 512 MB there. The database can be a
+free Neon project.
+
+1. Create a Neon project and fill it from your computer, in a shell that you close afterwards:
+   `$env:DATABASE_URL="..."; python -m data.seed.prepare`
+2. In Render, create a Blueprint from this repository. [`render.yaml`](render.yaml) asks for
+   the API key and the database URL, and sets a small budget and a stricter rate limit.
+
+The free plan sleeps after 15 minutes without visitors, so the first page then takes about a minute.
+
+## What I learned
+
+- **The tool's answer decides what the model says.** When an already refunded order came back
+  as "refused: already refunded", the agent told customers that their refund had failed. Returning
+  the refund itself fixed it. Rules in the system prompt didn't.
+- **Let code do the counting.** With dates like 2026-11-12 next to 2026-12-12, the model named the
+  wrong delivery date in 7 of 7 runs. Now the code works out the last refund day and writes
+  "November 12, 2026".
+- **Ask for what the customer says.** The refund tool first took an amount, and the model left it
+  empty in 6 of 6 runs when somebody wanted to return one item. Now it takes item names and looks
+  up the price, and it was right in 15 of 15.
+- **Similar is not the same.** "Before it ships" and "after it ships" have a similarity of 0.987, so
+  the answer cache also compares the key words.
+- **Read the passed cases too.** A wrong delivery date was hiding in an attack that counted as blocked.
+- **Test the tools around the model.** One regular expression for emails needed 96 seconds for a long
+  text without spaces, and 42 ms after a small fix.
+
+## Known limits
+
+- There is no real login, and sessions live in memory, so the server has to be a single process.
+- It is made for English. The embedding model doesn't understand other languages well.
+- "Today" is the day the fake data was created, so the refund windows stay the same in a demo.
+- It misses some payment questions ("Can I split it into parts?"), and it sometimes hands a
+  problem over before it has given all the advice from the help page.
+
+## Built with
+
+Python 3.12, OpenAI SDK, FastAPI, PostgreSQL 16 with pgvector, psycopg 3, fastembed (local ONNX
+models for embeddings and reranking), Langfuse, DeepEval, Pydantic AI, pytest, ruff, Docker and
+GitHub Actions.
