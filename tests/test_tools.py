@@ -90,6 +90,18 @@ def test_an_order_number_may_be_written_in_several_ways(written: int | str) -> N
     assert tools.OrderArgs.model_validate({"order_id": written}).order_id == 1042
 
 
+@pytest.mark.parametrize("customer_id", [1, 4])
+def test_the_order_list_names_the_delivery_date(shop: Dataset, customer_id: int) -> None:
+    """The model once called the order date the delivery date."""
+    for listed in body(run("list_my_orders", context(customer_id), limit=10))["orders"]:
+        order = tools.orders.get_order(listed["id"], customer_id=customer_id)
+        assert order is not None
+        if order.delivered_on is None:
+            assert "delivered_on" not in listed
+        else:
+            assert listed["delivered_on"] == in_words(order.delivered_on)
+
+
 def test_order_status(shop: Dataset) -> None:
     order_id = shop.edge_cases["window_last_day"]
     data = body(run("get_order_status", order_id=order_id))

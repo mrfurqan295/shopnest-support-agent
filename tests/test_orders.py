@@ -49,6 +49,14 @@ def test_the_list_is_newest_first_and_only_the_customers_own(shop: Dataset) -> N
     assert len(orders.list_orders(3, limit=2)) == 2
 
 
+def test_the_list_has_the_delivery_date(shop: Dataset) -> None:
+    delivered = shop.edge_cases["window_last_day"]
+    listed = {order.id: order for order in orders.list_orders(1, limit=50)}
+    assert listed[delivered].delivered_on == shop.today - timedelta(days=30)
+    not_shipped = shop.edge_cases["not_shipped"]
+    assert {o.id: o for o in orders.list_orders(4, limit=50)}[not_shipped].delivered_on is None
+
+
 def test_tracking_gives_the_latest_updates_first(shop: Dataset) -> None:
     tracking = orders.get_tracking(shop.edge_cases["lost_package"], customer_id=2)
     assert tracking is not None

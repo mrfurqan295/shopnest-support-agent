@@ -29,14 +29,17 @@ WHERE i.order_id = %s
 ORDER BY p.name
 """
 
+# The delivery date is listed too: with only the order date, the model called it
+# the delivery date.
 _LIST = """
-SELECT o.id, o.status, o.placed_on, o.total_paid,
+SELECT o.id, o.status, o.placed_on, s.delivered_on, o.total_paid,
        array_agg(p.name ORDER BY p.name) AS items
 FROM orders o
 JOIN order_items i ON i.order_id = o.id
 JOIN products p ON p.id = i.product_id
+LEFT JOIN shipments s ON s.order_id = o.id
 WHERE o.customer_id = %s
-GROUP BY o.id
+GROUP BY o.id, s.id
 ORDER BY o.placed_on DESC, o.id DESC
 LIMIT %s
 """

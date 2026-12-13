@@ -174,7 +174,8 @@ def _search_help_center(args: SearchArgs, context: ToolContext) -> ToolResult:
 
 def _list_my_orders(args: ListOrdersArgs, context: ToolContext) -> ToolResult:
     found = orders.list_orders(context.customer_id, limit=args.limit)
-    return _result({"orders": [order.model_dump() for order in found]})
+    # Empty dates are left out, so an open order has no delivered_on at all.
+    return _result({"orders": [order.model_dump(exclude_none=True) for order in found]})
 
 
 def _get_order_status(args: OrderArgs, context: ToolContext) -> ToolResult:

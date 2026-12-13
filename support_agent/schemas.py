@@ -159,6 +159,7 @@ class OrderSummary(BaseModel):
     id: int
     status: str
     placed_on: date
+    delivered_on: date | None = None
     total_paid: Decimal
     items: list[str]
 
