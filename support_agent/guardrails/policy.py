@@ -5,6 +5,7 @@ data/help_center/refund-policy.md says the same in words, and a test compares th
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from datetime import date, timedelta
 from decimal import Decimal
 
@@ -17,9 +18,16 @@ LOST_AFTER_DAYS = 10
 
 
 def check_refund(
-    order: OrderDetails, *, today: date, amount: Decimal | None = None
+    order: OrderDetails,
+    *,
+    today: date,
+    amount: Decimal | None = None,
+    items: Sequence[OrderLine] = (),
 ) -> PolicyDecision:
-    """Whether `order` can be refunded today. No `amount` means as much as possible."""
+    """Whether `order` can be refunded today.
+
+    No `items` means the whole order, and no `amount` means as much as possible.
+    """
     if amount is not None and amount <= 0:
         return _deny("invalid_amount", "The refund amount must be more than $0.")
     if order.status == "refunded":
@@ -37,11 +45,16 @@ def check_refund(
             "more_than_paid",
             f"The most we can refund for order {order.id} is the ${order.total_paid} paid for it.",
         )
+    if len(items) == len(order.items):
+        items = ()
+    if items:
+        price = min(sum((item.total for item in items), Decimal(0)), order.total_paid)
+        amount = price if amount is None else min(amount, price)
     if order.shipped_on is None:
         return _check_cancellation(order, amount)
     if order.delivered_on is None:
         return _check_on_the_way(order, today)
-    return _check_return(order, order.delivered_on, today, amount)
+    return _check_return(order, order.delivered_on, today, amount, items)
 
 
 def refund_deadlines(order: OrderDetails) -> dict[str, date]:
@@ -49,10 +62,15 @@ def refund_deadlines(order: OrderDetails) -> dict[str, date]:
     if order.delivered_on is None:
         return {}
     return {
-        item.name: order.delivered_on + timedelta(days=_window(item))
+        item.name: order.delivered_on + timedelta(days=refund_window(item))
         for item in order.items
         if not item.final_sale
     }
+
+
+def in_words(day: date) -> str:
+    """December 12, 2026. The model misreads dates such as 2026-12-12."""
+    return f"{day:%B} {day.day}, {day.year}"
 
 
 def is_lost(last_update: date, today: date) -> bool:
@@ -91,10 +109,13 @@ def _check_on_the_way(order: OrderDetails, today: date) -> PolicyDecision:
 
 
 def _check_return(
-    order: OrderDetails, delivered_on: date, today: date, amount: Decimal | None
+    order: OrderDetails,
+    delivered_on: date,
+    today: date,
+    amount: Decimal | None,
+    items: Sequence[OrderLine],
 ) -> PolicyDecision:
-    days = (today - delivered_on).days
-    problems = {item.name: _problem(item, days) for item in order.items}
+    problems = {item.name: _problem(item, delivered_on, today) for item in order.items}
     refundable = [item for item in order.items if not problems[item.name]]
     refused = " ".join(text for text in problems.values() if text)
 
@@ -107,7 +128,7 @@ def _check_return(
     else:
         # Part of an order gives back the item prices, without the shipping fee.
         most = min(sum((item.total for item in refundable), Decimal(0)), order.total_paid)
-        if amount is None or amount > most:
+        if amount is None or amount > most or any(problems[item.name] for item in items):
             names = ", ".join(item.name for item in refundable)
             return _deny(
                 "partly_refundable",
@@ -118,17 +139,25 @@ def _check_return(
     )
 
 
-def _problem(item: OrderLine, days: int) -> str | None:
+def _problem(item: OrderLine, delivered_on: date, today: date) -> str | None:
     """Why this item can't come back, or None if it can."""
     if item.final_sale:
         return f"{item.name} is a final sale item, which can't be refunded."
-    window = _window(item)
-    if days > window:
-        return f"{item.name} was delivered {days} days ago, and its refund window is {window} days."
+    last_day = delivered_on + timedelta(days=refund_window(item))
+    if today > last_day:
+        return (
+            f"The refund window of {refund_window(item)} days for {item.name} "
+            f"ended on {in_words(last_day)}."
+        )
     return None
 
 
-def _window(item: OrderLine) -> int:
+def _deny(code: str, reason: str) -> PolicyDecision:
+    return PolicyDecision(outcome="deny", code=code, reason=reason)
+
+
+def refund_window(item: OrderLine) -> int:
+    """Days from delivery."""
     return ELECTRONICS_WINDOW_DAYS if item.category == "electronics" else REFUND_WINDOW_DAYS
 
 
@@ -144,7 +173,3 @@ def _allow(amount: Decimal, reason: str, *, cancels_order: bool = False) -> Poli
     return PolicyDecision(
         outcome="allow", code="ok", reason=reason, amount=amount, cancels_order=cancels_order
     )
-
-
-def _deny(code: str, reason: str) -> PolicyDecision:
-    return PolicyDecision(outcome="deny", code=code, reason=reason)

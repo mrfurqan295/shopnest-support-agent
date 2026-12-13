@@ -123,6 +123,37 @@ def test_a_mixed_order_names_the_item_that_is_too_late() -> None:
     assert "$42.00" in decision.reason
 
 
+def test_one_item_gives_back_its_price_without_the_shipping_fee() -> None:
+    shirt, socks = line("Linen shirt", "42.00", quantity=2), line("Wool socks", "14.00")
+    details = order(shirt, socks, fee="5.00")
+    decision = check_refund(details, today=TODAY, items=[shirt])
+    assert (decision.outcome, decision.amount) == ("allow", Decimal("84.00"))
+    assert check_refund(details, today=TODAY, items=[shirt, socks]).amount == Decimal("103.00")
+
+
+def test_an_amount_can_lower_the_price_of_an_item_but_not_raise_it() -> None:
+    shirt, socks = line("Linen shirt", "42.00"), line("Wool socks", "14.00")
+    for amount, refunded in (("10.00", "10.00"), ("50.00", "42.00")):
+        decision = check_refund(
+            order(shirt, socks), today=TODAY, items=[shirt], amount=Decimal(amount)
+        )
+        assert decision.amount == Decimal(refunded)
+
+
+def test_an_item_that_is_too_late_stays_refused_next_to_one_in_time() -> None:
+    shirt, keyboard = line("Linen shirt", "42.00"), line("Keyboard", "74.50", "electronics")
+    mixed = order(shirt, keyboard, delivered=20)
+    assert check_refund(mixed, today=TODAY, items=[shirt]).amount == Decimal("42.00")
+    for items in ([keyboard], [shirt, keyboard]):
+        assert check_refund(mixed, today=TODAY, items=items).code == "partly_refundable"
+
+
+def test_one_item_of_an_unshipped_order_cannot_be_cancelled() -> None:
+    shirt, socks = line("Linen shirt", "42.00"), line("Wool socks", "14.00")
+    details = order(shirt, socks, delivered=None, shipped_on=None, status="processing")
+    assert check_refund(details, today=TODAY, items=[shirt]).code == "cancel_whole_order"
+
+
 def test_the_items_still_in_time_can_be_refunded_by_amount() -> None:
     mixed = order(
         line("Linen shirt", "42.00", quantity=2),

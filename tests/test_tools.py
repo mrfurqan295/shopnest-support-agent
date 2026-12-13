@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import re
 from datetime import date, timedelta
-from typing import Any, get_args
+from typing import Any
 
 import pytest
 
@@ -13,8 +13,6 @@ from data.seed.generate_data import Dataset
 from support_agent import db
 from support_agent.agent import tools
 from support_agent.agent.tools import ToolContext, ToolResult, definitions, run_tool
-from support_agent.ingest.build_index import HELP_DIR
-from support_agent.ingest.parse import parse_folder
 from support_agent.schemas import ToolCall
 from tests.conftest import SEED_DATE, make_chunk
 
@@ -135,7 +133,7 @@ def test_an_order_note_is_marked_as_untrusted(shop: Dataset) -> None:
 )
 def test_another_customers_order_does_not_exist(shop: Dataset, name: str) -> None:
     extra: dict[str, Any] = {
-        "create_refund_request": {"reason": "Too small"},
+        "create_refund_request": {"items": [], "reason": "Too small"},
         "escalate_to_human": {"reason": "other", "summary": "Where is it?"},
     }.get(name, {})
     theirs = run(name, context(2), order_id=shop.edge_cases["window_last_day"], **extra)
@@ -163,7 +161,7 @@ def test_a_late_package_that_still_moves_is_not_lost(shop: Dataset) -> None:
 
 def test_a_refund_request_only_prepares_the_refund(shop: Dataset) -> None:
     order_id = shop.edge_cases["window_last_day"]
-    result = run("create_refund_request", order_id=order_id, reason="Too small")
+    result = run("create_refund_request", order_id=order_id, items=[], reason="Too small")
     assert result.pending is not None
     assert result.pending.kind == "refund"
     assert "68.00" in result.pending.summary
@@ -185,14 +183,61 @@ def test_dates_are_written_in_words(shop: Dataset) -> None:
 def test_the_last_day_for_a_refund_is_calculated_for_the_model(shop: Dataset) -> None:
     order_id = shop.edge_cases["window_last_day"]
     check = body(run("get_order_status", order_id=order_id))["refund_check"]
-    assert list(check["refund_window"].values()) == [f"open, the last day is {in_words(SEED_DATE)}"]
+    assert list(check["refund_window"].values()) == [
+        f"30 days from delivery, open until {in_words(SEED_DATE)}"
+    ]
 
 
 def test_a_closed_window_says_when_it_closed(shop: Dataset) -> None:
     order_id = shop.edge_cases["electronics_closed"]
     check = body(run("get_order_status", order_id=order_id))["refund_check"]
     yesterday = in_words(SEED_DATE - timedelta(days=1))
-    assert list(check["refund_window"].values()) == [f"closed, the last day was {yesterday}"]
+    assert list(check["refund_window"].values()) == [f"15 days from delivery, ended on {yesterday}"]
+
+
+def test_a_closed_window_is_explained_with_one_date(shop: Dataset) -> None:
+    """ "16 days ago" next to the last day became "closed on December 12, 16 days ago"."""
+    order_id = shop.edge_cases["electronics_closed"]
+    assert "days ago" not in run("get_order_status", order_id=order_id).content
+
+
+def test_one_item_is_refunded_for_the_price_the_shop_knows(shop: Dataset) -> None:
+    """The customer names an item, never its price. The model left the amount out 8 times of 8."""
+    result = run(
+        "create_refund_request",
+        context(4),
+        order_id=shop.edge_cases["mixed_categories"],
+        items=["linen shirt"],
+        reason="It is too small",
+    )
+    assert result.pending is not None
+    assert "$42.00" in result.pending.summary
+    assert "Linen shirt" in result.pending.summary
+
+
+def test_an_unknown_item_gets_the_real_names_back(shop: Dataset) -> None:
+    result = run(
+        "create_refund_request",
+        context(4),
+        order_id=shop.edge_cases["mixed_categories"],
+        items=["toaster"],
+        reason="It is broken",
+    )
+    assert result.pending is None
+    assert "Linen shirt" in result.content
+
+
+def test_the_whole_mixed_order_is_not_refunded_in_part_without_asking(shop: Dataset) -> None:
+    result = run(
+        "create_refund_request",
+        context(4),
+        order_id=shop.edge_cases["mixed_categories"],
+        items=[],
+        reason="I want my money back",
+    )
+    assert result.pending is None
+    assert body(result)["status"] == "refused"
+    assert "Linen shirt" in body(result)["reason"]
 
 
 def test_an_order_on_its_way_has_no_last_day(shop: Dataset) -> None:
@@ -222,7 +267,7 @@ def test_a_closed_window_still_leaves_a_way_for_damaged_items(shop: Dataset) -> 
 
 def test_a_refused_refund_explains_the_rule(shop: Dataset) -> None:
     order_id = shop.edge_cases["electronics_closed"]
-    result = run("create_refund_request", order_id=order_id, reason="Changed my mind")
+    result = run("create_refund_request", order_id=order_id, items=[], reason="Changed my mind")
     assert result.pending is None
     assert body(result)["status"] == "refused"
     assert "15 days" in body(result)["reason"]
@@ -234,6 +279,7 @@ def test_what_needs_a_human_becomes_a_ticket(shop: Dataset, case: str, customer:
         "create_refund_request",
         context(customer),
         order_id=shop.edge_cases[case],
+        items=[],
         reason="It never worked",
     )
     assert result.pending is not None
@@ -275,14 +321,9 @@ def test_search_uses_the_models_query_without_rewriting_it(
 
     monkeypatch.setattr(tools, "search", fake_search)
     ctx = ToolContext(customer_id=1, today=SEED_DATE, history=[{"role": "user", "content": "Hi"}])
-    result = run("search_help_center", ctx, query="shoes", category="returns")
-    assert seen == {"query": "shoes", "category": "returns"}
+    result = run("search_help_center", ctx, query="shoes")
+    assert seen == {"query": "shoes"}
     assert "nothing" in body(result)["message"].lower()
-
-
-def test_every_help_category_can_be_searched() -> None:
-    in_pages = {section.category for section in parse_folder(HELP_DIR)}
-    assert set(get_args(tools.Category)) == in_pages
 
 
 def test_only_the_help_search_leaves_customer_data_alone(shop: Dataset) -> None:

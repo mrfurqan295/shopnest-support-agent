@@ -140,7 +140,7 @@ def test_the_history_comes_before_the_question(stub: LlmStub) -> None:
 def test_a_refund_becomes_a_pending_action(stub: LlmStub, shop: Dataset) -> None:
     order_id = shop.edge_cases["window_last_day"]
     stub.queue(
-        calls(tool_call("create_refund_request", order_id=order_id, reason="Too small")),
+        calls(tool_call("create_refund_request", order_id=order_id, items=[], reason="Too small")),
         stub.stream(["Please press Confirm."]),
     )
     events, result = play("Refund my sweater", context())

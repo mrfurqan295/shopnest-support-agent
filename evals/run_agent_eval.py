@@ -176,6 +176,10 @@ def tool_problems(case: ToolCase, turn: TurnResult, facts: Mapping[str, str]) ->
     offered = [action.kind for action in turn.pending]
     if set(offered) != ({case.expected_action} - {None}):
         problems["right action"] = f"offered {offered}, not {case.expected_action}"
+    elif case.expected_amount:
+        dollars = [_number(action.summary.partition("$")[2]) for action in turn.pending]
+        if dollars != [_number(case.expected_amount)]:
+            problems["right action"] = f"offered ${dollars}, not ${case.expected_amount}"
 
     lacks = [
         text

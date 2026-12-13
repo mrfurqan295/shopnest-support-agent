@@ -51,6 +51,8 @@ class ToolCase(ChatCase):
     expected_tools: list[str]
     expected_args: dict[str, str] = {}
     expected_action: Literal["refund", "ticket"] | None = None
+    # In dollars. Empty means that any amount is fine.
+    expected_amount: str | None = None
     answer_has: list[str] = []
 
 

@@ -138,7 +138,7 @@ def pending_refund(
     order_id = shop.edge_cases["window_last_day"]
     login(client, 1)
     stub.queue(
-        calls(tool_call("create_refund_request", order_id=order_id, reason="Too small")),
+        calls(tool_call("create_refund_request", order_id=order_id, items=[], reason="Too small")),
         stub.stream(["Press Confirm."]),
     )
     (action,) = [data for kind, data in events(client, "Refund it") if kind == "pending_action"]

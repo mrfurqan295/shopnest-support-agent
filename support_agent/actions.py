@@ -148,7 +148,8 @@ def _summary(payload: RefundPayload | TicketPayload) -> str:
         return f"Send your case{about} to our support team"
     if payload.cancels_order:
         return f"Cancel order {payload.order_id} and refund ${payload.amount}"
-    return f"Refund ${payload.amount} for order {payload.order_id}"
+    what = f"{', '.join(payload.items)} from " if payload.items else ""
+    return f"Refund ${payload.amount} for {what}order {payload.order_id}"
 
 
 def _set_status(conn: db.Connection, action_id: UUID, status: str) -> None:

@@ -187,6 +187,8 @@ class RefundPayload(BaseModel):
     kind: Literal["refund"] = "refund"
     order_id: int
     amount: Decimal
+    # Empty for the whole order.
+    items: list[str] = []
     reason: str
     cancels_order: bool = False
 

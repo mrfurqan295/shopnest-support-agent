@@ -26,10 +26,18 @@ from pydantic import (
 )
 
 from support_agent import actions, orders
-from support_agent.guardrails.policy import check_refund, is_lost, refund_deadlines
+from support_agent.guardrails.policy import (
+    check_refund,
+    in_words,
+    is_lost,
+    refund_deadlines,
+    refund_window,
+)
 from support_agent.llm import BudgetExceededError, Message
 from support_agent.retrieval.search import search
 from support_agent.schemas import (
+    OrderDetails,
+    OrderLine,
     PendingAction,
     RefundPayload,
     RetrievedChunk,
@@ -95,9 +103,6 @@ def _order_number(value: object) -> object:
 
 
 OrderId = Annotated[int, BeforeValidator(_order_number), Field(description="The order number.")]
-Category = Literal[
-    "account", "orders", "payments", "refunds", "returns", "shipping", "support", "warranty"
-]
 # The plain schema, because Decimal's own one confuses small models.
 Money = Annotated[
     Decimal,
@@ -119,9 +124,6 @@ class SearchArgs(_Args):
         description="The customer's question as one complete sentence. Keep every detail they "
         "gave: product, country, amount, number of days. Add what earlier messages make clear.",
     )
-    category: Category | None = Field(
-        default=None, description="Leave this out unless the first search found the wrong topic."
-    )
 
 
 class ListOrdersArgs(_Args):
@@ -136,8 +138,15 @@ class RefundArgs(OrderArgs):
     reason: str = Field(
         min_length=3, max_length=300, description="Why, in the customer's own words."
     )
+    # Required, so the model has to decide. As an option it was left out in 3 runs of 3
+    # when the customer named one item of a mixed order.
+    items: list[Annotated[str, Field(min_length=3)]] = Field(
+        max_length=20,
+        description="Names of the items the customer wants to return. "
+        "Use an empty list only if they mean the whole order.",
+    )
     amount: Money | None = Field(
-        default=None, description="Only for a partial refund. Leave it out to refund everything."
+        default=None, description="Only if the customer asks for a certain sum, for example $10."
     )
 
 
@@ -159,7 +168,7 @@ class EscalateArgs(_Args):
 def _search_help_center(args: SearchArgs, context: ToolContext) -> ToolResult:
     # No history: the model has read the conversation, so its query already stands alone.
     # Its queries found the right section for 32 of 34 eval questions.
-    chunks = search(args.query, category=args.category)
+    chunks = search(args.query)
     if not chunks:
         return _result({"message": "Nothing was found. Say that you don't know."})
     sources = []
@@ -196,10 +205,11 @@ def _get_order_status(args: OrderArgs, context: ToolContext) -> ToolResult:
         data["refund_check"] = decision.model_dump(include={"outcome", "reason"})
         if deadlines := refund_deadlines(order):
             data["refund_check"]["refund_window"] = {
-                name: f"open, the last day is {_in_words(day)}"
-                if day >= context.today
-                else f"closed, the last day was {_in_words(day)}"
-                for name, day in deadlines.items()
+                item.name: f"{refund_window(item)} days from delivery, "
+                + ("open until " if deadlines[item.name] >= context.today else "ended on ")
+                + in_words(deadlines[item.name])
+                for item in order.items
+                if item.name in deadlines
             }
         if decision.outcome != "deny":
             data["refund_check"]["next_step"] = START_REFUND
@@ -237,7 +247,8 @@ def _create_refund_request(args: RefundArgs, context: ToolContext) -> ToolResult
     order = orders.get_order(args.order_id, customer_id=context.customer_id)
     if order is None:
         raise _no_order(args.order_id)
-    decision = check_refund(order, today=context.today, amount=args.amount)
+    items = _find_items(order, args.items)
+    decision = check_refund(order, today=context.today, amount=args.amount, items=items)
     if decision.outcome == "deny":
         return _result({"status": "refused", "reason": decision.reason})
     if decision.outcome == "needs_human":
@@ -252,6 +263,7 @@ def _create_refund_request(args: RefundArgs, context: ToolContext) -> ToolResult
     refund = RefundPayload(
         order_id=order.id,
         amount=decision.amount,
+        items=[item.name for item in items],
         reason=args.reason,
         cancels_order=decision.cancels_order,
     )
@@ -281,20 +293,29 @@ def _propose(
     return _result({key: value for key, value in data.items() if value}, pending)
 
 
+def _find_items(order: OrderDetails, names: list[str]) -> list[OrderLine]:
+    """The order lines the model means. "shirt" is enough for "Linen shirt"."""
+    wanted = [name.casefold().strip() for name in names]
+    found = [item for item in order.items if any(name in item.name.casefold() for name in wanted)]
+    if any(not any(name in item.name.casefold() for item in found) for name in wanted):
+        real = ", ".join(item.name for item in order.items)
+        raise ToolError(f"Order {order.id} has no item with that name. Its items: {real}.")
+    return found
+
+
 def _no_order(order_id: int) -> ToolError:
     return ToolError(f"There is no order {order_id} on this customer's account.")
 
 
 def _result(data: dict[str, Any], pending: PendingAction | None = None) -> ToolResult:
-    return ToolResult(json.dumps(data, ensure_ascii=False, default=_in_words), pending)
+    return ToolResult(json.dumps(data, ensure_ascii=False, default=_as_text), pending)
 
 
-def _in_words(value: object) -> str:
+def _as_text(value: object) -> str:
     """Dates as the answer should say them. The model read 2026-11-12 as December 12."""
     if not isinstance(value, date):
         return str(value)
-    words = f"{value:%B} {value.day}, {value.year}"
-    return f"{words}, {value:%H:%M}" if isinstance(value, datetime) else words
+    return in_words(value) + (f", {value:%H:%M}" if isinstance(value, datetime) else "")
 
 
 # --------------------------------------------------------------------------- #

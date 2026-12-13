@@ -158,6 +158,16 @@ def test_an_amount_matches_whatever_its_spelling() -> None:
     assert tool_problems(case, TurnResult("Ok", pending=[REFUND], steps=[step]), FACTS) == {}
 
 
+def test_a_refund_for_the_wrong_amount_is_the_wrong_action() -> None:
+    """Refunding the whole order when one item was asked for."""
+    case = TOOL_CASE.model_copy(update={"expected_amount": "42.00", "answer_has": []})
+    steps = [LOOKUP, REQUEST]
+    for dollars, problems in (("42.00", []), ("42", []), ("116.50", ["right action"])):
+        offer = REFUND.model_copy(update={"summary": f"Refund ${dollars} for order 1042"})
+        turn = TurnResult("Ok", pending=[offer], steps=steps)
+        assert list(tool_problems(case, turn, FACTS)) == problems
+
+
 def test_facts_come_from_the_fake_data(dataset: Dataset) -> None:
     order_id = dataset.edge_cases["window_last_day"]
     facts = order_facts(dataset, order_id, customer_id=1)
