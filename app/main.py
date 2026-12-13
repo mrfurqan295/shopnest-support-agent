@@ -99,6 +99,7 @@ CurrentSession = Annotated[Session, Depends(current_session)]
 
 
 def _address(request: Request) -> str:
+    # Behind a proxy a visitor can fake this, so the budget stays the real limit.
     return request.client.host if request.client else "unknown"
 
 
