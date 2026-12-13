@@ -21,18 +21,19 @@ from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
 from app.limits import WINDOW_SECONDS, RateLimiter
 from app.sessions import Session, SessionStore
-from support_agent import actions, db, embeddings, observability
+from support_agent import actions, db, embeddings, observability, orders
 from support_agent.agent.pipeline import respond
 from support_agent.config import get_settings
 from support_agent.guardrails.pii import RedactingFormatter, redact_cards
 from support_agent.retrieval import rerank
-from support_agent.schemas import ActionResult, AgentEvent
+from support_agent.schemas import ActionResult, AgentEvent, OrderSummary
 
 logger = logging.getLogger(__name__)
 
 INDEX_PAGE = Path(__file__).parent / "static" / "index.html"
 COOKIE = "session"
 PICKER_SIZE = 10
+ORDERS_SHOWN = 8
 # A new session is one click away, so an address has a limit too. It is higher,
 # because an office or a tunnel shares one address.
 SESSIONS_PER_ADDRESS = 3
@@ -133,6 +134,12 @@ async def customers() -> list[dict[str, Any]]:
     return await run_in_threadpool(
         db.fetch_all, "SELECT id, name FROM customers ORDER BY id LIMIT %s", (PICKER_SIZE,)
     )
+
+
+@app.get("/orders")
+async def my_orders(session: CurrentSession) -> list[OrderSummary]:
+    """The newest orders of the signed-in customer, for the side panel."""
+    return await run_in_threadpool(orders.list_orders, session.customer_id, limit=ORDERS_SHOWN)
 
 
 @app.post("/session")

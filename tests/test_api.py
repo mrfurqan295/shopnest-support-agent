@@ -64,6 +64,17 @@ def test_nothing_works_without_a_session(client: TestClient, path: str, body: di
     assert client.post(path, json=body).status_code == 401
 
 
+def test_the_order_list_belongs_to_the_session(client: TestClient, shop: Dataset) -> None:
+    assert client.get("/orders").status_code == 401
+    login(client, 1)
+    # An id in the address is ignored.
+    listed = client.get("/orders?customer_id=2").json()
+    own = {order.id for order in shop.orders if order.customer_id == 1}
+    assert len(listed) == min(len(own), main.ORDERS_SHOWN)
+    assert {order["id"] for order in listed} <= own
+    assert set(listed[0]) == {"id", "status", "placed_on", "delivered_on", "total_paid", "items"}
+
+
 def test_an_unknown_customer_cannot_log_in(client: TestClient) -> None:
     assert client.post("/session", json={"customer_id": 999_999}).status_code == 404
 
