@@ -26,6 +26,10 @@ OpenAI SDK, FastAPI and Postgres.
 - **Keeps personal data out of logs and traces**: emails, phone numbers, cards and addresses
   are replaced before a line is written or sent.
 
+| Each answer shows the help page it used | On a phone, in dark mode |
+|---|---|
+| <img src="docs/images/citation.png" width="620" alt="An answer about returning headphones with the help page section opened below it"> | <img src="docs/images/phone.png" width="230" alt="The chat on a phone: a list of orders and a refused prompt injection"> |
+
 ## How a message is handled
 
 ```mermaid
@@ -126,7 +130,7 @@ docker compose up --build          # http://localhost:8000
 ```
 
 The first start creates the fake shop (200 customers, 3,000 orders) and the search index.
-Choose a customer at the top right; that stands in for a login.
+Choose a customer under "Demo account"; that stands in for a login. Click an order on the left to ask about it.
 
 To work on the code (Python 3.12):
 
