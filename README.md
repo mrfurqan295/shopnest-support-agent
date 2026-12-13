@@ -168,7 +168,8 @@ uvicorn app.main:app --reload
 
 pytest                                           # no network; needs the database
 python -m evals.run_retrieval_eval               # search, almost free
-python -m evals.run_agent_eval                   # attacks, handover, tools: about $0.04
+python -m evals.run_product_eval                 # product search, free
+python -m evals.run_agent_eval                   # attacks, handover, tools: about $0.05
 python -m evals.run_agent_eval --suite answers   # LLM judge: about $0.07
 ```
 
