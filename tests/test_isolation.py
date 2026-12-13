@@ -35,3 +35,16 @@ def test_importing_the_judge_does_not_load_the_env_file(tmp_path: Path) -> None:
         check=True,
     )
     assert result.stdout.strip() == "None"
+
+
+def test_the_model_runtime_sends_no_usage_data() -> None:
+    """ONNX Runtime reports to its vendor unless this is set before it starts."""
+    env = {k: v for k, v in os.environ.items() if k != "ORT_DISABLE_TELEMETRY"}
+    code = (
+        "import sys, os, support_agent; "
+        "print(os.environ.get('ORT_DISABLE_TELEMETRY'), 'onnxruntime' in sys.modules)"
+    )
+    result = subprocess.run(
+        [sys.executable, "-c", code], cwd=ROOT, env=env, capture_output=True, text=True, check=True
+    )
+    assert result.stdout.split() == ["1", "False"]

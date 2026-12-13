@@ -1,3 +1,5 @@
+# docker compose up -d db        only Postgres, for working on the code
+# docker compose up --build      everything, on http://localhost:8000
 services:
   db:
     image: pgvector/pgvector:pg16
@@ -15,6 +17,28 @@ services:
       interval: 5s
       timeout: 3s
       retries: 10
+
+  # Creates the tables, the fake shop and the search index, unless they exist.
+  prepare:
+    build: .
+    command: python -m data.seed.prepare
+    environment: &in_compose
+      DATABASE_URL: postgresql://shop:shop@db:5432/shopnest
+      # A container starts with an empty disk, so the spend is summed in Postgres.
+      USAGE_IN_DATABASE: "true"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  api:
+    build: .
+    env_file: .env
+    environment: *in_compose
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      prepare:
+        condition: service_completed_successfully
 
 volumes:
   db_data:

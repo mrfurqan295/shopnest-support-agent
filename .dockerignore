@@ -1,0 +1,9 @@
+# Only what the server needs. Everything else, such as .env, stays out of the image.
+*
+!requirements.txt
+!app
+!support_agent
+!data
+data/models
+data/usage_log.jsonl
+**/__pycache__
