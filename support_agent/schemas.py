@@ -107,6 +107,26 @@ class RetrievedChunk(BaseModel):
         return f"{self.doc}#{self.section_title}"
 
 
+class CatalogItem(BaseModel):
+    """One product the store sells."""
+
+    id: int
+    name: str
+    brand: str | None
+    department: str
+    # Decides the refund window, as for the items of an order.
+    category: str
+    price: Decimal
+    description: str
+    final_sale: bool = False
+    score: float = 0.0
+
+    @property
+    def text(self) -> str:
+        """What the embedding model and the reranker read."""
+        return ". ".join(filter(None, (self.name, self.department, self.description)))
+
+
 class OrderLine(BaseModel):
     """One product in an order."""
 

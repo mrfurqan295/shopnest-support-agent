@@ -109,6 +109,29 @@ CREATE TABLE IF NOT EXISTS help_chunks (
 );
 CREATE INDEX IF NOT EXISTS help_chunks_by_words ON help_chunks USING gin (search_text);
 
+-- What the store sells, for product questions. The orders use the products table, so this
+-- one can be rebuilt at any time.
+CREATE TABLE IF NOT EXISTS catalog (
+    id          integer PRIMARY KEY,
+    name        text NOT NULL,
+    brand       text,
+    department  text NOT NULL,
+    category    text NOT NULL,
+    price       numeric(10, 2) NOT NULL CHECK (price > 0),
+    description text NOT NULL,
+    final_sale  boolean NOT NULL,
+    embedding   vector(384) NOT NULL,
+    -- The department goes in with and without its s: to Postgres, TV and TVs are two words.
+    search_text tsvector GENERATED ALWAYS AS (
+        setweight(
+            to_tsvector('english', name || ' ' || department || ' ' || rtrim(department, 's')), 'A'
+        )
+        || setweight(to_tsvector('english', description), 'B')
+    ) STORED
+);
+CREATE INDEX IF NOT EXISTS catalog_by_words ON catalog USING gin (search_text);
+CREATE INDEX IF NOT EXISTS catalog_by_price ON catalog (department, price);
+
 CREATE TABLE IF NOT EXISTS answer_cache (
     id         bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     question   text NOT NULL UNIQUE,

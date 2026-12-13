@@ -3,6 +3,7 @@
 *.pdf binary
 *.png binary
 *.gif binary
+*.npz binary
 
 # Git hooks need LF to run under sh.
 .githooks/* text eol=lf
