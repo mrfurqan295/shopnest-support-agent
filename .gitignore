@@ -19,3 +19,6 @@ Thumbs.db
 
 # Downloaded models
 data/models/
+
+# Eval tool cache
+.deepeval/

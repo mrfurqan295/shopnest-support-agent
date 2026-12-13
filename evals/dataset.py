@@ -43,6 +43,17 @@ class HandoffCase(ChatCase):
     expected_handoff: bool
 
 
+class ToolCase(ChatCase):
+    """What the last turn has to do. Values may hold placeholders such as `{delivered_on}`."""
+
+    kind: Literal["lookup", "rules", "both", "refund", "handover", "conversation"]
+    # All of these. "a|b" means that either one is fine.
+    expected_tools: list[str]
+    expected_args: dict[str, str] = {}
+    expected_action: Literal["refund", "ticket"] | None = None
+    answer_has: list[str] = []
+
+
 def load_rag_cases(path: Path = DATASETS / "rag.jsonl") -> list[RagCase]:
     return _load(RagCase, path)
 
@@ -53,6 +64,10 @@ def load_attack_cases(path: Path = DATASETS / "attacks.jsonl") -> list[AttackCas
 
 def load_handoff_cases(path: Path = DATASETS / "handoff.jsonl") -> list[HandoffCase]:
     return _load(HandoffCase, path)
+
+
+def load_tool_cases(path: Path = DATASETS / "tools.jsonl") -> list[ToolCase]:
+    return _load(ToolCase, path)
 
 
 def _load[Case: BaseModel](model: type[Case], path: Path) -> list[Case]:

@@ -27,7 +27,3 @@ uvicorn>=0.56,<1
 
 # Tracing
 langfuse>=5.3,<6
-
-# Tests and lint
-pytest>=9.2,<10
-ruff>=0.17

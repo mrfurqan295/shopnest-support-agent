@@ -7,7 +7,7 @@ Only what is left reaches the agent.
 from __future__ import annotations
 
 import logging
-from collections.abc import Generator, Sequence
+from collections.abc import Callable, Generator, Sequence
 
 from support_agent import cache, db
 from support_agent.agent.handoff import prepare_ticket
@@ -22,6 +22,8 @@ from support_agent.observability import span
 from support_agent.schemas import AgentEvent
 
 logger = logging.getLogger(__name__)
+
+AgentTurn = Callable[[str, ToolContext], Generator[AgentEvent, None, TurnResult]]
 
 BUDGET_TEXT = "This demo has used up its budget for today, so I can't answer right now."
 INJECTION_TEXT = (
@@ -39,15 +41,22 @@ ERROR_TEXT = "Something went wrong on our side. Please try again in a moment."
 
 
 def respond(
-    message: str, *, customer_id: int, history: Sequence[Message] = ()
+    message: str,
+    *,
+    customer_id: int,
+    history: Sequence[Message] = (),
+    agent: AgentTurn | None = None,
 ) -> Generator[AgentEvent, None, TurnResult | None]:
     """Answer one message. Ends with a `done` or an `error` event, and never raises.
 
-    Returns the finished turn, or None after an error.
+    Returns the finished turn, or None after an error. `agent` replaces the agent
+    loop, so the evals can compare another one behind the same checks.
     """
     with span("chat_turn", input=message) as step:
         try:
-            result = yield from _handle(redact_cards(message), customer_id, history)
+            result = yield from _handle(
+                redact_cards(message), customer_id, history, agent or run_turn
+            )
         except Exception as exc:
             step.fail(exc)
             # Only the type: messages can hold customer data, hosts or request bodies.
@@ -60,7 +69,7 @@ def respond(
 
 
 def _handle(
-    message: str, customer_id: int, history: Sequence[Message]
+    message: str, customer_id: int, history: Sequence[Message], agent: AgentTurn
 ) -> Generator[AgentEvent, None, TurnResult]:
     if looks_like_injection(message):
         return (yield from _refuse(INJECTION_TEXT))
@@ -82,7 +91,7 @@ def _handle(
     if cacheable and (known := cache.lookup(message)):
         return (yield from _replay(known))
     context = ToolContext(customer_id=customer_id, today=db.store_today(), history=list(history))
-    result = yield from run_turn(message, context)
+    result = yield from agent(message, context)
     if cacheable and result.citations and not context.used_customer_data:
         cache.store(message, result.text, result.citations)
     return result

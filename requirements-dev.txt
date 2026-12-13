@@ -1,0 +1,12 @@
+# Everything for tests, evals and the framework comparison. The server needs only requirements.txt.
+-r requirements.txt
+
+# Tests and lint
+pytest>=9.2,<10
+ruff>=0.17
+
+# LLM judge for the answer eval
+deepeval>=4.3,<5
+
+# Only for agent_framework/
+pydantic-ai-slim[openai]>=2.81,<3

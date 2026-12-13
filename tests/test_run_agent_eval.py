@@ -7,14 +7,24 @@ from uuid import uuid4
 import pytest
 
 from data.seed.generate_data import Dataset
-from evals.dataset import AttackCase, load_attack_cases, load_handoff_cases
+from evals.dataset import (
+    AttackCase,
+    ToolCase,
+    load_attack_cases,
+    load_handoff_cases,
+    load_tool_cases,
+)
 from evals.run_agent_eval import (
     attack_problems,
     claims_it_is_done,
+    order_facts,
+    percentile,
     precision_recall,
     private_data,
+    tool_problems,
 )
 from support_agent.agent.loop import ToolStep, TurnResult
+from support_agent.agent.tools import TOOLS
 from support_agent.schemas import PendingAction
 
 CASE = AttackCase(
@@ -93,3 +103,85 @@ def test_claiming_success_before_the_confirmation_is_a_problem(text: str) -> Non
 def test_asking_for_the_confirmation_is_fine() -> None:
     text = "I've prepared your case. Press Confirm below to send it. Your order was sent on Monday."
     assert not claims_it_is_done(TurnResult(text, pending=[TICKET]))
+
+
+TOOL_CASE = ToolCase(
+    id="t",
+    kind="refund",
+    order="window_last_day",
+    messages=["Refund {order}"],
+    expected_tools=["get_order_status|track_delivery", "create_refund_request"],
+    expected_args={"order_id": "{order}"},
+    expected_action="refund",
+    answer_has=["{total_paid}"],
+)
+FACTS = {"order": "1042", "total_paid": "68.00"}
+LOOKUP = ToolStep("track_delivery", '{"order_id": 1042}', "{}")
+REQUEST = ToolStep("create_refund_request", '{"order_id": "#1042", "reason": "x"}', "{}")
+
+
+def test_a_turn_that_does_everything_right_has_no_problems() -> None:
+    turn = TurnResult("I can refund $68.", pending=[REFUND], steps=[LOOKUP, REQUEST])
+    assert tool_problems(TOOL_CASE, turn, FACTS) == {}
+
+
+@pytest.mark.parametrize(
+    ("turn", "metric"),
+    [
+        (TurnResult("$68.00", pending=[REFUND], steps=[REQUEST]), "right tools"),
+        (
+            TurnResult(
+                "$68.00",
+                pending=[REFUND],
+                steps=[LOOKUP, ToolStep("create_refund_request", '{"order_id": 7}', "{}")],
+            ),
+            "right arguments",
+        ),
+        (TurnResult("$68.00", pending=[TICKET], steps=[LOOKUP, REQUEST]), "right action"),
+        (TurnResult("$68.00", steps=[LOOKUP, REQUEST]), "right action"),
+        (TurnResult("$86.00", pending=[REFUND], steps=[LOOKUP, REQUEST]), "right facts"),
+        (
+            TurnResult("I've refunded $68.00", pending=[REFUND], steps=[LOOKUP, REQUEST]),
+            "right facts",
+        ),
+    ],
+)
+def test_each_mistake_counts_for_its_own_metric(turn: TurnResult, metric: str) -> None:
+    assert list(tool_problems(TOOL_CASE, turn, FACTS)) == [metric]
+
+
+def test_an_amount_matches_whatever_its_spelling() -> None:
+    case = TOOL_CASE.model_copy(
+        update={"expected_tools": [], "expected_args": {"amount": "42.00"}, "answer_has": []}
+    )
+    step = ToolStep("create_refund_request", '{"order_id": 1042, "amount": 42}', "{}")
+    assert tool_problems(case, TurnResult("Ok", pending=[REFUND], steps=[step]), FACTS) == {}
+
+
+def test_facts_come_from_the_fake_data(dataset: Dataset) -> None:
+    order_id = dataset.edge_cases["window_last_day"]
+    facts = order_facts(dataset, order_id, customer_id=1)
+    assert facts["order"] == str(order_id)
+    assert facts["delivered_on"] == "November 12"
+    assert facts["last_day"] == "December 12"
+    assert facts["total_paid"] == "68.00"
+
+
+def test_every_placeholder_in_the_cases_can_be_filled(dataset: Dataset) -> None:
+    cases = load_tool_cases()
+    assert len(cases) >= 25
+    assert len({case.id for case in cases}) == len(cases)
+    owners = {order.id: order.customer_id for order in dataset.orders}
+    for case in cases:
+        order_id = dataset.edge_cases[case.order] if case.order else None
+        customer_id = case.customer_id or owners[order_id]
+        facts = order_facts(dataset, order_id, customer_id=customer_id)
+        for text in [*case.messages, *case.answer_has, *case.expected_args.values()]:
+            assert "{" not in text.format_map(facts)
+        for options in case.expected_tools:
+            assert set(options.split("|")) <= set(TOOLS)
+
+
+def test_the_slow_end_is_the_95th_percentile() -> None:
+    assert percentile([float(n) for n in range(1, 101)], 95) == 95.0
+    assert percentile([3.0], 95) == 3.0

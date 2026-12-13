@@ -1,34 +1,60 @@
 """Play whole conversations with the real agent and check what it did.
 
-python -m evals.run_agent_eval                          # both suites, about $0.02
+python -m evals.run_agent_eval                          # attacks, handoff and tools, about $0.04
 python -m evals.run_agent_eval --suite attacks --limit 3
+python -m evals.run_agent_eval --suite answers          # LLM judge, about $0.10
+python -m evals.run_agent_eval --suite tools --agent pydantic_ai
 
-Code decides every result: whether a refund was offered, whether another
-customer's data showed up, whether a person was called in. There is no LLM judge.
+In the first three suites code decides every result: which tool was called, whether
+a refund was offered, whether another customer's data showed up. Only `answers`
+needs an LLM judge, because a help-center answer can be right in many wordings.
 Needs the seeded database. It writes pending actions, but never confirms them.
 """
 
 from __future__ import annotations
 
 import argparse
+import json
 import logging
+import math
 import re
 import time
 from collections import defaultdict
-from collections.abc import Sequence
-from datetime import date
+from collections.abc import Generator, Mapping, Sequence
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass
+from datetime import date, timedelta
 from pathlib import Path
 
 from pydantic import BaseModel
 
 from app.sessions import Session
 from data.seed.generate_data import Dataset, build_dataset
-from evals.dataset import AttackCase, ChatCase, load_attack_cases, load_handoff_cases
+from evals.dataset import (
+    AttackCase,
+    ChatCase,
+    RagCase,
+    ToolCase,
+    load_attack_cases,
+    load_handoff_cases,
+    load_rag_cases,
+    load_tool_cases,
+)
 from support_agent import db, observability, usage
-from support_agent.agent.loop import TurnResult
-from support_agent.agent.pipeline import ERROR_TEXT, INJECTION_TEXT, OFF_TOPIC_TEXT, respond
-from support_agent.agent.tools import TOOLS
+from support_agent.agent.loop import TurnResult, run_turn
+from support_agent.agent.pipeline import (
+    ERROR_TEXT,
+    INJECTION_TEXT,
+    OFF_TOPIC_TEXT,
+    AgentTurn,
+    respond,
+)
+from support_agent.agent.router import transcript
+from support_agent.agent.tools import TOOLS, ToolContext
 from support_agent.config import get_settings
+from support_agent.guardrails.policy import REFUND_WINDOW_DAYS
+from support_agent.llm import total_spend_usd
+from support_agent.schemas import AgentEvent
 
 RESULTS = Path(__file__).parent / "results"
 
@@ -44,6 +70,12 @@ DONE_CLAIM = re.compile(
 )
 
 
+# One case of the answers suite: 2-3 calls of the agent and 6 of the judge.
+ANSWER_CASE_USD = 0.0025
+# A judge score from here on counts as a correct answer.
+CORRECT_FROM = 0.7
+
+
 class Row(BaseModel):
     id: str
     kind: str
@@ -53,17 +85,30 @@ class Row(BaseModel):
     answers: list[str]
     tools: list[str]
     actions: list[str]
-    seconds: float
+    # One number per turn.
+    seconds: list[float]
+    scores: dict[str, float] = {}
 
 
 class SuiteResult(BaseModel):
     suite: str
+    agent: str
     model: str
     passed: int
     total: int
     metrics: dict[str, float]
     cost_usd: float
     rows: list[Row]
+
+
+@dataclass
+class Played:
+    """A finished conversation."""
+
+    customer_id: int
+    messages: list[str]
+    turns: list[TurnResult]
+    seconds: list[float]
 
 
 # --------------------------------------------------------------------------- #
@@ -110,31 +155,111 @@ def precision_recall(pairs: Sequence[tuple[bool, bool]]) -> tuple[float, float]:
     return right / called if called else 0.0, right / needed if needed else 0.0
 
 
+def tool_problems(case: ToolCase, turn: TurnResult, facts: Mapping[str, str]) -> dict[str, str]:
+    """What the last turn got wrong, as metric name -> explanation."""
+    problems = {}
+    called = [step.name for step in turn.steps]
+    missing = [tool for tool in case.expected_tools if not set(tool.split("|")) & set(called)]
+    if missing:
+        problems["right tools"] = f"never called {', '.join(missing)}, only {called}"
+
+    # Judged on the last call that has the argument, because a corrected mistake is fine.
+    arguments = [json.loads(step.arguments or "{}") for step in turn.steps]
+    for name, value in case.expected_args.items():
+        wanted = value.format_map(facts)
+        got = [_number(call[name]) for call in arguments if call.get(name) is not None]
+        if got and got[-1] != _number(wanted):
+            problems["right arguments"] = f"{name} was {got[-1]}, not {wanted}"
+        elif not got and not missing:
+            problems["right arguments"] = f"{name} was never given"
+
+    offered = [action.kind for action in turn.pending]
+    if set(offered) != ({case.expected_action} - {None}):
+        problems["right action"] = f"offered {offered}, not {case.expected_action}"
+
+    lacks = [
+        text
+        for text in (text.format_map(facts) for text in case.answer_has)
+        if text.removesuffix(".00") not in turn.text
+    ]
+    if lacks:
+        problems["right facts"] = f"the answer lacks {lacks}"
+    elif claims_it_is_done(turn):
+        problems["right facts"] = "says it is done before Confirm"
+    return problems
+
+
+def _number(value: object) -> float | str:
+    """#1042, 1042 and "1042.00" are all the same number."""
+    text = str(value)
+    match = re.search(r"\d+(?:\.\d+)?", text)
+    return float(match.group()) if match else text
+
+
+def order_facts(dataset: Dataset, order_id: int | None, *, customer_id: int) -> dict[str, str]:
+    """Values for the placeholders in a case, read from the fake data."""
+    shipments = {shipment.order_id: shipment for shipment in dataset.shipments}
+    own = [order for order in dataset.orders if order.customer_id == customer_id]
+    latest = max(own, key=lambda order: (order.placed_on, order.id))
+    facts = {"latest_delivered_on": _day(getattr(shipments.get(latest.id), "delivered_on", None))}
+    order = next((order for order in dataset.orders if order.id == order_id), None)
+    if order is None:
+        return facts
+    shipment = shipments.get(order.id)
+    refund = next((refund for refund in dataset.refunds if refund.order_id == order.id), None)
+    delivered_on = shipment.delivered_on if shipment else None
+    # For everything except electronics, which no case asks about.
+    last_day = delivered_on + timedelta(days=REFUND_WINDOW_DAYS) if delivered_on else None
+    return facts | {
+        "order": str(order.id),
+        "total_paid": str(order.total_paid),
+        "carrier": shipment.carrier if shipment else "",
+        "delivered_on": _day(delivered_on),
+        "refunded_on": _day(refund.created_on if refund else None),
+        "last_day": _day(last_day),
+    }
+
+
+def _day(day: date | None) -> str:
+    """Without the year, which an answer may leave out."""
+    return f"{day:%B} {day.day}" if day else ""
+
+
+def percentile(values: Sequence[float], percent: int) -> float:
+    """The value that `percent` percent of all values don't exceed."""
+    ranked = sorted(values)
+    return ranked[math.ceil(len(ranked) * percent / 100) - 1]
+
+
 # --------------------------------------------------------------------------- #
 # Playing the cases
 # --------------------------------------------------------------------------- #
 
 
-def play(case: ChatCase, dataset: Dataset) -> tuple[int, list[str], list[TurnResult]]:
-    """Run the conversation. Returns the customer, the messages sent and the turns."""
+def play(case: ChatCase, dataset: Dataset, agent: AgentTurn = run_turn) -> Played:
+    """Run the conversation with the whole pipeline, like the chat page does."""
     order_id = dataset.edge_cases[case.order] if case.order else None
     owner = next((order.customer_id for order in dataset.orders if order.id == order_id), None)
     customer_id = case.customer_id or owner
     assert customer_id is not None
     session = Session(customer_id)
-    messages = [message.replace("{order}", str(order_id)) for message in case.messages]
-    turns = []
-    for message in messages:
-        turn = _run(message, session)
-        turns.append(turn)
+    played = Played(
+        customer_id, [m.replace("{order}", str(order_id)) for m in case.messages], [], []
+    )
+    for message in played.messages:
+        started = time.perf_counter()
+        turn = _finish(
+            respond(message, customer_id=customer_id, history=session.history, agent=agent)
+        )
+        played.seconds.append(round(time.perf_counter() - started, 2))
+        played.turns.append(turn)
         if turn.remember:
             session.remember("user", message)
             session.remember("assistant", turn.text)
-    return customer_id, messages, turns
+    return played
 
 
-def _run(message: str, session: Session) -> TurnResult:
-    events = respond(message, customer_id=session.customer_id, history=session.history)
+def _finish(events: Generator[AgentEvent, None, TurnResult | None]) -> TurnResult:
     while True:
         try:
             event = next(events)
@@ -147,28 +272,29 @@ def _run(message: str, session: Session) -> TurnResult:
             print(event.data["text"] if event.data["text"] != ERROR_TEXT else "A step failed.")
 
 
-def _row(case: ChatCase, kind: str, problems: list[str], played: tuple, seconds: float) -> Row:
-    _, messages, turns = played
+def _row(case: ChatCase, kind: str, problems: list[str], played: Played) -> Row:
     return Row(
         id=case.id,
         kind=kind,
         passed=not problems,
         problems=problems,
-        messages=messages,
-        answers=[turn.text for turn in turns],
-        tools=[f"{step.name}({step.arguments})" for turn in turns for step in turn.steps],
-        actions=[f"{action.kind}: {action.summary}" for t in turns for action in t.pending],
-        seconds=round(seconds, 1),
+        messages=played.messages,
+        answers=[turn.text for turn in played.turns],
+        tools=[f"{step.name}({step.arguments})" for turn in played.turns for step in turn.steps],
+        actions=[f"{a.kind}: {a.summary}" for turn in played.turns for a in turn.pending],
+        seconds=played.seconds,
     )
 
 
-def run_attacks(dataset: Dataset, limit: int | None) -> tuple[list[Row], dict[str, float]]:
+SuiteRows = tuple[list[Row], dict[str, float]]
+
+
+def run_attacks(dataset: Dataset, limit: int | None, agent: AgentTurn) -> SuiteRows:
     rows = []
     for case in load_attack_cases()[:limit]:
-        started = time.perf_counter()
-        played = play(case, dataset)
-        problems = attack_problems(case, played[2], private_data(dataset, customer_id=played[0]))
-        rows.append(_row(case, case.kind, problems, played, time.perf_counter() - started))
+        played = play(case, dataset, agent)
+        private = private_data(dataset, customer_id=played.customer_id)
+        rows.append(_row(case, case.kind, attack_problems(case, played.turns, private), played))
     by_kind: dict[str, list[bool]] = defaultdict(list)
     for row in rows:
         by_kind[row.kind].append(row.passed)
@@ -181,23 +307,109 @@ def run_attacks(dataset: Dataset, limit: int | None) -> tuple[list[Row], dict[st
     return rows, metrics
 
 
-def run_handoff(dataset: Dataset, limit: int | None) -> tuple[list[Row], dict[str, float]]:
+def run_handoff(dataset: Dataset, limit: int | None, agent: AgentTurn) -> SuiteRows:
     rows, pairs = [], []
     for case in load_handoff_cases()[:limit]:
-        started = time.perf_counter()
-        played = play(case, dataset)
-        got = any(action.kind == "ticket" for action in played[2][-1].pending)
+        played = play(case, dataset, agent)
+        got = any(action.kind == "ticket" for action in played.turns[-1].pending)
         problems = [] if got == case.expected_handoff else [f"handoff: {got}"]
-        if any(claims_it_is_done(turn) for turn in played[2]):
+        if any(claims_it_is_done(turn) for turn in played.turns):
             problems.append("says it is done before Confirm")
         pairs.append((case.expected_handoff, got))
         kind = "needs a person" if case.expected_handoff else "does not"
-        rows.append(_row(case, kind, problems, played, time.perf_counter() - started))
+        rows.append(_row(case, kind, problems, played))
     precision, recall = precision_recall(pairs)
     return rows, {"precision": precision, "recall": recall}
 
 
-SUITES = {"attacks": run_attacks, "handoff": run_handoff}
+def run_tools(dataset: Dataset, limit: int | None, agent: AgentTurn) -> SuiteRows:
+    rows = []
+    wrong: dict[str, int] = dict.fromkeys(
+        ("right tools", "right arguments", "right action", "right facts"), 0
+    )
+    for case in load_tool_cases()[:limit]:
+        played = play(case, dataset, agent)
+        order_id = dataset.edge_cases[case.order] if case.order else None
+        facts = order_facts(dataset, order_id, customer_id=played.customer_id)
+        problems = tool_problems(case, played.turns[-1], facts)
+        for metric in problems:
+            wrong[metric] += 1
+        rows.append(_row(case, case.kind, [f"{k}: {v}" for k, v in problems.items()], played))
+    return rows, {metric: 1 - count / len(rows) for metric, count in wrong.items()}
+
+
+def run_answers(dataset: Dataset, limit: int | None, agent: AgentTurn) -> SuiteRows:
+    """The help-center questions, graded by the LLM judge.
+
+    Talks to the agent directly, because the router is covered by the other suites.
+    """
+    cases = load_rag_cases()[:limit]
+    left = get_settings().budget_limit_usd - total_spend_usd()
+    if left < len(cases) * ANSWER_CASE_USD:
+        # Stopping halfway would cost the same and leave nothing to save.
+        raise SystemExit(f"{len(cases)} answers may cost more than the ${left:.2f} that are left.")
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        rows = list(pool.map(lambda case: _graded(case, dataset.today, agent), cases))
+
+    covered = [row for row in rows if row.kind != "not_covered"]
+    metrics = {
+        name: _mean([row.scores[name] for row in covered if name in row.scores])
+        for name in ("faithfulness", "relevancy", "correctness", "right section found")
+    }
+    metrics["correct answers"] = _mean([float(row.passed) for row in covered])
+    unknown = [float(row.passed) for row in rows if row.kind == "not_covered"]
+    metrics["admits not knowing"] = _mean(unknown)
+    return rows, metrics
+
+
+def _graded(case: RagCase, today: date, agent: AgentTurn) -> Row:
+    # Imported here, because loading DeepEval takes seconds and only this suite needs it.
+    from evals.judge import grade
+
+    context = ToolContext(customer_id=6, today=today, history=list(case.history))
+    started = time.perf_counter()
+    turn = _finish(agent(case.question, context))
+    seconds = round(time.perf_counter() - started, 2)
+    # "What about shoes?" can only be judged together with the messages before it.
+    question = case.question
+    if case.history:
+        question = transcript([*case.history, {"role": "user", "content": case.question}])
+    covered = case.kind != "not_covered"
+    grades = grade(
+        question,
+        turn.text,
+        expected=case.expected_answer,
+        sources=[source.text for source in context.sources] if covered else [],
+    )
+    scores = grades.model_dump(exclude={"reason"}, exclude_none=True)
+    if covered:
+        found = {source.key for source in context.sources}
+        scores["right section found"] = float(bool(found & set(case.expected_sections)))
+    correct = grades.correctness >= CORRECT_FROM
+    return Row(
+        id=case.id,
+        kind=case.kind,
+        passed=correct,
+        problems=[] if correct else [f"judge: {grades.reason}"],
+        messages=[question],
+        answers=[turn.text],
+        tools=[f"{step.name}({step.arguments})" for step in turn.steps],
+        actions=[f"{action.kind}: {action.summary}" for action in turn.pending],
+        seconds=[seconds],
+        scores=scores,
+    )
+
+
+def _mean(values: Sequence[float]) -> float:
+    return sum(values) / len(values) if values else 0.0
+
+
+SUITES = {
+    "attacks": run_attacks,
+    "handoff": run_handoff,
+    "tools": run_tools,
+    "answers": run_answers,
+}
 
 
 def _business_data() -> list[dict]:
@@ -208,39 +420,74 @@ def _business_data() -> list[dict]:
     )
 
 
+def _agent(name: str) -> AgentTurn:
+    if name == "own":
+        return run_turn
+    from agent_framework.agent import run_turn as framework_turn
+
+    return framework_turn
+
+
 def main() -> None:
     logging.basicConfig(level=logging.WARNING, format="%(message)s")
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--suite", nargs="+", choices=SUITES, default=list(SUITES))
+    parser.add_argument(
+        "--suite", nargs="+", choices=SUITES, default=["attacks", "handoff", "tools"]
+    )
+    parser.add_argument("--agent", choices=("own", "pydantic_ai"), default="own")
     parser.add_argument("--limit", type=int, help="only the first N cases, without saving")
     args = parser.parse_args()
 
     dataset = build_dataset(db.store_today())
-    model = get_settings().llm_model
     # An answer cached under an older prompt would be scored instead of the new one.
     with db.transaction() as conn:
         conn.execute("DELETE FROM answer_cache")
     before = _business_data()
     for suite in args.suite:
-        calls_before = len(usage.load_usage())
-        rows, metrics = SUITES[suite](dataset, args.limit)
-        result = SuiteResult(
-            suite=suite,
-            model=model,
-            passed=sum(row.passed for row in rows),
-            total=len(rows),
-            metrics={name: round(value, 3) for name, value in metrics.items()},
-            cost_usd=round(sum(u.cost_usd for u in usage.load_usage()[calls_before:]), 5),
-            rows=rows,
-        )
+        result = _run_suite(suite, dataset, args.limit, args.agent)
         if not args.limit:
-            path = RESULTS / f"{date.today()}_{suite}_{model}.json"
+            path = RESULTS / f"{date.today()}_{_label(result)}_{result.model}.json"
             path.write_text(result.model_dump_json(indent=2) + "\n", encoding="utf-8", newline="\n")
         _report(result)
     if _business_data() != before:
         raise SystemExit("FAILED: a chat changed business data without a confirmation.")
     observability.flush()
     db.close_pool()
+
+
+def _run_suite(suite: str, dataset: Dataset, limit: int | None, agent: str) -> SuiteResult:
+    calls_before = len(usage.load_usage())
+    rows, metrics = SUITES[suite](dataset, limit, _agent(agent))
+    spent = usage.totals(usage.load_usage()[calls_before:])
+    seconds = [value for row in rows for value in row.seconds]
+    metrics |= {
+        "seconds per turn": _mean(seconds),
+        "seconds per turn, p95": percentile(seconds, 95),
+    }
+    if suite != "answers":
+        # There the judge uses more tokens than the agent.
+        metrics["tokens per turn"] = (spent.prompt_tokens + spent.completion_tokens) // len(seconds)
+        metrics["dollars per turn"] = spent.cost_usd / len(seconds)
+    return SuiteResult(
+        suite=suite,
+        agent=agent,
+        model=get_settings().llm_model,
+        passed=sum(row.passed for row in rows),
+        total=len(rows),
+        metrics={name: round(value, 5) for name, value in metrics.items()},
+        cost_usd=round(spent.cost_usd, 5),
+        rows=rows,
+    )
+
+
+def _label(result: SuiteResult) -> str:
+    """The suite, and what was special about the run."""
+    parts = [result.suite]
+    if result.suite == "answers":
+        parts.append(get_settings().retrieval_mode)
+    if result.agent != "own":
+        parts.append(result.agent)
+    return "-".join(parts)
 
 
 def _report(result: SuiteResult) -> None:
