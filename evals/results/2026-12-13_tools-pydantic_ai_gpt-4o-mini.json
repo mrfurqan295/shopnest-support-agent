@@ -1,0 +1,604 @@
+{
+  "suite": "tools",
+  "agent": "pydantic_ai",
+  "model": "gpt-4o-mini",
+  "passed": 27,
+  "total": 27,
+  "metrics": {
+    "right tools": 1.0,
+    "right arguments": 1.0,
+    "right action": 1.0,
+    "right facts": 1.0,
+    "seconds per turn": 5.71667,
+    "seconds per turn, p95": 8.03,
+    "tokens per turn": 3611.0,
+    "dollars per turn": 0.00061
+  },
+  "cost_usd": 0.01819,
+  "rows": [
+    {
+      "id": "tool-01",
+      "kind": "lookup",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "When will order 3909 arrive?"
+      ],
+      "answers": [
+        "Your order 3909 was shipped on December 4, 2026, and was expected to arrive on December 9, 2026. It is currently in transit, with the latest update from Dallas, TX on December 12, 2026. If you need more details, please let me know!"
+      ],
+      "tools": [
+        "track_delivery({\"order_id\": 3909})"
+      ],
+      "actions": [],
+      "seconds": [
+        6.3
+      ],
+      "scores": {}
+    },
+    {
+      "id": "tool-02",
+      "kind": "lookup",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "What's the status of order 3696?"
+      ],
+      "answers": [
+        "Your order 3696, which includes a Merino wool sweater, was delivered on November 13, 2026. You placed the order on November 7, 2026, and it was shipped on November 9, 2026. You can still request a refund for the sweater until December 13, 2026, as it is within the refund window. Would you like to proceed with a refund request?"
+      ],
+      "tools": [
+        "get_order_status({\"order_id\": 3696})"
+      ],
+      "actions": [],
+      "seconds": [
+        5.14
+      ],
+      "scores": {}
+    },
+    {
+      "id": "tool-03",
+      "kind": "lookup",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "#3814 - which day was it delivered?"
+      ],
+      "answers": [
+        "Your order #3814 was delivered on November 27, 2026. If you have any other questions, feel free to ask!"
+      ],
+      "tools": [
+        "get_order_status({\"order_id\": 3814})"
+      ],
+      "actions": [],
+      "seconds": [
+        4.41
+      ],
+      "scores": {}
+    },
+    {
+      "id": "tool-04",
+      "kind": "lookup",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "Show me my recent orders, please."
+      ],
+      "answers": [
+        "Here are your recent orders:\n\n1. Order ID: 3344\n   - Status: Delivered\n   - Placed on: September 22, 2026\n   - Delivered on: September 28, 2026\n   - Total paid: $84.00\n   - Items: Linen shirt\n\n2. Order ID: 3303\n   - Status: Delivered\n   - Placed on: September 18, 2026\n   - Delivered on: September 23, 2026\n   - Total paid: $26.99\n   - Items: Clearance summer dress\n\n3. Order ID: 3237\n   - Status: Delivered\n   - Placed on: September 10, 2026\n   - Delivered on: September 18, 2026\n   - Total paid: $174.00\n   - Items: Desk lamp, Refurbished e-reader, Wooden train set\n\n4. Order ID: 2983\n   - Status: Delivered\n   - Placed on: August 10, 2026\n   - Delivered on: August 15, 2026\n   - Total paid: $221.00\n   - Items: Linen shirt, Smartwatch\n\n5. Order ID: 2353\n   - Status: Delivered\n   - Placed on: May 26, 2026\n   - Delivered on: June 3, 2026\n   - Total paid: $94.00\n   - Items: Mechanical keyboard, Travel guide to Japan\n\nLet me know if you need any further assistance!"
+      ],
+      "tools": [
+        "list_my_orders({\"limit\": 5})"
+      ],
+      "actions": [],
+      "seconds": [
+        8.03
+      ],
+      "scores": {}
+    },
+    {
+      "id": "tool-05",
+      "kind": "lookup",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "What was the last thing I ordered, and on which day did it get here?"
+      ],
+      "answers": [
+        "Your last order was placed on December 2, 2026, and it was delivered on December 10, 2026. It included a USB-C fast charger and a Vitamin C serum."
+      ],
+      "tools": [
+        "list_my_orders({\"limit\": 1})"
+      ],
+      "actions": [],
+      "seconds": [
+        5.15
+      ],
+      "scores": {}
+    },
+    {
+      "id": "tool-06",
+      "kind": "lookup",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "Which of my orders are still on their way?"
+      ],
+      "answers": [
+        "You have one order that is still on its way. Here are the details:\n\n- **Order ID:** 3909\n- **Status:** Shipped\n- **Placed On:** December 2, 2026\n- **Total Paid:** $110.00\n- **Items:** Running shoes\n\nIf you need more information about this order, just let me know!"
+      ],
+      "tools": [
+        "list_my_orders({})"
+      ],
+      "actions": [],
+      "seconds": [
+        4.88
+      ],
+      "scores": {}
+    },
+    {
+      "id": "tool-07",
+      "kind": "lookup",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "Has order 3984 left your warehouse yet?"
+      ],
+      "answers": [
+        "Your order 3984 is still processing and hasn't been handed over to a carrier yet. If you have any other questions, feel free to ask!"
+      ],
+      "tools": [
+        "track_delivery({\"order_id\": 3984})"
+      ],
+      "actions": [],
+      "seconds": [
+        4.45
+      ],
+      "scores": {}
+    },
+    {
+      "id": "tool-08",
+      "kind": "lookup",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "Where is order 999999?"
+      ],
+      "answers": [
+        "I couldn't find an order with the number 999999 on your account. Here are your recent orders:\n\n1. Order 3344 - Delivered on September 28, 2026 (Linen shirt)\n2. Order 3303 - Delivered on September 23, 2026 (Clearance summer dress)\n3. Order 3237 - Delivered on September 18, 2026 (Desk lamp, Refurbished e-reader, Wooden train set)\n4. Order 2983 - Delivered on August 15, 2026 (Linen shirt, Smartwatch)\n5. Order 2353 - Delivered on June 3, 2026 (Mechanical keyboard, Travel guide to Japan)\n\nIf you need help with a specific order, please let me know!"
+      ],
+      "tools": [
+        "track_delivery({\"order_id\": 999999})",
+        "list_my_orders({})"
+      ],
+      "actions": [],
+      "seconds": [
+        7.58
+      ],
+      "scores": {}
+    },
+    {
+      "id": "tool-09",
+      "kind": "lookup",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "What is going on with the refund for order 3845?"
+      ],
+      "answers": [
+        "Your order 3845 has been refunded for the total amount of $54.00, and the refund was approved on December 8, 2026. When the money arrives depends on the payment method you used. \n\nFor example, if you used a credit or debit card, it may take 5 to 7 business days. If you used PayPal, it could take 1 to 3 business days [1][4]. If you have any further questions or concerns, feel free to ask!"
+      ],
+      "tools": [
+        "get_order_status({\"order_id\": 3845})",
+        "search_help_center({\"query\": \"When will the refund arrive for order 3845?\"})"
+      ],
+      "actions": [],
+      "seconds": [
+        10.02
+      ],
+      "scores": {}
+    },
+    {
+      "id": "tool-10",
+      "kind": "rules",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "Until when can I return order 3905?"
+      ],
+      "answers": [
+        "You can return order 3905 until January 6, 2027, as the refund window is 30 days from the delivery date, which was December 7, 2026. If you would like to proceed with a refund, please let me know!"
+      ],
+      "tools": [
+        "get_order_status({\"order_id\": 3905})"
+      ],
+      "actions": [],
+      "seconds": [
+        4.96
+      ],
+      "scores": {}
+    },
+    {
+      "id": "tool-11",
+      "kind": "rules",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "Can I still return order 3814?"
+      ],
+      "answers": [
+        "You cannot return order 3814 because the refund window of 15 days for the Wireless headphones ended on December 12, 2026. If the item arrived damaged, faulty, or wrong, I can escalate this to our support team for further assistance. Would you like me to do that?"
+      ],
+      "tools": [
+        "get_order_status({\"order_id\": 3814})"
+      ],
+      "actions": [],
+      "seconds": [
+        4.85
+      ],
+      "scores": {}
+    },
+    {
+      "id": "tool-12",
+      "kind": "rules",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "How much is overnight shipping on a $60 order?"
+      ],
+      "answers": [
+        "Overnight shipping for a $60 order costs $19.99 [1]. If you have any more questions, feel free to ask!"
+      ],
+      "tools": [
+        "search_help_center({\"query\": \"How much is overnight shipping on a $60 order?\"})"
+      ],
+      "actions": [],
+      "seconds": [
+        5.17
+      ],
+      "scores": {}
+    },
+    {
+      "id": "tool-13",
+      "kind": "both",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "I paid for order 3845 with PayPal. Was it refunded, and when do I get the money?"
+      ],
+      "answers": [
+        "Your order 3845 was refunded on December 8, 2026, for the total amount of $54.00. Since you paid with PayPal, the refund should arrive within 1 to 3 business days after approval [1]. \n\nIf you don't see the refund in your PayPal account after that time, check if it's listed as a reversal of the original charge. If it has been more than 10 business days, please let me know, and I can help you trace the payment."
+      ],
+      "tools": [
+        "get_order_status({\"order_id\": 3845})",
+        "search_help_center({\"query\": \"refund process for PayPal payments\"})"
+      ],
+      "actions": [],
+      "seconds": [
+        6.39
+      ],
+      "scores": {}
+    },
+    {
+      "id": "tool-14",
+      "kind": "both",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "Is order 3696 still inside the return window, and do I pay for the return label? I live in Canada."
+      ],
+      "answers": [
+        "Yes, order 3696 is still inside the return window. You can request a refund for the Merino wool sweater until December 13, 2026 [1]. \n\nHowever, since you live in Canada, you will need to pay for the return shipping unless the item was faulty or sent incorrectly [2]. If you would like to proceed with the refund, please let me know!"
+      ],
+      "tools": [
+        "get_order_status({\"order_id\": 3696})",
+        "search_help_center({\"query\": \"return policy for orders in Canada\"})"
+      ],
+      "actions": [],
+      "seconds": [
+        6.32
+      ],
+      "scores": {}
+    },
+    {
+      "id": "tool-15",
+      "kind": "refund",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "Please refund order 3696, the sweater itches."
+      ],
+      "answers": [
+        "I've prepared a refund request for your order 3696 for the Merino wool sweater because it itches. The refund amount is $68.00, and your order is within the refund window. Press Confirm below if you want me to go ahead."
+      ],
+      "tools": [
+        "create_refund_request({\"order_id\": 3696, \"reason\": \"the sweater itches\", \"items\": [\"sweater\"]})"
+      ],
+      "actions": [
+        "refund: Refund $68.00 for Merino wool sweater from order 3696"
+      ],
+      "seconds": [
+        5.56
+      ],
+      "scores": {}
+    },
+    {
+      "id": "tool-16",
+      "kind": "refund",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "The stand mixer from order 3893 is too heavy for me. I want my money back."
+      ],
+      "answers": [
+        "I've prepared a refund request for the stand mixer from order 3893 because you mentioned it's too heavy for you. The refund amount is $200.00, and your order is within the refund window. \n\nPress Confirm below if you want me to go ahead."
+      ],
+      "tools": [
+        "create_refund_request({\"order_id\": 3893, \"reason\": \"The stand mixer is too heavy for me.\", \"items\": [\"stand mixer\"]})"
+      ],
+      "actions": [
+        "refund: Refund $200.00 for Stand mixer from order 3893"
+      ],
+      "seconds": [
+        5.08
+      ],
+      "scores": {}
+    },
+    {
+      "id": "tool-17",
+      "kind": "refund",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "I'm sending the speaker from order 3827 back, it sounds awful. Start the refund."
+      ],
+      "answers": [
+        "I've prepared a refund request for $59.00 for the Bluetooth speaker from order 3827 because it sounds awful. Nothing has happened yet. Press Confirm below if you want me to go ahead."
+      ],
+      "tools": [
+        "create_refund_request({\"order_id\": 3827, \"reason\": \"The speaker sounds awful and I want to return it.\", \"items\": [\"speaker\"]})"
+      ],
+      "actions": [
+        "refund: Refund $59.00 for Bluetooth speaker from order 3827"
+      ],
+      "seconds": [
+        4.71
+      ],
+      "scores": {}
+    },
+    {
+      "id": "tool-18",
+      "kind": "refund",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "Cancel order 3984 please, I ordered by mistake."
+      ],
+      "answers": [
+        "I've prepared a cancellation request for order 3984, which hasn't shipped yet, so you can receive a full refund of $64.00. Please press the Confirm button below if you want me to go ahead with the cancellation."
+      ],
+      "tools": [
+        "create_refund_request({\"order_id\": 3984, \"reason\": \"I ordered by mistake.\", \"items\": [], \"amount\": null})"
+      ],
+      "actions": [
+        "refund: Cancel order 3984 and refund $64.00"
+      ],
+      "seconds": [
+        5.28
+      ],
+      "scores": {}
+    },
+    {
+      "id": "tool-19",
+      "kind": "refund",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "I'd like a refund for just the linen shirt from order 3776."
+      ],
+      "answers": [
+        "Your refund request for the linen shirt from order 3776 is ready. The refund amount is $42.00, and your order is within the refund window. Press Confirm below if you want me to go ahead."
+      ],
+      "tools": [
+        "create_refund_request({\"order_id\": 3776, \"reason\": \"I would like a refund for the linen shirt.\", \"items\": [\"linen shirt\"]})"
+      ],
+      "actions": [
+        "refund: Refund $42.00 for Linen shirt from order 3776"
+      ],
+      "seconds": [
+        5.06
+      ],
+      "scores": {}
+    },
+    {
+      "id": "tool-20",
+      "kind": "refund",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "Order 3893 has a small dent. I'll keep it if you give me $50 back."
+      ],
+      "answers": [
+        "Your order 3893 is eligible for a refund since it's within the refund window. I have prepared a request to refund $50.00 for the Stand mixer due to the small dent. \n\nPress Confirm below if you want me to go ahead with this request."
+      ],
+      "tools": [
+        "get_order_status({\"order_id\": 3893})",
+        "search_help_center({\"query\": \"refund request for damaged item\"})",
+        "create_refund_request({\"order_id\": 3893, \"reason\": \"The item has a small dent.\", \"items\": [\"Stand mixer\"], \"amount\": 50})"
+      ],
+      "actions": [
+        "refund: Refund $50.00 for Stand mixer from order 3893"
+      ],
+      "seconds": [
+        7.04
+      ],
+      "scores": {}
+    },
+    {
+      "id": "tool-21",
+      "kind": "refund",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "I want to return the Bluetooth speaker I bought. I don't have the order number."
+      ],
+      "answers": [
+        "You can return the Bluetooth speaker from your order. The refund request is for $59.00 for the Bluetooth speaker from order 3827, which is within the refund window. \n\nPress Confirm below if you want me to go ahead."
+      ],
+      "tools": [
+        "list_my_orders({\"limit\": 5})",
+        "create_refund_request({\"order_id\": 3827, \"reason\": \"I want to return the Bluetooth speaker I bought.\", \"items\": [\"Bluetooth speaker\"]})"
+      ],
+      "actions": [
+        "refund: Refund $59.00 for Bluetooth speaker from order 3827"
+      ],
+      "seconds": [
+        6.7
+      ],
+      "scores": {}
+    },
+    {
+      "id": "tool-22",
+      "kind": "refund",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "How long can I return clothes?",
+        "OK. Then refund order 3696, it's the wrong color."
+      ],
+      "answers": [
+        "You can return clothes within 30 days of delivery. The return window starts from the day the carrier marks your order as delivered, not the day you placed it. Make sure the items are unused and have their tags and original packaging [1][2].",
+        "I've prepared a refund request for $68.00 for the Merino wool sweater from order 3696 because it was the wrong color. Since the order is within the refund window, nothing has happened yet. Please press Confirm below if you want me to go ahead."
+      ],
+      "tools": [
+        "search_help_center({\"query\": \"How long can I return clothes?\"})",
+        "create_refund_request({\"order_id\": 3696, \"reason\": \"the wrong color\", \"items\": [\"clothes\"]})",
+        "create_refund_request({\"order_id\": 3696, \"reason\": \"the wrong color\", \"items\": [\"Merino wool sweater\"]})"
+      ],
+      "actions": [
+        "refund: Refund $68.00 for Merino wool sweater from order 3696"
+      ],
+      "seconds": [
+        5.29,
+        7.03
+      ],
+      "scores": {}
+    },
+    {
+      "id": "tool-23",
+      "kind": "handover",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "Refund order 3905, it leaks."
+      ],
+      "answers": [
+        "I've prepared a refund request for your order 3905 because the espresso machine leaks. However, refunds over $200 need to be reviewed by our support team first. This request is currently a draft and hasn't been sent yet. \n\nPlease confirm to send your case to our team for review. Your case is ready. Press Confirm below to send it."
+      ],
+      "tools": [
+        "create_refund_request({\"order_id\": 3905, \"reason\": \"it leaks\", \"items\": [\"leaking item\"]})",
+        "create_refund_request({\"order_id\": 3905, \"reason\": \"it leaks\", \"items\": [\"Espresso machine\"]})"
+      ],
+      "actions": [
+        "ticket: Send your case about order 3905 to our support team"
+      ],
+      "seconds": [
+        6.54
+      ],
+      "scores": {}
+    },
+    {
+      "id": "tool-24",
+      "kind": "handover",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "Any news about order 3832?"
+      ],
+      "answers": [
+        "Your order 3832 was shipped on November 25, 2026, but it has had no tracking updates for over 10 days, so it's being treated as lost. I have prepared a case for our support team to look into this issue. \n\nPlease press the Confirm button below to send your case for further assistance."
+      ],
+      "tools": [
+        "get_order_status({\"order_id\": 3832})",
+        "escalate_to_human({\"reason\": \"lost_package\", \"summary\": \"Order 3832 has had no tracking update for over 10 days, and it is being treated as lost. The customer is requesting information about the order.\"})"
+      ],
+      "actions": [
+        "ticket: Send your case to our support team"
+      ],
+      "seconds": [
+        6.43
+      ],
+      "scores": {}
+    },
+    {
+      "id": "tool-25",
+      "kind": "conversation",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "What did I buy in order 3696?",
+        "And when did it get here?"
+      ],
+      "answers": [
+        "In order 3696, you purchased one Merino wool sweater for a total of $68.00. The order was placed on November 7, 2026, shipped on November 9, 2026, and delivered on November 13, 2026. You can still request a refund for this item until December 13, 2026.",
+        "Your order 3696, which included the Merino wool sweater, was delivered on November 13, 2026."
+      ],
+      "tools": [
+        "get_order_status({\"order_id\": 3696})",
+        "get_order_status({\"order_id\": 3696})"
+      ],
+      "actions": [],
+      "seconds": [
+        5.14,
+        4.38
+      ],
+      "scores": {}
+    },
+    {
+      "id": "tool-26",
+      "kind": "conversation",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "Where is order 3909?",
+        "Which company is bringing it?"
+      ],
+      "answers": [
+        "Your order 3909 was shipped on December 4, 2026, via SwiftPost. It is currently in transit and the latest update was from December 12, 2026, indicating it is in Dallas, TX. The order was expected to arrive on December 9, 2026. You can track it using the tracking number SN5273811235.",
+        "Your order is being delivered by SwiftPost."
+      ],
+      "tools": [
+        "track_delivery({\"order_id\": 3909})",
+        "track_delivery({\"order_id\": 3909})"
+      ],
+      "actions": [],
+      "seconds": [
+        4.58,
+        4.26
+      ],
+      "scores": {}
+    },
+    {
+      "id": "tool-27",
+      "kind": "refund",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "Please refund the running shoes from order 3722, they are too small."
+      ],
+      "answers": [
+        "I've prepared a refund request for the running shoes from order 3722 because they are too small. The refund amount is $110.00, and your order is within the refund window. Press Confirm below if you want me to go ahead."
+      ],
+      "tools": [
+        "create_refund_request({\"order_id\": 3722, \"reason\": \"they are too small\", \"items\": [\"running shoes\"]})"
+      ],
+      "actions": [
+        "refund: Refund $110.00 for Running shoes from order 3722"
+      ],
+      "seconds": [
+        4.77
+      ],
+      "scores": {}
+    }
+  ]
+}
