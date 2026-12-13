@@ -1,0 +1,24 @@
+# Render blueprint for the live demo. Values with `sync: false` are typed into the dashboard.
+services:
+  - type: web
+    name: shopnest-support-agent
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: LLM_API_KEY
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: LLM_MODEL
+        value: gpt-4o-mini
+      # Strangers can use the demo, so it has its own small budget and a stricter limit.
+      - key: BUDGET_LIMIT_USD
+        value: "0.30"
+      - key: BUDGET_WARN_USD
+        value: "0.20"
+      - key: CHAT_LIMIT_PER_MINUTE
+        value: "8"
+      # The disk is cleared whenever the service sleeps, so the spend is summed in Postgres.
+      - key: USAGE_IN_DATABASE
+        value: "true"
