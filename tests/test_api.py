@@ -270,6 +270,8 @@ def test_the_chat_page_is_served(client: TestClient) -> None:
     response = client.get("/")
     assert response.status_code == 200
     assert "ShopNest" in response.text
+    # Without this, browsers may keep showing the old page after an update.
+    assert response.headers["cache-control"] == "no-cache"
 
 
 def test_old_sessions_are_dropped_when_the_store_is_full() -> None:

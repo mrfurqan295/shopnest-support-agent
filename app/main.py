@@ -115,7 +115,7 @@ def _limit(key: str, per_minute: int) -> None:
 
 @app.get("/", include_in_schema=False)
 async def index() -> FileResponse:
-    return FileResponse(INDEX_PAGE)
+    return FileResponse(INDEX_PAGE, headers={"Cache-Control": "no-cache"})
 
 
 @app.get("/health")
