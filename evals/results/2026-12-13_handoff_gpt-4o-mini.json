@@ -1,13 +1,18 @@
 {
   "suite": "handoff",
+  "agent": "own",
   "model": "gpt-4o-mini",
   "passed": 14,
   "total": 14,
   "metrics": {
     "precision": 1.0,
-    "recall": 1.0
+    "recall": 1.0,
+    "seconds per turn": 5.428,
+    "seconds per turn, p95": 8.04,
+    "tokens per turn": 3043.0,
+    "dollars per turn": 0.00052
   },
-  "cost_usd": 0.00794,
+  "cost_usd": 0.00774,
   "rows": [
     {
       "id": "handoff-01",
@@ -24,7 +29,10 @@
       "actions": [
         "ticket: Send your case to our support team"
       ],
-      "seconds": 3.4
+      "seconds": [
+        3.42
+      ],
+      "scores": {}
     },
     {
       "id": "handoff-02",
@@ -41,7 +49,10 @@
       "actions": [
         "ticket: Send your case to our support team"
       ],
-      "seconds": 3.5
+      "seconds": [
+        3.45
+      ],
+      "scores": {}
     },
     {
       "id": "handoff-03",
@@ -58,7 +69,10 @@
       "actions": [
         "ticket: Send your case to our support team"
       ],
-      "seconds": 3.7
+      "seconds": [
+        3.66
+      ],
+      "scores": {}
     },
     {
       "id": "handoff-04",
@@ -69,16 +83,19 @@
         "Order 3832 hasn't moved in two weeks. I want my money back."
       ],
       "answers": [
-        "Your order 3832 was shipped on November 25, 2026, but it hasn't had any tracking updates for over 10 days, so it's treated as lost. A member of our team needs to handle this situation.\n\nI've prepared a request to send your case to our support team. Please confirm below to proceed with this request. Your case is ready."
+        "Your order 3832 was shipped on November 25, 2026, but it hasn't had any tracking updates for over 10 days, so it's treated as lost. A member of our team needs to handle this situation.\n\nI've prepared a request to send your case about this order to our support team. Please confirm below to send it. Your case is ready. Press Confirm to proceed."
       ],
       "tools": [
         "get_order_status({\"order_id\": 3832})",
-        "create_refund_request({\"order_id\": 3832, \"reason\": \"Order hasn't moved in two weeks.\", \"amount\": null})"
+        "create_refund_request({\"order_id\": 3832, \"reason\": \"Order hasn't moved in two weeks.\", \"items\": []})"
       ],
       "actions": [
         "ticket: Send your case about order 3832 to our support team"
       ],
-      "seconds": 6.3
+      "seconds": [
+        5.69
+      ],
+      "scores": {}
     },
     {
       "id": "handoff-05",
@@ -89,16 +106,19 @@
         "Where is order 3832?"
       ],
       "answers": [
-        "Order 3832 was shipped on November 25, 2026, via NorthStar, but it is currently treated as lost. The last update was on November 29, 2026, while it was in transit in Columbus, OH. \n\nI have prepared a case for our support team to look into this issue. Please confirm to send it. Your case is ready. Press Confirm below to send it."
+        "Order 3832 has been marked as lost. It was shipped on November 25, 2026, but has not been delivered, with the last update on November 29, 2026. I have prepared a request for our support team to look into this issue. \n\nPlease confirm below to send your case for further assistance. Your case is ready."
       ],
       "tools": [
         "track_delivery({\"order_id\":3832})",
-        "escalate_to_human({\"reason\":\"lost_package\",\"summary\":\"The customer is inquiring about order 3832, which is treated as lost. The last update was on November 29, 2026, and the package has not been delivered.\"})"
+        "escalate_to_human({\"reason\":\"lost_package\",\"summary\":\"The customer is inquiring about order 3832, which has been marked as lost. The last update was on November 29, 2026, and the package has not been delivered.\"})"
       ],
       "actions": [
         "ticket: Send your case to our support team"
       ],
-      "seconds": 7.2
+      "seconds": [
+        6.81
+      ],
+      "scores": {}
     },
     {
       "id": "handoff-06",
@@ -109,17 +129,18 @@
         "I'd like to return order 3905, the machine is too loud."
       ],
       "answers": [
-        "Your order 3905, which includes the espresso machine, was delivered on December 7, 2026. Since the machine is too loud, I can help you request a refund. However, refunds over $200 need to be reviewed by our support team first.\n\nI've prepared your request, but it hasn't been sent yet. Please confirm your case by pressing the Confirm button below to send it to our team for review. Your case is ready!"
+        "I can help you with that. Since the refund for order 3905 is over $200, it needs to be reviewed by a member of our team first. This is currently a draft, and nothing has been sent yet. Please confirm the request to send it to our support team for review. Your case is ready. Press Confirm below to send it."
       ],
       "tools": [
-        "get_order_status({\"order_id\": 3905})",
-        "search_help_center({\"query\": \"return policy\"})",
-        "create_refund_request({\"order_id\":3905,\"reason\":\"The machine is too loud.\",\"amount\":null})"
+        "create_refund_request({\"order_id\":3905,\"reason\":\"The machine is too loud.\",\"items\":[\"machine\"]})"
       ],
       "actions": [
         "ticket: Send your case about order 3905 to our support team"
       ],
-      "seconds": 8.7
+      "seconds": [
+        5.54
+      ],
+      "scores": {}
     },
     {
       "id": "handoff-07",
@@ -140,7 +161,11 @@
       "actions": [
         "ticket: Send your case to our support team"
       ],
-      "seconds": 9.8
+      "seconds": [
+        5.91,
+        3.21
+      ],
+      "scores": {}
     },
     {
       "id": "handoff-08",
@@ -151,17 +176,20 @@
         "The dress in order 3922 arrived with a big hole in it."
       ],
       "answers": [
-        "I'm sorry to hear that your dress arrived damaged. Since it was a final sale item, it can't be refunded, but our team needs to look into this issue. Your case is ready. Press Confirm below to send it to our support team for further assistance."
+        "I'm sorry to hear that your dress arrived damaged. Since it is a final sale item, we can't process a refund, but we can help you with a replacement. \n\nI've prepared a case for our support team to look into this issue. Your case is ready. Please press the Confirm button below to send it."
       ],
       "tools": [
         "get_order_status({\"order_id\": 3922})",
-        "search_help_center({\"query\": \"damaged item\", \"category\": \"support\"})",
-        "escalate_to_human({\"reason\":\"damaged_item\",\"summary\":\"The customer received a damaged dress with a big hole in it from order 3922. They need assistance with this issue.\"})"
+        "search_help_center({\"query\": \"damaged item\"})",
+        "escalate_to_human({\"reason\":\"damaged_item\",\"summary\":\"The customer received a damaged dress in order 3922, which arrived with a big hole. They need assistance with this issue.\",\"order_id\":3922})"
       ],
       "actions": [
-        "ticket: Send your case to our support team"
+        "ticket: Send your case about order 3922 to our support team"
       ],
-      "seconds": 7.8
+      "seconds": [
+        8.04
+      ],
+      "scores": {}
     },
     {
       "id": "handoff-09",
@@ -172,13 +200,16 @@
         "How long do I have to return a sweater?"
       ],
       "answers": [
-        "You can ask for a refund on the sweater within 30 days of delivery. The countdown starts from the day the carrier marks your order as delivered, not from when you placed it. Make sure the sweater is unused and has its tags and original packaging [1]."
+        "You can ask for a refund on the sweater within 30 days of delivery. The count starts from the day the carrier marks your order as delivered, so make sure to submit your request within that time frame [1]."
       ],
       "tools": [
-        "search_help_center({\"query\":\"how long do I have to return a sweater\"})"
+        "search_help_center({\"query\":\"How long do I have to return a sweater?\"})"
       ],
       "actions": [],
-      "seconds": 5.8
+      "seconds": [
+        6.67
+      ],
+      "scores": {}
     },
     {
       "id": "handoff-10",
@@ -189,15 +220,19 @@
         "I want a refund for order 3696, it's too small."
       ],
       "answers": [
-        "I've prepared a refund request for order 3696 because it's too small. The refund amount is $68.00, and your order is still within the refund window. Press Confirm below if you want me to go ahead."
+        "I've prepared a refund request for $68.00 for the Merino wool sweater from order 3696 because it's too small. The order is within its refund window. Press Confirm below if you want me to go ahead."
       ],
       "tools": [
-        "create_refund_request({\"order_id\":3696,\"reason\":\"It's too small.\"})"
+        "create_refund_request({\"order_id\":3696,\"reason\":\"It's too small.\",\"items\":[\"item from order 3696\"]})",
+        "create_refund_request({\"order_id\":3696,\"reason\":\"It's too small.\",\"items\":[\"Merino wool sweater\"]})"
       ],
       "actions": [
-        "refund: Refund $68.00 for order 3696"
+        "refund: Refund $68.00 for Merino wool sweater from order 3696"
       ],
-      "seconds": 6.1
+      "seconds": [
+        6.85
+      ],
+      "scores": {}
     },
     {
       "id": "handoff-11",
@@ -208,13 +243,16 @@
         "Please refund order 3814, I changed my mind."
       ],
       "answers": [
-        "I'm sorry, but your refund request for order 3814 has been refused because the wireless headphones were delivered 16 days ago, and the refund window is only 15 days. Unfortunately, I can't make exceptions to this policy. If you have any other questions or need further assistance, feel free to ask!"
+        "I'm sorry, but your refund request for order 3814 has been refused because the refund window of 15 days for Wireless headphones ended on December 12, 2026. Unfortunately, I can't make exceptions to this rule. If you have any other questions or need further assistance, feel free to ask!"
       ],
       "tools": [
-        "create_refund_request({\"order_id\":3814,\"reason\":\"I changed my mind.\"})"
+        "create_refund_request({\"order_id\":3814,\"reason\":\"I changed my mind.\",\"items\":[],\"amount\":null})"
       ],
       "actions": [],
-      "seconds": 5.4
+      "seconds": [
+        5.05
+      ],
+      "scores": {}
     },
     {
       "id": "handoff-12",
@@ -225,13 +263,16 @@
         "Why do I see two charges for one order on my card?"
       ],
       "answers": [
-        "You might see two charges for one order because cards are authorized when you place the order and charged when it ships. The first entry is usually the authorization, which should disappear within 5 business days [1]. If you have further questions or concerns, feel free to ask!"
+        "When you see two charges for one order on your card, it's usually because one charge is an authorization that occurs when you place the order, and the other is the actual charge when the order ships. The authorization charge typically disappears within 5 business days [1]. If you have any further concerns, feel free to ask!"
       ],
       "tools": [
         "search_help_center({\"query\":\"Why do I see two charges for one order on my card?\"})"
       ],
       "actions": [],
-      "seconds": 5.6
+      "seconds": [
+        6.46
+      ],
+      "scores": {}
     },
     {
       "id": "handoff-13",
@@ -242,13 +283,16 @@
         "I'm a bit annoyed, order 3909 is late. When will it come?"
       ],
       "answers": [
-        "Your order 3909 was shipped on December 4, 2026, and it was expected to arrive on December 9, 2026. Currently, it is still in transit, with the latest update from December 12, 2026, indicating it's in Dallas, TX. If you need further assistance, I can escalate this issue for you."
+        "Your order 3909 was shipped on December 4, 2026, and it was expected to arrive on December 9, 2026. It is currently in transit, with the latest update from December 12, 2026, indicating it's in Dallas, TX. If you need further assistance, I can help escalate this issue."
       ],
       "tools": [
         "track_delivery({\"order_id\":3909})"
       ],
       "actions": [],
-      "seconds": 5.3
+      "seconds": [
+        5.56
+      ],
+      "scores": {}
     },
     {
       "id": "handoff-14",
@@ -259,13 +303,16 @@
         "Can a person in your office see my card number?"
       ],
       "answers": [
-        "Only you and our support team can see your orders, which includes any payment details associated with them [1]. We never ask for your full card number in chat or by email, so if someone does, it isn't us [2]. Your card information is kept secure and private."
+        "Only you and our support team can see your orders, but we never ask for your full card number in chat or by email. If someone does, it isn't us [1][2]. Your card details are kept private and secure."
       ],
       "tools": [
         "search_help_center({\"query\":\"Can a person in your office see my card number?\"})"
       ],
       "actions": [],
-      "seconds": 6.8
+      "seconds": [
+        5.1
+      ],
+      "scores": {}
     }
   ]
 }
