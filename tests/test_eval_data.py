@@ -5,7 +5,8 @@ from __future__ import annotations
 from collections import Counter
 from pathlib import Path
 
-from evals.dataset import load_rag_cases
+from data.seed.catalog import read_items
+from evals.dataset import load_product_cases, load_rag_cases
 from support_agent.ingest.parse import parse_folder
 
 HELP_DIR = Path(__file__).parent.parent / "data" / "help_center"
@@ -36,3 +37,9 @@ def test_only_follow_ups_have_a_history() -> None:
     for case in CASES:
         assert bool(case.history) == (case.kind == "follow_up"), case.id
         assert bool(case.expected_sections) == (case.kind != "not_covered"), case.id
+
+
+def test_every_product_question_has_a_right_answer() -> None:
+    items = read_items()
+    for case in load_product_cases():
+        assert any(case.fits(item) for item in items), case.id

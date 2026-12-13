@@ -110,7 +110,7 @@ def test_the_model_gets_the_shared_prompt_tools_and_history(play: Any) -> None:
     history = [{"role": "user", "content": "Hi"}, {"role": "assistant", "content": "Hello"}]
     play(fake, "How are you?", history=history)
     assert fake.info is not None
-    assert len(fake.info.function_tools) == 6
+    assert len(fake.info.function_tools) == len(tools.TOOLS)
     assert "2026-12-12" in (fake.info.instructions or "")
     assert fake.info.model_settings and fake.info.model_settings["max_tokens"] <= 800
     said = [part.content for message in fake.requests[0] for part in message.parts]

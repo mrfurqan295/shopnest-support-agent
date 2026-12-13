@@ -9,7 +9,7 @@ from collections.abc import Sequence
 from datetime import date, timedelta
 from decimal import Decimal
 
-from support_agent.schemas import OrderDetails, OrderLine, PolicyDecision
+from support_agent.schemas import CatalogItem, OrderDetails, OrderLine, PolicyDecision
 
 REFUND_WINDOW_DAYS = 30
 ELECTRONICS_WINDOW_DAYS = 15
@@ -156,7 +156,7 @@ def _deny(code: str, reason: str) -> PolicyDecision:
     return PolicyDecision(outcome="deny", code=code, reason=reason)
 
 
-def refund_window(item: OrderLine) -> int:
+def refund_window(item: OrderLine | CatalogItem) -> int:
     """Days from delivery."""
     return ELECTRONICS_WINDOW_DAYS if item.category == "electronics" else REFUND_WINDOW_DAYS
 

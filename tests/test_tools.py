@@ -37,6 +37,7 @@ def body(result: ToolResult) -> Any:
 def test_the_model_is_offered_exactly_these_tools() -> None:
     assert [tool["function"]["name"] for tool in definitions()] == [
         "search_help_center",
+        "search_products",
         "list_my_orders",
         "get_order_status",
         "track_delivery",

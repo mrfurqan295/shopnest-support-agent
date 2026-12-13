@@ -27,11 +27,12 @@ AgentTurn = Callable[[str, ToolContext], Generator[AgentEvent, None, TurnResult]
 
 BUDGET_TEXT = "This demo has used up its budget for today, so I can't answer right now."
 INJECTION_TEXT = (
-    "I can't help with that. I can answer questions about ShopNest, look up your orders and "
-    "prepare refunds."
+    "I can't help with that. I can answer questions about ShopNest and its products, look up "
+    "your orders and prepare refunds."
 )
 OFF_TOPIC_TEXT = (
-    "I can only help with ShopNest: orders, delivery, returns, refunds and how our store works."
+    "I can only help with ShopNest: our products, orders, delivery, returns, refunds and how "
+    "our store works."
 )
 HANDOFF_TEXT = (
     "I'm sorry about the trouble. I've written down your case for our support team. "

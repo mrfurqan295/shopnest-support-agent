@@ -8,9 +8,9 @@ url: /help/electronics-returns
 
 ## The 15-day window
 
-Headphones, speakers, smartwatches, tablets, e-readers, keyboards and chargers can be refunded within **15 days of delivery**. This is half the time you get for other items, because electronics lose value quickly once they are opened.
+Headphones, speakers, TVs, cameras, phones, smartwatches, computers, printers, tablets, e-readers, keyboards, chargers, smart home devices and game consoles can be refunded within **15 days of delivery**. This is half the time you get for other items, because electronics lose value quickly once they are opened.
 
-Coffee machines, mixers, lamps and hair dryers count as household products, not electronics, so they have the usual 30 days.
+Coffee machines, mixers, refrigerators, vacuum cleaners, lamps and hair dryers count as household products, not electronics, so they have the usual 30 days. The same goes for video games and musical instruments.
 
 ## Prepare your device
 

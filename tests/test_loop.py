@@ -173,5 +173,5 @@ def test_an_empty_reply_still_tells_the_customer_something(stub: LlmStub) -> Non
 def test_the_model_gets_the_tools_and_an_output_limit(stub: LlmStub) -> None:
     stub.queue(stub.stream(["Hi"]))
     play("Hi", context())
-    assert len(stub.calls[0]["tools"]) == 6
+    assert len(stub.calls[0]["tools"]) == len(tools.TOOLS)
     assert stub.calls[0]["max_tokens"] <= 800

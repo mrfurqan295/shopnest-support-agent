@@ -230,7 +230,7 @@
     <div class="composer">
       <form id="form">
         <div class="box">
-          <textarea id="message" rows="1" maxlength="2000" placeholder="Ask about an order or a return" aria-label="Your message"></textarea>
+          <textarea id="message" rows="1" maxlength="2000" placeholder="Ask about a product or an order" aria-label="Your message"></textarea>
           <button class="primary send" id="send" aria-label="Send">
             <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 16V4M5 9l5-5 5 5"/></svg>
           </button>
@@ -397,6 +397,8 @@ function showWelcome(orders) {
   const onItsWay = orders.find((order) => order.status === "shipped");
   const arrived = orders.find((order) => order.status === "delivered");
   const ideas = [
+    ["Products", "Which wireless headphones do you have under $50?"],
+    ["Best price", "What is your cheapest laptop?"],
     ["Returns", "How long do I have to return headphones?"],
     ["Delivery", onItsWay ? `Where is order ${onItsWay.id}?` : "How much is Express shipping?"],
     ["Refunds", arrived ? `I want a refund for order ${arrived.id}` : "When does a refund arrive?"],
@@ -405,7 +407,7 @@ function showWelcome(orders) {
   const welcome = add(log, "div", "welcome");
   addLogo(welcome);
   add(welcome, "h2", "", `Hi ${name.split(" ")[0]}, how can we help?`);
-  add(welcome, "p", "", "Ask about our policies or your own orders. I can look things up and prepare a refund, and nothing changes until you confirm it.");
+  add(welcome, "p", "", "Ask about our products, our policies or your own orders. I can look things up and prepare a refund, and nothing changes until you confirm it.");
   const grid = add(welcome, "div", "ideas");
   for (const [topic, question] of ideas) {
     const button = add(grid, "button");

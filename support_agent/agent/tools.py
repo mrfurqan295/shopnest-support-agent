@@ -13,7 +13,7 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import date, datetime
 from decimal import Decimal
-from typing import Annotated, Any, Literal
+from typing import Annotated, Any, Literal, Self
 
 from pydantic import (
     AfterValidator,
@@ -23,6 +23,7 @@ from pydantic import (
     Field,
     ValidationError,
     WithJsonSchema,
+    model_validator,
 )
 
 from support_agent import actions, orders
@@ -34,8 +35,10 @@ from support_agent.guardrails.policy import (
     refund_window,
 )
 from support_agent.llm import BudgetExceededError, Message
+from support_agent.retrieval import products
 from support_agent.retrieval.search import search
 from support_agent.schemas import (
+    CatalogItem,
     OrderDetails,
     OrderLine,
     PendingAction,
@@ -48,6 +51,7 @@ from support_agent.schemas import (
 logger = logging.getLogger(__name__)
 
 MAX_ERROR_CHARS = 280
+PRODUCTS_SHOWN = 5
 
 # What the model should say next. It follows advice in a tool result far more reliably
 # than the same advice in the system prompt.
@@ -126,6 +130,28 @@ class SearchArgs(_Args):
     )
 
 
+class SearchProductsArgs(_Args):
+    query: str | None = Field(
+        default=None,
+        max_length=200,
+        description="The product with its features or brand, or who it is for, for example: "
+        "wireless headphones for running, toys for a 5 year old. Leave out the price. "
+        "Use null only for an overview of everything we sell.",
+    )
+    min_price: Money | None = None
+    max_price: Money | None = Field(default=None, description="In dollars.")
+    sort: products.Sort = Field(
+        default="best_match",
+        description="price_low if they ask for the cheapest, price_high for the most expensive.",
+    )
+
+    @model_validator(mode="after")
+    def _check_range(self) -> Self:
+        if self.min_price and self.max_price and self.min_price > self.max_price:
+            raise ValueError("min_price can't be higher than max_price")
+        return self
+
+
 class ListOrdersArgs(_Args):
     limit: int = Field(default=5, ge=1, le=10)
 
@@ -179,6 +205,68 @@ def _search_help_center(args: SearchArgs, context: ToolContext) -> ToolResult:
             known.append(chunk.id)
         sources.append({"number": known.index(chunk.id) + 1, "text": chunk.text})
     return _result({"sources": sources})
+
+
+_ORDER: dict[products.Sort, str] = {
+    "best_match": "Best match first, not sorted by price. If they ask for the cheapest or the "
+    "most expensive, search again with sort price_low or price_high.",
+    "price_low": "Cheapest first.",
+    "price_high": "Most expensive first.",
+}
+
+
+def _search_products(args: SearchProductsArgs, context: ToolContext) -> ToolResult:
+    prices = {"min_price": args.min_price, "max_price": args.max_price}
+    if not args.query:
+        next_step = (
+            "Sum this up in two sentences with a few examples, and ask what they are looking for."
+        )
+        if args.min_price or args.max_price:
+            next_step = (
+                "If the customer said what it is for or who it is for, call search_products "
+                f"again with that as the query. Otherwise: {next_step}"
+            )
+        departments = [_describe(row) for row in products.departments(**prices)]
+        return _result({"departments": departments, "next_step": next_step})
+    found = products.search(args.query, sort=args.sort, limit=PRODUCTS_SHOWN, **prices)
+    if not found:
+        return _result({"message": "We sell nothing in this price range."})
+    department = products.main_department(found)
+    [total] = products.departments(department, **prices)
+    data: dict[str, Any] = {}
+    # The list is only a selection. Asked "how many?", the model counted what it saw, and
+    # asked for the cheapest, it named the first one.
+    matching = products.how_many(args.query, department, **prices)
+    if matching["products"] > len(found):
+        data["found"] = (
+            f"We sell {matching['products']} of these, from ${matching['lowest']} to "
+            f"${matching['highest']}. Here are only {len(found)} of them."
+        )
+    if len(found) > 1:
+        data["order"] = _ORDER[args.sort]
+    data["products"] = [_product(item) for item in found]
+    data["all_in_this_price_range"] = _describe(total)
+    data["not_known"] = (
+        "Stock, discounts and reviews. Orders are placed on our website, not in this chat."
+    )
+    return _result(data)
+
+
+def _describe(row: dict[str, Any]) -> str:
+    return f"{row['department']}: {row['products']} products, ${row['lowest']} to ${row['highest']}"
+
+
+def _product(item: CatalogItem) -> dict[str, str]:
+    data = {
+        "name": item.name,
+        "price": f"${item.price}",
+        "department": item.department,
+        "details": item.description,
+        "returns": "final sale, can't be returned"
+        if item.final_sale
+        else f"within {refund_window(item)} days of delivery",
+    }
+    return {key: value for key, value in data.items() if value}
 
 
 def _list_my_orders(args: ListOrdersArgs, context: ToolContext) -> ToolResult:
@@ -338,10 +426,19 @@ _TOOLS = [
     Tool(
         "search_help_center",
         "Search the store's help pages for rules on shipping, returns, refunds, payments, "
-        "warranty and accounts. Use it for every question about how the store works.",
+        "discounts, warranty and accounts. Use it for every question about how the store works.",
         SearchArgs,
         _search_help_center,
         "Searching the help center…",
+        reads_customer_data=False,
+    ),
+    Tool(
+        "search_products",
+        "Search what the store sells: products with prices and features. Use it for what we sell, "
+        "prices, recommendations, comparisons and the cheapest or most expensive of something.",
+        SearchProductsArgs,
+        _search_products,
+        "Looking through our products…",
         reads_customer_data=False,
     ),
     Tool(
