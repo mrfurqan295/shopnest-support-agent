@@ -4,83 +4,252 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ShopNest support</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2317624a'/%3E%3Cellipse cx='16' cy='13' rx='4' ry='5' fill='%23f2b544'/%3E%3Cpath d='M6 15c1 7 5 10 10 10s9-3 10-10M9.500 18.500c3.500 2 9.500 2 13 0' fill='none' stroke='%23fff' stroke-width='2.200' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
   :root {
-    --page: #f4f5f2; --card: #ffffff; --ink: #1d2521; --soft: #5f6b64; --line: #dde2dc;
-    --brand: #1f6f54; --brand-ink: #ffffff; --mine: #e2efe8; --warn: #8a3b12; --warn-bg: #fdf0e6;
+    color-scheme: light dark;
+    --page: #f2f5f1; --surface: #ffffff; --sunken: #f7f9f6;
+    --ink: #16211b; --soft: #55635b; --line: #dde4dc;
+    --brand: #17624a; --brand-hover: #104b38; --on-brand: #ffffff; --tint: #e1eee6;
+    --yolk: #f2b544;
+    --green: #17624a; --green-bg: #e1eee6; --blue: #27548f; --blue-bg: #e4ecf7;
+    --amber: #7d5006; --amber-bg: #fbeed2; --grey: #55635b; --grey-bg: #e9ede8;
+    --red: #93341a; --red-bg: #fbe9e2; --scroll: #c3cdc4;
+    --radius: 12px;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --page: #141917; --card: #1d2421; --ink: #e8ede9; --soft: #9ba8a1; --line: #303a35;
-      --brand: #58b894; --brand-ink: #10201a; --mine: #264036; --warn: #f2b48c; --warn-bg: #3a2619;
+      --page: #101613; --surface: #18201c; --sunken: #131a16;
+      --ink: #e6ece8; --soft: #9aa8a0; --line: #2a352f;
+      --brand: #62c19d; --brand-hover: #7bd0b0; --on-brand: #0c1b15; --tint: #21372d;
+      --green: #7bd0b0; --green-bg: #1d3429; --blue: #9dbff0; --blue-bg: #1e2c42;
+      --amber: #f0c677; --amber-bg: #382b12; --grey: #a7b3ac; --grey-bg: #28312c;
+      --red: #f3ab92; --red-bg: #3b2119; --scroll: #3d4a43;
     }
   }
-  * { box-sizing: border-box; }
+  * { box-sizing: border-box; scrollbar-width: thin; scrollbar-color: var(--scroll) transparent; }
+  [hidden] { display: none !important; }
   body {
-    margin: 0; height: 100dvh; display: flex; flex-direction: column;
+    margin: 0; height: 100dvh; display: grid; grid-template-rows: auto 1fr;
     background: var(--page); color: var(--ink);
-    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+    font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   }
-  header, footer { background: var(--card); border-color: var(--line); border-style: solid; border-width: 0; }
-  header { border-bottom-width: 1px; }
-  footer { border-top-width: 1px; }
-  .row { max-width: 760px; margin: 0 auto; padding: 12px 16px; display: flex; gap: 10px; align-items: center; }
-  h1 { font-size: 1.05rem; margin: 0; flex: 1; }
-  label { color: var(--soft); font-size: .875rem; }
-  select, textarea, button { font: inherit; color: inherit; border-radius: 8px; border: 1px solid var(--line); }
-  select { background: var(--card); padding: 6px 8px; max-width: 46vw; }
-  main { flex: 1; overflow-y: auto; }
-  #log { max-width: 760px; margin: 0 auto; padding: 20px 16px; display: flex; flex-direction: column; gap: 14px; }
-  .bubble { max-width: 85%; padding: 10px 14px; border-radius: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
-  .me { align-self: flex-end; background: var(--mine); }
-  .agent { align-self: flex-start; background: var(--card); border: 1px solid var(--line); }
-  .status { color: var(--soft); font-size: .875rem; }
-  .error { color: var(--warn); background: var(--warn-bg); border-color: transparent; }
-  .sources { align-self: flex-start; max-width: 85%; font-size: .875rem; color: var(--soft); }
-  .sources summary { cursor: pointer; }
-  .sources p { margin: 4px 0 8px; white-space: pre-wrap; }
-  .action {
-    align-self: flex-start; max-width: 85%; padding: 12px 14px; border-radius: 14px;
-    border: 1px solid var(--brand); background: var(--card);
-  }
-  .action p { margin: 0 0 10px; font-weight: 600; }
-  .action .result { margin: 0; font-weight: 400; }
-  button { padding: 8px 16px; cursor: pointer; background: transparent; }
-  button.primary { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); }
-  button:disabled { opacity: .5; cursor: default; }
-  .examples { display: flex; flex-wrap: wrap; gap: 8px; }
-  .examples button { font-size: .875rem; padding: 6px 12px; text-align: left; }
-  textarea { flex: 1; resize: none; padding: 9px 12px; background: var(--page); max-height: 140px; }
+  h1, h2, h3, p { margin: 0; }
+  button, select, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  button:disabled, select:disabled { cursor: default; opacity: .55; }
   :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+  /* Header */
+  header {
+    display: flex; align-items: center; gap: 10px; padding: 0 20px; height: 60px;
+    background: var(--surface); border-bottom: 1px solid var(--line);
+  }
+  .logo { width: 32px; height: 32px; flex: none; }
+  header h1 { font-size: 1.0625rem; font-weight: 700; letter-spacing: -.01em; }
+  header .area { color: var(--soft); padding-left: 10px; border-left: 1px solid var(--line); }
+  header .space { flex: 1; }
+  .quiet {
+    display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 13px;
+    border: 1px solid var(--line); border-radius: 9px; background: var(--surface); font-weight: 550;
+    white-space: nowrap;
+  }
+  .quiet:hover:not(:disabled) { background: var(--sunken); border-color: var(--soft); }
+  .quiet svg, .send svg { width: 17px; height: 17px; flex: none; }
+  #toggle { display: none; }
+
+  /* Side panel */
+  .layout { display: grid; grid-template-columns: 308px 1fr; min-height: 0; position: relative; }
+  aside {
+    display: flex; flex-direction: column; min-height: 0;
+    background: var(--surface); border-right: 1px solid var(--line);
+  }
+  .account { padding: 18px 20px 16px; border-bottom: 1px solid var(--line); }
+  .account label, aside h2 { display: block; font-size: .8125rem; font-weight: 600; color: var(--soft); }
+  .who { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+  .initials {
+    flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--tint); color: var(--green); font-weight: 650; font-size: .8125rem;
+  }
+  select {
+    flex: 1; min-width: 0; height: 36px; padding: 0 8px; font-weight: 550;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 9px;
+  }
+  aside h2 { padding: 16px 20px 8px; }
+  #orders { flex: 1; overflow-y: auto; padding: 0 12px 12px; display: grid; gap: 4px; align-content: start; }
+  .order {
+    display: grid; grid-template-columns: 1fr auto; gap: 1px 8px; width: 100%; padding: 10px 8px; text-align: left;
+    border: 0; border-radius: 9px; background: none;
+  }
+  .order:hover:not(:disabled) { background: var(--page); }
+  .order b { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .order .items { grid-column: 1 / -1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .order .when, .order .total { font-size: .8125rem; color: var(--soft); font-variant-numeric: tabular-nums; }
+  .order .total { text-align: right; }
+  .chip { align-self: center; padding: 1px 9px; border-radius: 99px; font-size: .75rem; font-weight: 600; }
+  .delivered { color: var(--green); background: var(--green-bg); }
+  .shipped { color: var(--blue); background: var(--blue-bg); }
+  .processing { color: var(--amber); background: var(--amber-bg); }
+  .refunded, .cancelled { color: var(--grey); background: var(--grey-bg); }
+  .about { padding: 12px 20px 16px; border-top: 1px solid var(--line); font-size: .8125rem; color: var(--soft); }
+  .about a { color: var(--brand); }
+
+  /* Conversation */
+  .chat { display: grid; grid-template-rows: 1fr auto; min-width: 0; min-height: 0; }
+  /* Space on both sides, so the scrollbar doesn't push messages out of line with the box below. */
+  main { overflow-y: auto; scrollbar-gutter: stable both-edges; }
+  #log, form, .hint { width: 100%; max-width: 780px; margin: 0 auto; padding-inline: 24px; }
+  #log { display: flex; flex-direction: column; gap: 22px; padding-block: 28px; }
+
+  .welcome { padding-top: min(9vh, 72px); }
+  .welcome .logo { width: 48px; height: 48px; }
+  .welcome h2 { margin-top: 18px; font-size: 1.625rem; line-height: 1.25; font-weight: 700; letter-spacing: -.02em; text-wrap: balance; }
+  .welcome > p { margin-top: 8px; max-width: 54ch; color: var(--soft); }
+  .ideas { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px; margin-top: 26px; }
+  .ideas button {
+    padding: 13px 16px; text-align: left; border: 1px solid var(--line); border-radius: var(--radius);
+    background: var(--surface);
+  }
+  .ideas button:hover { border-color: var(--brand); }
+  .ideas b { display: block; font-size: .8125rem; font-weight: 600; color: var(--brand); }
+
+  .me { align-self: flex-end; max-width: min(85%, 560px); padding: 9px 15px; border-radius: 16px 16px 4px 16px;
+    background: var(--brand); color: var(--on-brand); white-space: pre-wrap; overflow-wrap: anywhere; }
+  .agent { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 12px; }
+  .agent > div { display: grid; gap: 12px; justify-items: start; padding-top: 4px; }
+  .answer { max-width: 66ch; overflow-wrap: anywhere; }
+  .answer p { min-height: .7em; }
+  .answer .item { display: grid; grid-template-columns: 1.5em 1fr; }
+  .answer .nested { padding-left: 1.5em; }
+  .ref {
+    display: inline-block; min-width: 1.45em; padding: 0 .35em; border-radius: 5px; text-align: center;
+    background: var(--tint); color: var(--green); font-size: .75em; font-weight: 650; line-height: 1.55;
+  }
+  .status { display: flex; align-items: center; gap: 10px; color: var(--soft); }
+  .dots { display: inline-flex; gap: 4px; }
+  .dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--brand); animation: pulse 1.2s infinite ease-in-out; }
+  .dots i:nth-child(2) { animation-delay: .15s; }
+  .dots i:nth-child(3) { animation-delay: .3s; }
+  @keyframes pulse { 0%, 70%, 100% { opacity: .25; } 35% { opacity: 1; } }
+
+  .sources { display: grid; gap: 6px; width: 100%; max-width: 620px; }
+  .sources details { border: 1px solid var(--line); border-radius: 9px; background: var(--surface); font-size: .875rem; }
+  .sources summary { padding: 7px 12px; cursor: pointer; color: var(--soft); list-style: none; display: flex; gap: 9px; align-items: center; }
+  .sources summary::-webkit-details-marker { display: none; }
+  .sources summary::after { content: ""; margin-left: auto; width: 7px; height: 7px; flex: none; border: solid var(--soft); border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); }
+  .sources [open] summary::after { transform: translateY(2px) rotate(225deg); }
+  .sources summary:hover { color: var(--ink); }
+  .sources details p { padding: 2px 14px 12px 40px; white-space: pre-wrap; }
+
+  .action { width: 100%; max-width: 460px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); overflow: hidden; }
+  .action h3 { padding: 10px 16px; font-size: .8125rem; font-weight: 600; color: var(--amber); background: var(--amber-bg); }
+  .action .what { padding: 14px 16px 0; font-size: 1.0625rem; font-weight: 600; line-height: 1.4; }
+  .action .note { padding: 4px 16px 0; color: var(--soft); font-size: .875rem; }
+  .action .buttons { display: flex; gap: 8px; padding: 14px 16px 16px; }
+  .action .buttons button { height: 38px; padding: 0 18px; border-radius: 9px; font-weight: 600; }
+  .primary { border: 1px solid var(--brand); background: var(--brand); color: var(--on-brand); }
+  .primary:hover:not(:disabled) { background: var(--brand-hover); border-color: var(--brand-hover); }
+  .secondary { border: 1px solid var(--line); background: var(--surface); }
+  .secondary:hover:not(:disabled) { background: var(--sunken); }
+  .action.settled .note { padding-bottom: 16px; color: var(--ink); }
+  .action.done h3 { color: var(--green); background: var(--green-bg); }
+  .action.closed h3 { color: var(--grey); background: var(--grey-bg); }
+  .problem { max-width: 66ch; padding: 10px 14px; border-radius: 9px; color: var(--red); background: var(--red-bg); }
+
+  /* Message box */
+  .composer { padding-bottom: 14px; }
+  .box {
+    display: flex; align-items: flex-end; gap: 8px; padding: 7px; border: 1px solid var(--line);
+    border-radius: 16px; background: var(--surface); box-shadow: 0 2px 10px rgb(20 40 30 / .05);
+  }
+  /* The whole box shows the focus, not the text field inside it. */
+  .box:focus-within { border-color: var(--brand); box-shadow: 0 0 0 1px var(--brand); }
+  .box textarea:focus-visible { outline: 0; }
+  .box .send:focus-visible { outline-offset: 1px; }
+  textarea { flex: 1; resize: none; border: 0; padding: 7px 10px; background: none; max-height: 150px; line-height: 1.5; }
+  textarea::placeholder { color: var(--soft); opacity: 1; }
+  .send { flex: none; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 11px; padding: 0; }
+  .hint { margin-top: 8px; font-size: .8125rem; color: var(--soft); text-align: center; }
+
+  @media (max-width: 860px) {
+    header { padding: 0 14px; }
+    header .area { display: none; }
+    #toggle { display: inline-flex; }
+    .layout { grid-template-columns: 1fr; }
+    aside { display: none; position: absolute; inset: 0; z-index: 1; border: 0; }
+    .panel-open aside { display: flex; }
+    #log, form, .hint { padding-inline: 14px; }
+    #log { padding-block: 20px; }
+    .agent { grid-template-columns: 26px minmax(0, 1fr); gap: 9px; }
+    .agent .logo { width: 26px; height: 26px; }
+    .agent > div { padding-top: 1px; }
+    /* Below 16px, phones zoom into the page when the box is tapped. */
+    textarea, select { font-size: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .dots i { animation: none; opacity: .7; } }
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="nest" viewBox="0 0 32 32">
+    <rect width="32" height="32" rx="8" fill="#17624a"/>
+    <ellipse cx="16" cy="13" rx="4" ry="5" fill="#f2b544"/>
+    <path d="M6 15c1 7 5 10 10 10s9-3 10-10M9.500 18.500c3.500 2 9.500 2 13 0" fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
 <header>
-  <div class="row">
-    <h1>ShopNest support</h1>
-    <label for="customer">Signed in as</label>
-    <select id="customer"></select>
-  </div>
+  <svg class="logo" aria-hidden="true"><use href="#nest"/></svg>
+  <h1>ShopNest</h1>
+  <span class="area">Customer support</span>
+  <span class="space"></span>
+  <button class="quiet" id="toggle" type="button" aria-expanded="false" aria-controls="panel">My orders</button>
+  <button class="quiet" id="restart" type="button">
+    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg>
+    New chat
+  </button>
 </header>
-<main><div id="log" aria-live="polite"></div></main>
-<footer>
-  <form class="row" id="form">
-    <textarea id="message" rows="1" maxlength="2000" placeholder="Type your question" aria-label="Your message"></textarea>
-    <button class="primary" id="send">Send</button>
-  </form>
-</footer>
+
+<div class="layout">
+  <aside id="panel">
+    <div class="account">
+      <label for="customer">Demo account</label>
+      <div class="who">
+        <span class="initials" id="initials" aria-hidden="true"></span>
+        <select id="customer"></select>
+      </div>
+    </div>
+    <h2 id="orders-title">Recent orders</h2>
+    <div id="orders" role="group" aria-labelledby="orders-title"></div>
+    <p class="about">A demo store. All customers and orders are made up.
+      <a href="https://github.com/mrfurqan295/shopnest-support-agent" target="_blank" rel="noopener">Source code</a></p>
+  </aside>
+
+  <section class="chat" aria-label="Chat">
+    <main><div id="log" role="log" aria-live="polite"></div></main>
+    <div class="composer">
+      <form id="form">
+        <div class="box">
+          <textarea id="message" rows="1" maxlength="2000" placeholder="Ask about an order or a return" aria-label="Your message"></textarea>
+          <button class="primary send" id="send" aria-label="Send">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 16V4M5 9l5-5 5 5"/></svg>
+          </button>
+        </div>
+      </form>
+      <p class="hint">Answers are written by an AI model and can be wrong. Refunds always need your OK.</p>
+    </div>
+  </section>
+</div>
+
 <script>
-const log = document.getElementById("log");
-const form = document.getElementById("form");
-const input = document.getElementById("message");
-const send = document.getElementById("send");
-const picker = document.getElementById("customer");
-const EXAMPLES = [
-  "How long do I have to return headphones?",
-  "Where is my latest order?",
-  "I want a refund for my last order",
-  "I'd like to talk to a person",
-];
+const $ = (id) => document.getElementById(id);
+const log = $("log");
+const form = $("form");
+const input = $("message");
+const send = $("send");
+const picker = $("customer");
+const toggle = $("toggle");
+const restart = $("restart");
 
 // Text always goes in through textContent, so nothing the model writes can run as HTML.
 function add(parent, tag, className, text) {
@@ -91,19 +260,42 @@ function add(parent, tag, className, text) {
   return node;
 }
 
-// The model sometimes writes **bold**. Everything else stays plain text.
+function addLogo(parent) {
+  const logo = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  logo.setAttribute("class", "logo");
+  logo.setAttribute("aria-hidden", "true");
+  const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
+  use.setAttribute("href", "#nest");
+  logo.append(use);
+  parent.append(logo);
+}
+
+// The little Markdown the model uses: **bold**, lists and source numbers such as [1].
 function showText(node, text) {
-  node.replaceChildren(...text.split(/\*\*(.+?)\*\*/g).map((part, index) => {
-    if (index % 2 === 0) return part;
-    const bold = document.createElement("strong");
-    bold.textContent = part;
-    return bold;
-  }));
+  node.replaceChildren();
+  for (const line of text.split("\n")) {
+    const item = line.match(/^(\s*)([-•*]|\d+\.)\s+(.*)$/);
+    const row = add(node, "p", item ? `item ${item[1] ? "nested" : ""}` : "");
+    if (item) add(row, "span", "", /\d/.test(item[2]) ? item[2] : "•");
+    const content = item ? add(row, "span") : row;
+    for (const part of (item ? item[3] : line).split(/(\*\*.+?\*\*|\[\d+\])/)) {
+      if (part.startsWith("**") && part.length > 4) add(content, "strong", "", part.slice(2, -2));
+      else if (/^\[\d+\]$/.test(part)) add(content, "span", "ref", part.slice(1, -1));
+      else content.append(part);
+    }
+  }
 }
 
 function scrollDown() {
   log.parentElement.scrollTop = log.parentElement.scrollHeight;
 }
+
+function formatDay(iso) {
+  const options = { month: "short", day: "numeric", timeZone: "UTC" };
+  return new Intl.DateTimeFormat("en-US", options).format(new Date(`${iso}T00:00:00Z`));
+}
+
+/* ---------- Server ---------- */
 
 class HttpError extends Error {
   constructor(status) {
@@ -112,47 +304,30 @@ class HttpError extends Error {
   }
 }
 
-async function post(path, body, retry = true) {
-  const response = await fetch(path, {
+async function call(path, body, retry = true) {
+  const options = body && {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
-  });
+  };
+  const response = await fetch(path, options);
   if (response.status === 401 && retry) {
     // The session expired or the server restarted. Sign in again and repeat the request once.
     await startSession();
-    return post(path, body, false);
+    return call(path, body, false);
   }
   if (!response.ok) throw new HttpError(response.status);
   return response;
 }
 
-async function startSession() {
-  const response = await fetch("/session", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ customer_id: Number(picker.value) }),
-  });
-  if (!response.ok) throw new HttpError(response.status);
+function startSession() {
+  return call("/session", { customer_id: Number(picker.value) }, false);
 }
 
 function problem(error) {
   if (error.status === 429) return "You're sending messages very quickly. Please wait a minute and try again.";
   if (error.status === 422) return "This message is too long. Please keep it under 2,000 characters.";
   return "The connection was lost. Please send your message again.";
-}
-
-async function signIn() {
-  await startSession();
-  log.replaceChildren();
-  add(log, "div", "bubble agent", "Hi! I can answer questions about our store, look up your orders and prepare refunds.");
-  const examples = add(log, "div", "examples");
-  for (const text of EXAMPLES) {
-    const button = add(examples, "button", "", text);
-    button.type = "button";
-    button.onclick = () => ask(text);
-  }
-  input.focus();
 }
 
 // EventSource can only send GET requests, so the stream is read from fetch.
@@ -172,65 +347,162 @@ async function* readEvents(response) {
   }
 }
 
+/* ---------- Side panel ---------- */
+
+function openPanel(open) {
+  document.body.classList.toggle("panel-open", open);
+  toggle.setAttribute("aria-expanded", open);
+  toggle.textContent = open ? "Close" : "My orders";
+}
+
+async function loadOrders() {
+  const list = $("orders");
+  let orders = [];
+  try {
+    orders = await (await call("/orders")).json();
+    list.replaceChildren();
+    if (!orders.length) add(list, "p", "order", "No orders yet.");
+  } catch {
+    list.replaceChildren();
+    add(list, "p", "order", "Your orders couldn't be loaded. Reload the page to try again.");
+  }
+  for (const order of orders) {
+    const row = add(list, "button", "order");
+    row.type = "button";
+    row.title = `Ask about order ${order.id}`;
+    add(row, "b", "", `#${order.id}`);
+    add(row, "span", `chip ${order.status}`, order.status[0].toUpperCase() + order.status.slice(1));
+    add(row, "span", "items", order.items.join(", "));
+    const when = order.delivered_on ? `Delivered ${formatDay(order.delivered_on)}` : `Ordered ${formatDay(order.placed_on)}`;
+    add(row, "span", "when", when);
+    add(row, "span", "total", `$${order.total_paid}`);
+    row.onclick = () => {
+      openPanel(false);
+      input.value = `Order ${order.id}: `;
+      input.focus();
+      resize();
+    };
+  }
+  return orders;
+}
+
+/* ---------- Conversation ---------- */
+
+function setBusy(busy) {
+  send.disabled = picker.disabled = restart.disabled = busy;
+}
+
+function showWelcome(orders) {
+  const name = picker.selectedOptions[0].text;
+  const onItsWay = orders.find((order) => order.status === "shipped");
+  const arrived = orders.find((order) => order.status === "delivered");
+  const ideas = [
+    ["Returns", "How long do I have to return headphones?"],
+    ["Delivery", onItsWay ? `Where is order ${onItsWay.id}?` : "How much is Express shipping?"],
+    ["Refunds", arrived ? `I want a refund for order ${arrived.id}` : "When does a refund arrive?"],
+    ["Our team", "I'd like to talk to a person"],
+  ];
+  const welcome = add(log, "div", "welcome");
+  addLogo(welcome);
+  add(welcome, "h2", "", `Hi ${name.split(" ")[0]}, how can we help?`);
+  add(welcome, "p", "", "Ask about our policies or your own orders. I can look things up and prepare a refund, and nothing changes until you confirm it.");
+  const grid = add(welcome, "div", "ideas");
+  for (const [topic, question] of ideas) {
+    const button = add(grid, "button");
+    button.type = "button";
+    add(button, "b", "", topic);
+    add(button, "span", "", question);
+    button.onclick = () => ask(question);
+  }
+}
+
+async function signIn() {
+  setBusy(true);
+  openPanel(false);
+  try {
+    await startSession();
+    $("initials").textContent = picker.selectedOptions[0].text.split(" ").map((word) => word[0]).join("").slice(0, 2);
+    const orders = await loadOrders();
+    log.replaceChildren();
+    showWelcome(orders);
+  } catch (error) {
+    add(log, "p", "problem", problem(error));
+  }
+  setBusy(false);
+  input.focus();
+}
+
 async function ask(text) {
   if (send.disabled) return;
-  send.disabled = picker.disabled = true;
-  document.querySelector(".examples")?.remove();
-  add(log, "div", "bubble me", text);
-  const status = add(log, "div", "status", "Thinking…");
+  setBusy(true);
+  log.querySelector(".welcome")?.remove();
+  add(log, "div", "me", text);
+  const turn = add(log, "div", "agent");
+  addLogo(turn);
+  const body = add(turn, "div");
+  const status = add(body, "div", "status");
+  const dots = add(status, "span", "dots");
+  for (let i = 0; i < 3; i++) add(dots, "i");
+  const statusText = add(status, "span", "", "Reading your message…");
   let answer = null;
   let answerText = "";
   let sources = null;
   let finished = false;
   scrollDown();
   try {
-    for await (const { type, data } of readEvents(await post("/chat", { message: text }))) {
-      if (type === "status") status.textContent = data.text;
+    for await (const { type, data } of readEvents(await call("/chat", { message: text }))) {
+      if (type === "status") statusText.textContent = data.text;
       if (type === "token") {
-        answer ??= log.insertBefore(document.createElement("div"), status);
-        answer.className = "bubble agent";
+        if (!answer) {
+          answer = document.createElement("div");
+          answer.className = "answer";
+          body.insertBefore(answer, status);
+        }
         answerText += data.text;
         showText(answer, answerText);
       }
       if (type === "citation") {
-        sources ??= log.insertBefore(document.createElement("div"), status);
-        sources.className = "sources";
+        sources ??= add(body, "div", "sources");
         const details = add(sources, "details");
-        add(details, "summary", "", `[${data.number}] ${data.title}`);
+        const summary = add(details, "summary");
+        add(summary, "span", "ref", String(data.number));
+        add(summary, "span", "", data.title.replace(" > ", " › "));
         add(details, "p", "", data.text);
       }
-      if (type === "pending_action") addAction(data);
-      if (type === "error") add(log, "div", "bubble agent error", data.text);
+      if (type === "pending_action") addAction(body, data);
+      if (type === "error") add(body, "p", "problem", data.text);
       finished ||= type === "done" || type === "error";
       scrollDown();
     }
     if (!finished) throw new Error("the stream ended early");
   } catch (error) {
-    add(log, "div", "bubble agent error", problem(error));
+    add(body, "p", "problem", problem(error));
   }
   status.remove();
-  send.disabled = picker.disabled = false;
+  setBusy(false);
   scrollDown();
   input.focus();
 }
 
-function addAction(action) {
-  const card = add(log, "div", "action");
-  add(card, "p", "", action.summary);
-  const confirm = add(card, "button", "primary", "Confirm");
-  card.append(" ");
-  const cancel = add(card, "button", "", "Cancel");
-  const error = add(card, "p", "result error");
+function addAction(parent, action) {
+  const card = add(parent, "div", "action");
+  const title = add(card, "h3", "", "Waiting for your confirmation");
+  add(card, "p", "what", action.summary);
+  const note = add(card, "p", "note", "Nothing happens until you confirm.");
+  const buttons = add(card, "div", "buttons");
+  const confirm = add(buttons, "button", "primary", "Confirm");
+  const cancel = add(buttons, "button", "secondary", "Cancel");
   const decide = async (decision) => {
     confirm.disabled = cancel.disabled = true;
     try {
-      const result = await (await post("/confirm", { action_id: action.id, decision })).json();
-      confirm.remove();
-      cancel.remove();
-      add(card, "p", "result", result.message);
-      error.remove();
+      const result = await (await call("/confirm", { action_id: action.id, decision })).json();
+      buttons.remove();
+      note.textContent = result.message;
+      title.textContent = { done: "Confirmed", cancelled: "Cancelled" }[result.status] ?? "Not possible";
+      card.classList.add("settled", result.status === "done" ? "done" : "closed");
+      if (result.status === "done") loadOrders();
     } catch {
-      error.textContent = "That didn't work. Please try again.";
+      note.textContent = "That didn't work. Please try again.";
       confirm.disabled = cancel.disabled = false;
     }
     scrollDown();
@@ -239,30 +511,42 @@ function addAction(action) {
   cancel.onclick = () => decide("cancel");
 }
 
+/* ---------- Events ---------- */
+
+function resize() {
+  input.style.height = "auto";
+  input.style.height = `${input.scrollHeight}px`;
+}
+
 form.onsubmit = (event) => {
   event.preventDefault();
   const text = input.value.trim();
   if (!text || send.disabled) return;
   input.value = "";
+  resize();
   ask(text);
 };
+input.oninput = window.onresize = resize;
 input.onkeydown = (event) => {
-  if (event.key === "Enter" && !event.shiftKey) {
+  if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {
     event.preventDefault();
     form.requestSubmit();
   }
 };
-picker.onchange = () => signIn().catch((error) => {
-  add(log, "div", "bubble agent error", problem(error));
-});
+picker.onchange = signIn;
+restart.onclick = signIn;
+toggle.onclick = () => openPanel(!document.body.classList.contains("panel-open"));
+document.onkeydown = (event) => {
+  if (event.key === "Escape") openPanel(false);
+};
 
 (async () => {
   try {
     const customers = await (await fetch("/customers")).json();
-    for (const { id, name } of customers) picker.add(new Option(`${name} (${id})`, id));
+    for (const { id, name } of customers) picker.add(new Option(name, id));
     await signIn();
   } catch {
-    add(log, "div", "bubble agent error", "The server isn't ready yet. Reload the page in a moment.");
+    add(log, "p", "problem", "The server isn't ready yet. Reload the page in a moment.");
   }
 })();
 </script>
