@@ -11,14 +11,17 @@ import httpx2
 import pytest
 from fastapi.testclient import TestClient
 from openai import APIConnectionError
+from uvicorn.middleware.proxy_headers import ProxyHeadersMiddleware
 
 from app import main
+from app.limits import RateLimiter
 from app.main import app
 from app.sessions import SessionStore
 from data.seed.generate_data import Dataset
 from support_agent import db, llm
 from support_agent.agent import pipeline
 from support_agent.agent.router import FALLBACK
+from support_agent.config import get_settings
 from tests.conftest import LlmStub
 from tests.test_loop import calls, tool_call
 
@@ -26,6 +29,7 @@ from tests.test_loop import calls, tool_call
 @pytest.fixture
 def client(shop: Dataset, monkeypatch: pytest.MonkeyPatch) -> TestClient:
     monkeypatch.setattr(main, "sessions", SessionStore())
+    monkeypatch.setattr(main, "limiter", RateLimiter())
     # test_pipeline.py covers the router. Here every message goes to the agent.
     monkeypatch.setattr(pipeline, "route", lambda *_args: FALLBACK)
     return TestClient(app)
@@ -128,6 +132,43 @@ def test_logging_in_again_starts_a_new_conversation(client: TestClient, stub: Ll
     login(client, 2)
     events(client, "Hi")
     assert "secret" not in json.dumps(stub.calls[1]["messages"])
+
+
+def test_too_many_messages_are_refused(
+    client: TestClient, stub: LlmStub, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("CHAT_LIMIT_PER_MINUTE", "2")
+    get_settings.cache_clear()
+    login(client, 1)
+    stub.queue(stub.stream(["A"]), stub.stream(["B"]))
+    events(client, "One")
+    events(client, "Two")
+    response = client.post("/chat", json={"message": "Three"})
+    assert response.status_code == 429
+    assert response.headers["retry-after"] == "60"
+    assert len(stub.calls) == 2
+
+
+def test_a_new_session_does_not_reset_the_limit_of_an_address(
+    client: TestClient, stub: LlmStub, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("CHAT_LIMIT_PER_MINUTE", "1")
+    get_settings.cache_clear()
+    codes = []
+    for _ in range(main.SESSIONS_PER_ADDRESS + 1):
+        stub.queue(stub.stream(["A"]))
+        login(client, 1)
+        codes.append(client.post("/chat", json={"message": "Hi"}).status_code)
+    assert codes == [200] * main.SESSIONS_PER_ADDRESS + [429]
+
+
+def test_a_proxy_decides_whether_the_cookie_is_secure(shop: Dataset) -> None:
+    """Behind a proxy the app itself only sees http."""
+    behind_proxy = TestClient(ProxyHeadersMiddleware(app, trusted_hosts="*"))
+    response = behind_proxy.post(
+        "/session", json={"customer_id": 1}, headers={"X-Forwarded-Proto": "https"}
+    )
+    assert "secure" in response.headers["set-cookie"].lower()
 
 
 @pytest.fixture

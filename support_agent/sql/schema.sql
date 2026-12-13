@@ -117,3 +117,16 @@ CREATE TABLE IF NOT EXISTS answer_cache (
     citations  jsonb NOT NULL,
     created_at timestamptz NOT NULL DEFAULT now()
 );
+
+-- Only used with USAGE_IN_DATABASE=true. Loading new shop data leaves it alone.
+CREATE TABLE IF NOT EXISTS usage_log (
+    id                bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    timestamp         timestamptz NOT NULL,
+    feature           text NOT NULL,
+    model             text NOT NULL,
+    prompt_tokens     integer NOT NULL,
+    completion_tokens integer NOT NULL,
+    latency_ms        integer NOT NULL,
+    cost_usd          double precision NOT NULL,
+    estimated         boolean NOT NULL
+);

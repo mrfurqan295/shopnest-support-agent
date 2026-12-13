@@ -49,6 +49,9 @@ class Settings(BaseSettings):
     budget_warn_usd: float = Field(default=0.80, ge=0)
     budget_limit_usd: float = Field(default=1.20, ge=0)
 
+    # For hosts that clear the disk on every restart, and the usage log with it.
+    usage_in_database: bool = False
+
     # Secret because a hosted database URL contains its password.
     # 127.0.0.1, because Windows tries "localhost" over IPv6 first and loses 2 seconds.
     database_url: SecretStr = SecretStr("postgresql://shop:shop@127.0.0.1:5432/shopnest")
@@ -69,6 +72,8 @@ class Settings(BaseSettings):
 
     max_agent_steps: int = Field(default=6, ge=1)
     cache_similarity: float = Field(default=0.95, ge=0.0, le=1.0)
+    # Per session. An address may send three times as many.
+    chat_limit_per_minute: int = Field(default=20, ge=1)
 
     langfuse_public_key: str = ""
     langfuse_secret_key: SecretStr = SecretStr("")

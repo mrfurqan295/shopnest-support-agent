@@ -15,7 +15,7 @@ import pytest
 from openai import APITimeoutError, BadRequestError
 from pydantic import BaseModel
 
-from support_agent import llm
+from support_agent import db, llm
 from support_agent.config import get_settings
 from support_agent.schemas import AssistantTurn, ToolCall, Usage
 from tests.conftest import LlmStub
@@ -186,6 +186,20 @@ def test_budget_guard_blocks_calls_past_the_limit(stub: LlmStub) -> None:
         llm.chat([{"role": "user", "content": "hi"}], feature="chat")
 
     assert stub.calls == []
+
+
+def test_the_spend_can_be_kept_in_the_database(
+    stub: LlmStub, database: None, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A host that clears the disk on every restart would also clear the budget."""
+    monkeypatch.setenv("USAGE_IN_DATABASE", "true")
+    get_settings.cache_clear()
+    with db.transaction() as conn:
+        conn.execute("DELETE FROM usage_log")
+    stub.queue(stub.reply("ok", prompt_tokens=1_000_000, completion_tokens=0))
+    llm.chat([{"role": "user", "content": "hi"}], feature="chat")
+    assert llm.total_spend_usd() == pytest.approx(0.15)
+    assert not get_settings().usage_log_path.exists()
 
 
 def test_budget_guard_warns_before_the_limit(caplog: pytest.LogCaptureFixture) -> None:

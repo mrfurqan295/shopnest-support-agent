@@ -19,9 +19,11 @@ from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
+from app.limits import WINDOW_SECONDS, RateLimiter
 from app.sessions import Session, SessionStore
 from support_agent import actions, db, embeddings, observability
 from support_agent.agent.pipeline import respond
+from support_agent.config import get_settings
 from support_agent.guardrails.pii import RedactingFormatter, redact_cards
 from support_agent.retrieval import rerank
 from support_agent.schemas import ActionResult, AgentEvent
@@ -31,8 +33,13 @@ logger = logging.getLogger(__name__)
 INDEX_PAGE = Path(__file__).parent / "static" / "index.html"
 COOKIE = "session"
 PICKER_SIZE = 10
+# A new session is one click away, so an address has a limit too. It is higher,
+# because an office or a tunnel shares one address.
+SESSIONS_PER_ADDRESS = 3
+LOGINS_PER_MINUTE = 30
 
 sessions = SessionStore()
+limiter = RateLimiter()
 
 
 def _warm_up() -> None:
@@ -91,6 +98,19 @@ def current_session(session: Annotated[str | None, Cookie()] = None) -> Session:
 CurrentSession = Annotated[Session, Depends(current_session)]
 
 
+def _address(request: Request) -> str:
+    return request.client.host if request.client else "unknown"
+
+
+def _limit(key: str, per_minute: int) -> None:
+    if not limiter.allow(key, per_minute):
+        raise HTTPException(
+            429,
+            "Too many messages. Please wait a minute.",
+            headers={"Retry-After": str(WINDOW_SECONDS)},
+        )
+
+
 @app.get("/", include_in_schema=False)
 async def index() -> FileResponse:
     return FileResponse(INDEX_PAGE)
@@ -122,6 +142,7 @@ async def log_in(
     session: Annotated[str | None, Cookie()] = None,
 ) -> dict[str, Any]:
     """Start a new conversation as this customer."""
+    _limit(f"login {_address(request)}", LOGINS_PER_MINUTE)
     customer = await run_in_threadpool(
         db.fetch_one, "SELECT id, name FROM customers WHERE id = %s", (body.customer_id,)
     )
@@ -139,7 +160,10 @@ async def log_in(
 
 
 @app.post("/chat")
-async def chat(body: ChatBody, session: CurrentSession) -> StreamingResponse:
+async def chat(body: ChatBody, request: Request, session: CurrentSession) -> StreamingResponse:
+    per_minute = get_settings().chat_limit_per_minute
+    _limit(f"session {request.cookies[COOKIE]}", per_minute)
+    _limit(f"address {_address(request)}", per_minute * SESSIONS_PER_ADDRESS)
     # A plain generator, so the server runs it in a thread and other requests go on.
     return StreamingResponse(
         _event_stream(body.message, session),

@@ -26,6 +26,7 @@ from openai import (
 )
 from pydantic import BaseModel, ValidationError
 
+from support_agent import db
 from support_agent.config import REFERENCE_MODEL, get_price, get_settings
 from support_agent.observability import Step, end_generation, start_generation
 from support_agent.prompts import render_prompt
@@ -121,8 +122,20 @@ def reference_cost_usd(prompt_tokens: int, completion_tokens: int) -> float:
     return cost_usd(REFERENCE_MODEL, prompt_tokens, completion_tokens)
 
 
+_LOG_USAGE = """
+INSERT INTO usage_log
+    (timestamp, feature, model, prompt_tokens, completion_tokens, latency_ms, cost_usd, estimated)
+VALUES (%(timestamp)s, %(feature)s, %(model)s, %(prompt_tokens)s, %(completion_tokens)s,
+        %(latency_ms)s, %(cost_usd)s, %(estimated)s)
+"""
+
+
 def log_usage(usage: Usage) -> None:
-    """Append one JSON line to data/usage_log.jsonl."""
+    """Append one JSON line to data/usage_log.jsonl, or one row to the database."""
+    if get_settings().usage_in_database:
+        with db.transaction() as conn:
+            conn.execute(_LOG_USAGE, usage.model_dump())
+        return
     path = get_settings().usage_log_path
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("a", encoding="utf-8") as handle:
@@ -131,6 +144,9 @@ def log_usage(usage: Usage) -> None:
 
 def total_spend_usd() -> float:
     """Sum of estimated cost across the whole usage log."""
+    if get_settings().usage_in_database:
+        row = db.fetch_one("SELECT coalesce(sum(cost_usd), 0) AS spent FROM usage_log")
+        return row["spent"] if row else 0.0
     path = get_settings().usage_log_path
     if not path.is_file():
         return 0.0
