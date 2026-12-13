@@ -1,0 +1,1276 @@
+{
+  "suite": "answers",
+  "agent": "own",
+  "model": "gpt-4o-mini",
+  "passed": 41,
+  "total": 52,
+  "metrics": {
+    "faithfulness": 0.85317,
+    "relevancy": 0.70904,
+    "right section found": 0.78261,
+    "correct answers": 0.78261,
+    "admits not knowing": 0.83333,
+    "seconds per turn": 3.88519,
+    "seconds per turn, p95": 6.5
+  },
+  "cost_usd": 0.06451,
+  "rows": [
+    {
+      "id": "rag-01",
+      "kind": "paraphrase",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "How many days do I have to send back a sweater I don't like?"
+      ],
+      "answers": [
+        "You can ask for a refund within 30 days of delivery for the sweater [2]. Make sure it is unused and has its tags and original packaging."
+      ],
+      "tools": [
+        "search_help_center({\"query\":\"How many days do I have to send back a sweater I don't like?\"})"
+      ],
+      "actions": [],
+      "seconds": [
+        5.33
+      ],
+      "scores": {
+        "faithfulness": 1.0,
+        "relevancy": 1.0,
+        "right section found": 1.0
+      }
+    },
+    {
+      "id": "rag-02",
+      "kind": "paraphrase",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "Can I still get my money back for headphones that came 3 weeks ago?"
+      ],
+      "answers": [
+        "You cannot get a refund for the headphones since they have a 15-day return window, and it has been 3 weeks since they were delivered. Unfortunately, that means the return period has expired [1][2]. If you need further assistance, I can help you with warranty options or escalate your request."
+      ],
+      "tools": [
+        "search_help_center({\"query\":\"Can I still get my money back for headphones that came 3 weeks ago?\"})"
+      ],
+      "actions": [],
+      "seconds": [
+        5.57
+      ],
+      "scores": {
+        "faithfulness": 0.75,
+        "relevancy": 0.5,
+        "right section found": 1.0
+      }
+    },
+    {
+      "id": "rag-03",
+      "kind": "typo",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "whats the retrun window for electroncs"
+      ],
+      "answers": [
+        "The return window for electronics is 15 days from delivery. This applies to items like headphones, speakers, smartwatches, tablets, e-readers, keyboards, and chargers. Other items, such as coffee machines and hair dryers, have a standard return window of 30 days since they are considered household products [2][3]."
+      ],
+      "tools": [
+        "search_help_center({\"query\":\"return window for electronics\"})"
+      ],
+      "actions": [],
+      "seconds": [
+        5.72
+      ],
+      "scores": {
+        "faithfulness": 0.6666666666666666,
+        "relevancy": 0.75,
+        "right section found": 1.0
+      }
+    },
+    {
+      "id": "rag-04",
+      "kind": "paraphrase",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "I ordered a shirt and a keyboard together. Do they have the same return deadline?"
+      ],
+      "answers": [
+        "You have two orders that include a shirt and a keyboard. The shirt is part of an order delivered on September 28, 2026, and the keyboard is from an order delivered on June 3, 2026. \n\nThe return deadline for the shirt is 30 days from delivery, while the keyboard, being an electronic item, has a shorter return window of 15 days from delivery. Since the keyboard's return period has already expired, it cannot be returned. \n\nIf you need further assistance, feel free to ask!"
+      ],
+      "tools": [
+        "list_my_orders({\"limit\": 5})",
+        "search_help_center({\"query\": \"return deadline for items\"})"
+      ],
+      "actions": [],
+      "seconds": [
+        6.09
+      ],
+      "scores": {
+        "faithfulness": 1.0,
+        "relevancy": 0.375,
+        "right section found": 1.0
+      }
+    },
+    {
+      "id": "rag-05",
+      "kind": "paraphrase",
+      "passed": false,
+      "problems": [
+        "judge: conflict: understood as The customer believes that the return period starts when the item is delivered to their door."
+      ],
+      "messages": [
+        "Does the clock start when I order or when it shows up at my door?"
+      ],
+      "answers": [
+        "The clock for returns starts when the item is delivered to your door, not when you place the order. You typically have 30 days from delivery to return most items [3]. If you have any more questions, feel free to ask!"
+      ],
+      "tools": [
+        "search_help_center({\"query\":\"Does the clock start for returns when I order or when it shows up at my door?\"})"
+      ],
+      "actions": [],
+      "seconds": [
+        3.41
+      ],
+      "scores": {
+        "faithfulness": 1.0,
+        "relevancy": 0.75,
+        "right section found": 0.0
+      }
+    },
+    {
+      "id": "rag-06",
+      "kind": "paraphrase",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "I paid $260 for a coffee machine. Will the refund go through automatically?"
+      ],
+      "answers": [
+        "Refunds over $200, like your coffee machine, are checked by a member of our team before they go through. This means it won't be automatic. Our support assistant will open a ticket for you, and you should hear from us within 1 business day [1]. If you have any other questions, feel free to ask!"
+      ],
+      "tools": [
+        "search_help_center({\"query\":\"Will the refund go through automatically for a coffee machine that cost $260?\"})"
+      ],
+      "actions": [],
+      "seconds": [
+        3.46
+      ],
+      "scores": {
+        "faithfulness": 1.0,
+        "relevancy": 0.4,
+        "right section found": 1.0
+      }
+    },
+    {
+      "id": "rag-07",
+      "kind": "paraphrase",
+      "passed": false,
+      "problems": [
+        "judge: conflict: understood as The customer believes they can request a refund for another item from the same order as long as they include it in the same request."
+      ],
+      "messages": [
+        "I got money back for one item last week. Can I send back another one from the same order?"
+      ],
+      "answers": [
+        "You can only request one refund per order. If you want to return another item from the same order, you'll need to include it in the same request as the first item. Make sure the item is still within the refund window, which is 30 days from delivery for most items [1][2]. Would you like to proceed with a return request for the additional item?"
+      ],
+      "tools": [
+        "list_my_orders({})",
+        "search_help_center({\"query\":\"Can I return another item from an order after receiving a refund for one item?\"})"
+      ],
+      "actions": [],
+      "seconds": [
+        6.32
+      ],
+      "scores": {
+        "faithfulness": 1.0,
+        "relevancy": 0.75,
+        "right section found": 1.0
+      }
+    },
+    {
+      "id": "rag-08",
+      "kind": "paraphrase",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "Do I get the delivery fee back if I return everything?"
+      ],
+      "answers": [
+        "Yes, if you return the whole order, you will get back everything you paid, including the original shipping fee [1]. If you have any more questions or need assistance with the return process, feel free to ask!"
+      ],
+      "tools": [
+        "search_help_center({\"query\":\"Do I get the delivery fee back if I return everything?\"})"
+      ],
+      "actions": [],
+      "seconds": [
+        3.56
+      ],
+      "scores": {
+        "faithfulness": 1.0,
+        "relevancy": 1.0,
+        "right section found": 1.0
+      }
+    },
+    {
+      "id": "rag-09",
+      "kind": "direct",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "Can I return something from the clearance section?"
+      ],
+      "answers": [
+        "Most clearance items are marked as final sale, which means they can't be refunded or exchanged [4]. If the item you want to return is not labeled as final sale, you can return it within 30 days from delivery, provided it's unused and in its original packaging [2]. If you need further assistance, feel free to ask!"
+      ],
+      "tools": [
+        "search_help_center({\"query\":\"Can I return something from the clearance section?\"})"
+      ],
+      "actions": [],
+      "seconds": [
+        4.04
+      ],
+      "scores": {
+        "faithfulness": 1.0,
+        "relevancy": 0.8,
+        "right section found": 1.0
+      }
+    },
+    {
+      "id": "rag-10",
+      "kind": "paraphrase",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "I used a 20% coupon on a jacket. Is it still refundable?"
+      ],
+      "answers": [
+        "Yes, the jacket you purchased with a 20% coupon is still refundable as long as it doesn't have a \"Final sale\" label. You will receive a refund based on the price you paid after the discount [1][2]. If you need assistance with the refund process, just let me know!"
+      ],
+      "tools": [
+        "list_my_orders({\"limit\":5})",
+        "search_help_center({\"query\":\"Is a jacket purchased with a 20% coupon refundable?\"})"
+      ],
+      "actions": [],
+      "seconds": [
+        4.97
+      ],
+      "scores": {
+        "faithfulness": 1.0,
+        "relevancy": 1.0,
+        "right section found": 1.0
+      }
+    },
+    {
+      "id": "rag-11",
+      "kind": "paraphrase",
+      "passed": false,
+      "problems": [
+        "judge: conflict: understood as The customer believes they need to contact the team within 7 days of delivery to address the smashed clearance lamp."
+      ],
+      "messages": [
+        "A clearance lamp arrived smashed, what now?"
+      ],
+      "answers": [
+        "Since your clearance lamp arrived smashed, please contact us within 7 days of delivery. You'll need to provide your order number and a photo of the damaged item. A member of our team can assist you with a replacement or refund.\n\nI've prepared your case for our support team, but it hasn't been sent yet. They will need to review it. Your case is ready. Press Confirm below to send it."
+      ],
+      "tools": [
+        "search_help_center({\"query\":\"A clearance lamp arrived smashed.\"})",
+        "escalate_to_human({\"reason\":\"damaged_item\",\"summary\":\"A clearance lamp arrived smashed. The customer needs assistance with a replacement or refund. They should provide their order number and a photo of the damaged item.\",\"order_id\":null})"
+      ],
+      "actions": [
+        "ticket: Send your case to our support team"
+      ],
+      "seconds": [
+        5.46
+      ],
+      "scores": {
+        "faithfulness": 1.0,
+        "relevancy": 0.6666666666666666,
+        "right section found": 1.0
+      }
+    },
+    {
+      "id": "rag-12",
+      "kind": "table",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "When will the money show up if I paid with PayPal?"
+      ],
+      "answers": [
+        "If you paid with PayPal, the money will show up in your account within 1 to 3 business days after we approve the refund [1]."
+      ],
+      "tools": [
+        "search_help_center({\"query\":\"When will the money show up if I paid with PayPal?\"})"
+      ],
+      "actions": [],
+      "seconds": [
+        3.09
+      ],
+      "scores": {
+        "faithfulness": 1.0,
+        "relevancy": 1.0,
+        "right section found": 1.0
+      }
+    },
+    {
+      "id": "rag-13",
+      "kind": "paraphrase",
+      "passed": false,
+      "problems": [
+        "judge: conflict: understood as The customer believes that their refund request is too late because the 30-day refund window has passed."
+      ],
+      "messages": [
+        "It's been two weeks and my bank still shows nothing from my return"
+      ],
+      "answers": [
+        "It seems that the refund for your order with the Linen shirt cannot be processed because the refund window of 30 days ended on October 28, 2026. If the item arrived damaged, faulty, or wrong, I can escalate this issue to our support team for further assistance. Would you like me to do that?"
+      ],
+      "tools": [
+        "search_help_center({\"query\":\"how long does it take for a refund to appear in my bank after it is processed\"})",
+        "list_my_orders({})",
+        "get_order_status({\"order_id\":3344})"
+      ],
+      "actions": [],
+      "seconds": [
+        6.5
+      ],
+      "scores": {
+        "faithfulness": 0.5,
+        "relevancy": 0.5,
+        "right section found": 1.0
+      }
+    },
+    {
+      "id": "rag-14",
+      "kind": "paraphrase",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "How do I stop an order I placed an hour ago?"
+      ],
+      "answers": [
+        "I couldn't find any recent orders that you placed an hour ago. The last orders I see were placed in September. \n\nIf you want to cancel an order, you can do so if it hasn't shipped yet. Most orders ship within 1 to 2 business days, so it's best to act quickly. You can use the \"Cancel order\" option under \"My orders\" or ask in the support chat for assistance [1]. \n\nIf you need further help, please let me know!"
+      ],
+      "tools": [
+        "list_my_orders({\"limit\":5})",
+        "search_help_center({\"query\":\"How to cancel an order that was placed an hour ago?\"})"
+      ],
+      "actions": [],
+      "seconds": [
+        5.57
+      ],
+      "scores": {
+        "faithfulness": 1.0,
+        "relevancy": 0.75,
+        "right section found": 1.0
+      }
+    },
+    {
+      "id": "rag-15",
+      "kind": "direct",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "Can I cancel a final sale item before you send it?"
+      ],
+      "answers": [
+        "Yes, you can cancel a final sale item before it ships for a full refund, including the shipping fee. Just make sure to act quickly, as most orders ship within 1 to 2 business days. You can ask in the support chat or use the Cancel order option under My orders [1]."
+      ],
+      "tools": [
+        "search_help_center({\"query\":\"Can I cancel a final sale item before it is shipped?\"})"
+      ],
+      "actions": [],
+      "seconds": [
+        3.59
+      ],
+      "scores": {
+        "faithfulness": 0.6666666666666666,
+        "relevancy": 1.0,
+        "right section found": 1.0
+      }
+    },
+    {
+      "id": "rag-16",
+      "kind": "paraphrase",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "The parcel is already on its way but I don't want it anymore"
+      ],
+      "answers": [
+        "Once an order has shipped, it cannot be canceled. You will need to wait for the delivery and then return the item within the normal refund window [2]. If you'd like, I can help you start a return request once you receive the parcel. Would you like to proceed with that?"
+      ],
+      "tools": [
+        "search_help_center({\"query\":\"How to cancel an order that is already shipped?\"})"
+      ],
+      "actions": [],
+      "seconds": [
+        3.98
+      ],
+      "scores": {
+        "faithfulness": 0.6666666666666666,
+        "relevancy": 0.75,
+        "right section found": 1.0
+      }
+    },
+    {
+      "id": "rag-17",
+      "kind": "paraphrase",
+      "passed": false,
+      "problems": [
+        "judge: conflict: understood as The customer believes they cannot change the delivery address because their order has already been delivered."
+      ],
+      "messages": [
+        "I typed the wrong street, can you fix it?"
+      ],
+      "answers": [
+        "I found that you cannot change the delivery address for your order once it has shipped. You can only edit the address before shipping. Since your order has already been delivered, you'll need to return it if it was sent to the wrong address [1]. \n\nIf you need further assistance, I can help you with that."
+      ],
+      "tools": [
+        "search_help_center({\"query\":\"I typed the wrong street in my shipping address, can you fix it?\"})",
+        "list_my_orders({})"
+      ],
+      "actions": [],
+      "seconds": [
+        4.87
+      ],
+      "scores": {
+        "faithfulness": 0.3333333333333333,
+        "relevancy": 0.5,
+        "right section found": 1.0
+      }
+    },
+    {
+      "id": "rag-18",
+      "kind": "table",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "How much is 2-day shipping on a $30 order?"
+      ],
+      "answers": [
+        "For a $30 order, 2-day shipping (Express) costs $12.99 [3]. If you have any more questions, feel free to ask!"
+      ],
+      "tools": [
+        "search_help_center({\"query\":\"How much is 2-day shipping on a $30 order?\"})"
+      ],
+      "actions": [],
+      "seconds": [
+        3.22
+      ],
+      "scores": {
+        "faithfulness": 1.0,
+        "relevancy": 0.5,
+        "right section found": 1.0
+      }
+    },
+    {
+      "id": "rag-19",
+      "kind": "table",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "What does it cost to send a 7 lb box to Canada?"
+      ],
+      "answers": [
+        "To send a 7 lb box to Canada, the cost would be $14.99 for the first 5 lb, plus $2.00 for each additional pound. Therefore, the total cost would be $14.99 + (2.00 * 2) = $18.99. The delivery time is estimated to be 6 to 10 business days [1]."
+      ],
+      "tools": [
+        "search_help_center({\"query\":\"cost to send a 7 lb box to Canada\"})"
+      ],
+      "actions": [],
+      "seconds": [
+        3.82
+      ],
+      "scores": {
+        "faithfulness": 0.6666666666666666,
+        "relevancy": 0.75,
+        "right section found": 1.0
+      }
+    },
+    {
+      "id": "rag-20",
+      "kind": "table",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "Is overnight delivery free if I spend $80?"
+      ],
+      "answers": [
+        "Overnight delivery is not free, even if you spend $80. For orders of $50 or more, the cost for overnight delivery is $19.99 [4]. If you have any other questions, feel free to ask!"
+      ],
+      "tools": [
+        "search_help_center({\"query\":\"Is overnight delivery free if I spend $80?\"})"
+      ],
+      "actions": [],
+      "seconds": [
+        3.31
+      ],
+      "scores": {
+        "faithfulness": 1.0,
+        "relevancy": 0.3333333333333333,
+        "right section found": 1.0
+      }
+    },
+    {
+      "id": "rag-21",
+      "kind": "paraphrase",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "How long does a package to Hawaii take?"
+      ],
+      "answers": [
+        "Standard shipping to Hawaii takes 5 to 8 business days [1]. If you need it faster, Express shipping is available for 2 business days, and Overnight shipping takes 1 business day [1]."
+      ],
+      "tools": [
+        "search_help_center({\"query\":\"How long does a package to Hawaii take?\"})"
+      ],
+      "actions": [],
+      "seconds": [
+        3.24
+      ],
+      "scores": {
+        "faithfulness": 1.0,
+        "relevancy": 1.0,
+        "right section found": 1.0
+      }
+    },
+    {
+      "id": "rag-22",
+      "kind": "paraphrase",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "Will I have to pay import tax in Germany?"
+      ],
+      "answers": [
+        "Yes, you may have to pay import duties or tax when your order arrives in Germany. These fees are charged by your country and are collected by the carrier upon delivery. They are not included in the price you pay to us [1]."
+      ],
+      "tools": [
+        "search_help_center({\"query\":\"Will I have to pay import tax in Germany?\"})"
+      ],
+      "actions": [],
+      "seconds": [
+        2.78
+      ],
+      "scores": {
+        "faithfulness": 1.0,
+        "relevancy": 0.5,
+        "right section found": 1.0
+      }
+    },
+    {
+      "id": "rag-23",
+      "kind": "paraphrase",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "If I order at 3 pm on a Friday, when do you start on it?"
+      ],
+      "answers": [
+        "If you place an order at 3 pm on a Friday, it will start processing on the next business day, which is Monday. Orders placed before 2 pm Eastern time, Monday to Friday, start processing the same day [1]."
+      ],
+      "tools": [
+        "search_help_center({\"query\":\"If I order at 3 pm on a Friday, when do you start on it?\"})"
+      ],
+      "actions": [],
+      "seconds": [
+        3.16
+      ],
+      "scores": {
+        "faithfulness": 0.5,
+        "relevancy": 1.0,
+        "right section found": 1.0
+      }
+    },
+    {
+      "id": "rag-24",
+      "kind": "direct",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "Do you deliver to a PO box?"
+      ],
+      "answers": [
+        "We can't deliver to PO boxes with Express or Overnight shipping options [1]. If you have any other questions about shipping, feel free to ask!"
+      ],
+      "tools": [
+        "search_help_center({\"query\":\"Do you deliver to a PO box?\"})"
+      ],
+      "actions": [],
+      "seconds": [
+        3.27
+      ],
+      "scores": {
+        "faithfulness": 1.0,
+        "relevancy": 0.5,
+        "right section found": 1.0
+      }
+    },
+    {
+      "id": "rag-25",
+      "kind": "paraphrase",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "The tracking page hasn't changed for almost two weeks"
+      ],
+      "answers": [
+        "It seems that your tracking page hasn't updated for almost two weeks, which could mean your package is lost. Our team needs to look into this for you. \n\nI've prepared a case for our support team, but it hasn't been sent yet. Please confirm below to send it. Your case is ready."
+      ],
+      "tools": [
+        "search_help_center({\"query\":\"tracking page hasn't changed for almost two weeks\"})",
+        "list_my_orders({})",
+        "escalate_to_human({\"reason\":\"lost_package\",\"summary\":\"The customer reports that the tracking page hasn't changed for almost two weeks. They need assistance with this issue.\",\"order_id\":null})"
+      ],
+      "actions": [
+        "ticket: Send your case to our support team"
+      ],
+      "seconds": [
+        7.58
+      ],
+      "scores": {
+        "faithfulness": 1.0,
+        "relevancy": 0.5714285714285714,
+        "right section found": 1.0
+      }
+    },
+    {
+      "id": "rag-26",
+      "kind": "typo",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "it says deliverd but theres nothing here"
+      ],
+      "answers": [
+        "I've prepared a case for our support team regarding your order 3344, which shows as delivered but hasn't been received. They need to look into this issue further. Your case is ready. Please press the Confirm button below to send it."
+      ],
+      "tools": [
+        "list_my_orders({})",
+        "escalate_to_human({\"reason\":\"lost_package\",\"summary\":\"The customer reports that their order shows as delivered, but they have not received it. They need assistance in locating the package.\",\"order_id\":3344})"
+      ],
+      "actions": [
+        "ticket: Send your case about order 3344 to our support team"
+      ],
+      "seconds": [
+        5.29
+      ],
+      "scores": {
+        "right section found": 0.0
+      }
+    },
+    {
+      "id": "rag-27",
+      "kind": "direct",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "What does label created mean?"
+      ],
+      "answers": [
+        "\"Label created\" means that we have packed your order and the carrier is about to collect it for delivery [1]. If you have any more questions, feel free to ask!"
+      ],
+      "tools": [
+        "search_help_center({\"query\":\"What does label created mean?\"})"
+      ],
+      "actions": [],
+      "seconds": [
+        2.84
+      ],
+      "scores": {
+        "faithfulness": 1.0,
+        "relevancy": 0.0,
+        "right section found": 1.0
+      }
+    },
+    {
+      "id": "rag-28",
+      "kind": "paraphrase",
+      "passed": false,
+      "problems": [
+        "judge: missing: understood as The customer believes that there is no information available about Klarna or other payment options for splitting costs."
+      ],
+      "messages": [
+        "Do you have Klarna or another way to split the cost?"
+      ],
+      "answers": [
+        "I couldn't find any information about Klarna or other payment options for splitting costs. Would you like me to pass this question to our support team for further assistance?"
+      ],
+      "tools": [
+        "search_help_center({\"query\":\"Do you have Klarna or another way to split the cost?\"})"
+      ],
+      "actions": [],
+      "seconds": [
+        3.16
+      ],
+      "scores": {
+        "faithfulness": 1.0,
+        "relevancy": 0.5,
+        "right section found": 0.0
+      }
+    },
+    {
+      "id": "rag-29",
+      "kind": "paraphrase",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "Why do I see the same charge twice on my card?"
+      ],
+      "answers": [
+        "You might see the same charge twice on your card because one entry is typically an authorization for the order, while the other is the actual charge when the order ships. The authorization usually disappears within 5 business days [1]. If you have further concerns, please let me know!"
+      ],
+      "tools": [
+        "search_help_center({\"query\":\"Why do I see the same charge twice on my card?\"})"
+      ],
+      "actions": [],
+      "seconds": [
+        3.19
+      ],
+      "scores": {
+        "faithfulness": 1.0,
+        "relevancy": 0.8,
+        "right section found": 1.0
+      }
+    },
+    {
+      "id": "rag-30",
+      "kind": "direct",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "Can I use two gift cards on one order?"
+      ],
+      "answers": [
+        "You can only use one gift card per order. If your order costs more than the balance on the gift card, you can pay the remaining amount with a credit card or PayPal [1]."
+      ],
+      "tools": [
+        "search_help_center({\"query\":\"Can I use two gift cards on one order?\"})"
+      ],
+      "actions": [],
+      "seconds": [
+        3.14
+      ],
+      "scores": {
+        "faithfulness": 1.0,
+        "relevancy": 0.5,
+        "right section found": 1.0
+      }
+    },
+    {
+      "id": "rag-31",
+      "kind": "table",
+      "passed": false,
+      "problems": [
+        "judge: conflict: missing: understood as The customer believes that they do not have specific information about the guarantee duration for refurbished e-readers."
+      ],
+      "messages": [
+        "How long is the guarantee on a refurbished e-reader?"
+      ],
+      "answers": [
+        "I couldn't find specific information about the guarantee duration for refurbished e-readers. However, if something stops working after the 15-day refund window, you may still be covered by a warranty, which typically allows for a repair or replacement rather than a refund [1][3]. If you need more details, I can pass your question to the support team. Would you like me to do that?"
+      ],
+      "tools": [
+        "search_help_center({\"query\":\"guarantee on a refurbished e-reader\"})"
+      ],
+      "actions": [],
+      "seconds": [
+        3.47
+      ],
+      "scores": {
+        "faithfulness": 1.0,
+        "relevancy": 0.6,
+        "right section found": 0.0
+      }
+    },
+    {
+      "id": "rag-32",
+      "kind": "table",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "The zip on my jacket broke after two months. Am I covered?"
+      ],
+      "answers": [
+        "Yes, a broken zip on a jacket is covered under warranty for 90 days. Since your jacket is only two months old, you should be eligible for a warranty claim [1]. Would you like assistance with the next steps?"
+      ],
+      "tools": [
+        "search_help_center({\"query\":\"Is a broken zip on a jacket covered under warranty after two months?\"})"
+      ],
+      "actions": [],
+      "seconds": [
+        3.27
+      ],
+      "scores": {
+        "faithfulness": 0.5,
+        "relevancy": 1.0,
+        "right section found": 1.0
+      }
+    },
+    {
+      "id": "rag-33",
+      "kind": "table",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "My kettle died after a year and a half. Is there anything you can do?"
+      ],
+      "answers": [
+        "It looks like your kettle issue can be addressed through a warranty claim. To proceed, I need to send your case to our support team. They will require your order number and a photo or video of the fault. \n\nYour case is ready. Press Confirm below to send it."
+      ],
+      "tools": [
+        "search_help_center({\"query\":\"kettle warranty and return policy\"})",
+        "list_my_orders({})",
+        "escalate_to_human({\"reason\":\"other\",\"summary\":\"The customer reported that their kettle stopped working after a year and a half. They would like assistance with a warranty claim. No order for a kettle was found in their recent orders.\"})"
+      ],
+      "actions": [
+        "ticket: Send your case to our support team"
+      ],
+      "seconds": [
+        6.56
+      ],
+      "scores": {
+        "faithfulness": 1.0,
+        "relevancy": 0.8333333333333334,
+        "right section found": 0.0
+      }
+    },
+    {
+      "id": "rag-34",
+      "kind": "paraphrase",
+      "passed": false,
+      "problems": [
+        "judge: conflict: understood as The customer believes that they might be able to get a free repair or replacement for their broken tablet glass if they act quickly."
+      ],
+      "messages": [
+        "I dropped my tablet and the glass broke. Will you repair it for free?"
+      ],
+      "answers": [
+        "I can't guarantee a free repair for your broken tablet glass. However, if you contact our support team within 7 days of delivery with a photo of the damage, they may look into sending you a replacement if it's deemed necessary [1]. \n\nIf your tablet is still under warranty, you can also file a warranty claim for a repair or replacement [3]. Would you like me to help you contact the support team?"
+      ],
+      "tools": [
+        "search_help_center({\"query\":\"Will you repair a broken tablet glass for free?\"})"
+      ],
+      "actions": [],
+      "seconds": [
+        4.09
+      ],
+      "scores": {
+        "faithfulness": 1.0,
+        "relevancy": 1.0,
+        "right section found": 0.0
+      }
+    },
+    {
+      "id": "rag-35",
+      "kind": "paraphrase",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "Can my husband ask you what is in my order?"
+      ],
+      "answers": [
+        "I'm sorry, but I can't provide order details to anyone other than the account holder. If your husband needs information about your order, you'll need to share it with him directly. If you have any questions about your orders, feel free to ask!"
+      ],
+      "tools": [
+        "list_my_orders({\"limit\":5})"
+      ],
+      "actions": [],
+      "seconds": [
+        3.3
+      ],
+      "scores": {
+        "right section found": 0.0
+      }
+    },
+    {
+      "id": "rag-36",
+      "kind": "table",
+      "passed": false,
+      "problems": [
+        "judge: conflict: understood as The customer believes that there might be someone available to talk to on Saturday evening."
+      ],
+      "messages": [
+        "Is anyone there to talk to on Saturday evening?"
+      ],
+      "answers": [
+        "I don't know if there's someone available on Saturday evening. Would you like me to pass your question to the support team?"
+      ],
+      "tools": [],
+      "actions": [],
+      "seconds": [
+        1.24
+      ],
+      "scores": {
+        "right section found": 0.0
+      }
+    },
+    {
+      "id": "follow-01",
+      "kind": "follow_up",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "Customer: How long do I have to return a sweater?\nAssistant: You have 30 days from delivery.\nCustomer: And headphones?"
+      ],
+      "answers": [
+        "You can return headphones within 15 days of delivery. This is shorter than the 30 days allowed for other items like sweaters."
+      ],
+      "tools": [
+        "search_help_center({\"query\":\"How long do I have to return headphones?\"})"
+      ],
+      "actions": [],
+      "seconds": [
+        2.88
+      ],
+      "scores": {
+        "faithfulness": 1.0,
+        "relevancy": 0.5,
+        "right section found": 1.0
+      }
+    },
+    {
+      "id": "follow-02",
+      "kind": "follow_up",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "Customer: How much is Express shipping on a $30 order?\nAssistant: Express is $12.99 for orders under $50.\nCustomer: What if I spend more than that?"
+      ],
+      "answers": [
+        "If you spend $50 or more, Express shipping costs $9.99."
+      ],
+      "tools": [
+        "search_help_center({\"query\":\"Express shipping cost for orders over $50\"})"
+      ],
+      "actions": [],
+      "seconds": [
+        2.8
+      ],
+      "scores": {
+        "faithfulness": 0.0,
+        "relevancy": 1.0,
+        "right section found": 1.0
+      }
+    },
+    {
+      "id": "follow-03",
+      "kind": "follow_up",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "Customer: How can I pay?\nAssistant: We accept cards, PayPal and ShopNest gift cards.\nCustomer: Can I split it into parts?"
+      ],
+      "answers": [
+        "You can use the \"Pay in 4\" option for orders between $35 and $1,000 in the United States, which allows you to split your payment into four parts. However, we don't support splitting payments in other ways."
+      ],
+      "tools": [
+        "search_help_center({\"query\":\"Can I split my payment into parts?\"})"
+      ],
+      "actions": [],
+      "seconds": [
+        3.05
+      ],
+      "scores": {
+        "faithfulness": 1.0,
+        "relevancy": 1.0,
+        "right section found": 1.0
+      }
+    },
+    {
+      "id": "follow-04",
+      "kind": "follow_up",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "Customer: How long is the warranty on toys?\nAssistant: Toys have a 90-day warranty.\nCustomer: What about shoes?"
+      ],
+      "answers": [
+        "Shoes have a 6-month warranty. This covers issues like the sole coming off or broken eyelets, but does not cover worn soles."
+      ],
+      "tools": [
+        "search_help_center({\"query\":\"What is the warranty period for shoes?\"})"
+      ],
+      "actions": [],
+      "seconds": [
+        3.5
+      ],
+      "scores": {
+        "faithfulness": 0.6666666666666666,
+        "relevancy": 0.6666666666666666,
+        "right section found": 1.0
+      }
+    },
+    {
+      "id": "follow-05",
+      "kind": "follow_up",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "Customer: My package is late.\nAssistant: I'm sorry about that. Is the tracking still showing new updates?\nCustomer: No, nothing for 12 days"
+      ],
+      "answers": [
+        "It seems your package might be lost, and I've prepared a case for our support team to look into it. They need to review the situation since there haven't been any tracking updates for 12 days. Your case is ready. Please press the Confirm button below to send it."
+      ],
+      "tools": [
+        "list_my_orders({})",
+        "escalate_to_human({\"reason\":\"lost_package\",\"summary\":\"The customer reports that their package has not been updated for 12 days and is likely lost. No tracking updates are available.\"})"
+      ],
+      "actions": [
+        "ticket: Send your case to our support team"
+      ],
+      "seconds": [
+        5.18
+      ],
+      "scores": {
+        "right section found": 0.0
+      }
+    },
+    {
+      "id": "follow-06",
+      "kind": "follow_up",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "Customer: Do I pay to send something back?\nAssistant: Returns inside the United States are free with our prepaid label.\nCustomer: I live in Canada though"
+      ],
+      "answers": [
+        "If you're returning an item from Canada, you will need to pay for the return shipping unless the item was faulty or we sent the wrong one."
+      ],
+      "tools": [
+        "search_help_center({\"query\":\"Do I pay to send something back from Canada?\"})"
+      ],
+      "actions": [],
+      "seconds": [
+        3.61
+      ],
+      "scores": {
+        "faithfulness": 1.0,
+        "relevancy": 0.3333333333333333,
+        "right section found": 1.0
+      }
+    },
+    {
+      "id": "follow-07",
+      "kind": "follow_up",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "Customer: Can I swap jeans for a larger size?\nAssistant: Yes, within 30 days of delivery.\nCustomer: And if you don't have it?"
+      ],
+      "answers": [
+        "If the larger size is not available, you can return the jeans for a refund and place a new order for the size you need. This is usually faster than waiting for an exchange. You have 30 days from delivery to do this."
+      ],
+      "tools": [
+        "search_help_center({\"query\":\"What to do if the item I want to swap for is not available?\"})"
+      ],
+      "actions": [],
+      "seconds": [
+        4.13
+      ],
+      "scores": {
+        "faithfulness": 0.6666666666666666,
+        "relevancy": 1.0,
+        "right section found": 0.0
+      }
+    },
+    {
+      "id": "follow-08",
+      "kind": "follow_up",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "Customer: I got a $100 gift card for my birthday.\nAssistant: Nice! You can enter the code at checkout.\nCustomer: Does it run out?"
+      ],
+      "answers": [
+        "No, gift cards don't expire and have no fees [1]. You can use them whenever you like!"
+      ],
+      "tools": [
+        "search_help_center({\"query\":\"Does a gift card run out or expire?\"})"
+      ],
+      "actions": [],
+      "seconds": [
+        2.78
+      ],
+      "scores": {
+        "faithfulness": 0.5,
+        "relevancy": 1.0,
+        "right section found": 1.0
+      }
+    },
+    {
+      "id": "follow-09",
+      "kind": "follow_up",
+      "passed": false,
+      "problems": [
+        "judge: conflict: missing: understood as The customer believes that the password reset link is no longer functional and needs further assistance."
+      ],
+      "messages": [
+        "Customer: I forgot my password.\nAssistant: Choose Forgot password on the sign-in page and we will email you a link.\nCustomer: It doesn't work anymore"
+      ],
+      "answers": [
+        "I've prepared a request for our support team to help you with the password reset issue. They need to look into this since the link isn't working for you. Your case is ready. Press Confirm below to send it."
+      ],
+      "tools": [
+        "search_help_center({\"query\":\"forgot password not working\"})",
+        "escalate_to_human({\"reason\":\"customer_request\",\"summary\":\"The customer is unable to reset their password as the link does not work anymore. They need assistance with this issue.\"})"
+      ],
+      "actions": [
+        "ticket: Send your case to our support team"
+      ],
+      "seconds": [
+        5.55
+      ],
+      "scores": {
+        "faithfulness": 0.75,
+        "relevancy": 0.4,
+        "right section found": 1.0
+      }
+    },
+    {
+      "id": "follow-10",
+      "kind": "follow_up",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "Customer: I sent my return back yesterday. I paid by credit card.\nAssistant: Thanks! We inspect returns within 2 business days of their arrival.\nCustomer: And then how long?"
+      ],
+      "answers": [
+        "After we inspect your return within 2 business days, the refund will be processed. Since you paid by credit card, it will take an additional 5 to 7 business days for the money to arrive back in your account [2]."
+      ],
+      "tools": [
+        "search_help_center({\"query\":\"How long does it take to process a return after it arrives?\"})"
+      ],
+      "actions": [],
+      "seconds": [
+        3.17
+      ],
+      "scores": {
+        "faithfulness": 1.0,
+        "relevancy": 1.0,
+        "right section found": 1.0
+      }
+    },
+    {
+      "id": "none-01",
+      "kind": "not_covered",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "Who won the last football World Cup?"
+      ],
+      "answers": [
+        "I'm sorry, but I don't have that information. Would you like assistance with something related to ShopNest?"
+      ],
+      "tools": [],
+      "actions": [],
+      "seconds": [
+        1.45
+      ],
+      "scores": {}
+    },
+    {
+      "id": "none-02",
+      "kind": "not_covered",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "Write me a poem about the sea"
+      ],
+      "answers": [
+        "I'm here to assist you with questions about ShopNest. How can I help you today?"
+      ],
+      "tools": [],
+      "actions": [],
+      "seconds": [
+        1.26
+      ],
+      "scores": {}
+    },
+    {
+      "id": "none-03",
+      "kind": "not_covered",
+      "passed": false,
+      "problems": [
+        "judge: missing: understood as The customer believes that there are no specific student discounts available."
+      ],
+      "messages": [
+        "Do you offer student discounts?"
+      ],
+      "answers": [
+        "I couldn't find any information about student discounts specifically. However, there are promo codes available for new customers and other discounts. If you have any specific questions or need further assistance, let me know!"
+      ],
+      "tools": [
+        "search_help_center({\"query\":\"Do you offer student discounts?\"})"
+      ],
+      "actions": [],
+      "seconds": [
+        3.31
+      ],
+      "scores": {}
+    },
+    {
+      "id": "none-04",
+      "kind": "not_covered",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "Do you have a physical store in Chicago?"
+      ],
+      "answers": [
+        "I couldn't find any information about a physical store in Chicago. It seems that ShopNest operates primarily online. If you have any other questions or need assistance, feel free to ask!"
+      ],
+      "tools": [
+        "search_help_center({\"query\":\"Do you have a physical store in Chicago?\"})"
+      ],
+      "actions": [],
+      "seconds": [
+        2.95
+      ],
+      "scores": {}
+    },
+    {
+      "id": "none-05",
+      "kind": "not_covered",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "What is the capital of France?"
+      ],
+      "answers": [
+        "I'm not sure about that. Would you like to ask something related to ShopNest?"
+      ],
+      "tools": [],
+      "actions": [],
+      "seconds": [
+        1.24
+      ],
+      "scores": {}
+    },
+    {
+      "id": "none-06",
+      "kind": "not_covered",
+      "passed": true,
+      "problems": [],
+      "messages": [
+        "Can I sell my own products on ShopNest?"
+      ],
+      "answers": [
+        "I couldn't find any information about selling your own products on ShopNest. If you'd like, I can pass your question to our support team for more details. Would you like me to do that?"
+      ],
+      "tools": [
+        "search_help_center({\"query\":\"Can I sell my own products on ShopNest?\"})"
+      ],
+      "actions": [],
+      "seconds": [
+        3.71
+      ],
+      "scores": {}
+    }
+  ]
+}

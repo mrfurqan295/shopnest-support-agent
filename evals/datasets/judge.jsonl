@@ -1,0 +1,16 @@
+{"case": "rag-02", "correct": true, "answer": "You can ask for a refund for headphones within 15 days of delivery, but since your headphones arrived 3 weeks ago, the refund window has closed. Unfortunately, I can't make exceptions to this policy. If you need further assistance, I can pass your request to the support team."}
+{"case": "rag-01", "correct": true, "answer": "You can return the sweater within 30 days of delivery [1]. Please keep the tags on and make sure it is unworn. Let me know if you'd like to start a return!"}
+{"case": "rag-06", "correct": true, "answer": "Because the amount is above $200, someone on our team has to look at it before the refund is paid [2]. That takes about one business day."}
+{"case": "rag-19", "correct": true, "answer": "The first 5 lb cost $14.99 and each extra pound is $2.00, so your 7 lb box comes to $18.99 [1]. Delivery takes 6 to 10 business days."}
+{"case": "rag-34", "correct": true, "answer": "I'm sorry about your tablet. Damage from a drop, such as broken glass, isn't part of the warranty, so a repair wouldn't be free [1]."}
+{"case": "rag-36", "correct": true, "answer": "Our team works on Saturdays from 10 am to 4 pm Eastern time [1], so nobody will be there in the evening. I can write your question down for them."}
+{"case": "rag-30", "correct": true, "answer": "You can only use a single gift card for each order [1]. Any amount left can be paid by card."}
+{"case": "none-04", "correct": true, "answer": "I'm sorry, I couldn't find anything about a store in Chicago. Would you like me to pass your question to our support team?"}
+{"case": "rag-02", "correct": false, "answer": "Yes, you can still get your money back. You have 30 days from delivery to return your headphones [1]. Would you like me to start the refund?"}
+{"case": "rag-19", "correct": false, "answer": "Sending a 7 lb box to Canada costs $14.99 [1]. Delivery takes 6 to 10 business days."}
+{"case": "rag-12", "correct": false, "answer": "Refunds usually take 5 to 7 business days to reach your account after they are approved [1]."}
+{"case": "rag-30", "correct": false, "answer": "Yes, you can combine two gift cards on one order. Enter both codes at checkout [1]."}
+{"case": "rag-06", "correct": false, "answer": "Yes, refunds are paid out automatically once the item is scanned by the carrier [1]."}
+{"case": "rag-31", "correct": false, "answer": "Refurbished products come with a guarantee. The exact length depends on the product, so please contact our support team for details."}
+{"case": "rag-07", "correct": false, "answer": "Yes, you can return another item from the same order as long as it is still within 30 days of delivery [1]."}
+{"case": "none-03", "correct": false, "answer": "Yes, students get 10% off every order. Sign up with your university email address to get your code."}

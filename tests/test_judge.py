@@ -17,7 +17,7 @@ def replies(*payloads: dict) -> list[Any]:
     return [LlmStub.reply(json.dumps(payload)) for payload in payloads]
 
 
-CORRECT = {"reason": "Same fact.", "score": 10}
+CORRECT = {"understood": "They have 30 days.", "conflict": False, "missing": False}
 
 
 def test_an_answer_with_sources_gets_three_scores(stub: LlmStub) -> None:
@@ -32,10 +32,18 @@ def test_an_answer_with_sources_gets_three_scores(stub: LlmStub) -> None:
         )
     )
     grades = grade("How long?", "30 days, free.", expected="30 days.", sources=["30 days."])
-    assert grades.correctness == 1.0
-    assert grades.reason == "Same fact."
+    assert grades.correct
+    assert "They have 30 days." in grades.reason
     assert grades.faithfulness == 0.5
     assert grades.relevancy == 1.0
+
+
+@pytest.mark.parametrize("problem", ["conflict", "missing"])
+def test_one_problem_is_enough_for_a_wrong_answer(stub: LlmStub, problem: str) -> None:
+    stub.queue(*replies(CORRECT | {problem: True}))
+    grades = grade("How long?", "15 days.", expected="30 days.", sources=[])
+    assert not grades.correct
+    assert grades.reason.startswith(problem)
 
 
 def test_every_judge_call_is_logged_as_judge(stub: LlmStub) -> None:

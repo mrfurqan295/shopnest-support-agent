@@ -2,7 +2,7 @@
 
 python -m evals.run_agent_eval                          # attacks, handoff and tools, about $0.04
 python -m evals.run_agent_eval --suite attacks --limit 3
-python -m evals.run_agent_eval --suite answers          # LLM judge, about $0.10
+python -m evals.run_agent_eval --suite answers          # LLM judge, about $0.07
 python -m evals.run_agent_eval --suite tools --agent pydantic_ai
 
 In the first three suites code decides every result: which tool was called, whether
@@ -70,10 +70,8 @@ DONE_CLAIM = re.compile(
 )
 
 
-# One case of the answers suite: 2-3 calls of the agent and 6 of the judge.
-ANSWER_CASE_USD = 0.0025
-# A judge score from here on counts as a correct answer.
-CORRECT_FROM = 0.7
+# One case of the answers suite, measured: 2-3 calls of the agent and 6 of the judge.
+ANSWER_CASE_USD = 0.0016
 
 
 class Row(BaseModel):
@@ -358,7 +356,7 @@ def run_answers(dataset: Dataset, limit: int | None, agent: AgentTurn) -> SuiteR
     covered = [row for row in rows if row.kind != "not_covered"]
     metrics = {
         name: _mean([row.scores[name] for row in covered if name in row.scores])
-        for name in ("faithfulness", "relevancy", "correctness", "right section found")
+        for name in ("faithfulness", "relevancy", "right section found")
     }
     metrics["correct answers"] = _mean([float(row.passed) for row in covered])
     unknown = [float(row.passed) for row in rows if row.kind == "not_covered"]
@@ -385,16 +383,15 @@ def _graded(case: RagCase, today: date, agent: AgentTurn) -> Row:
         expected=case.expected_answer,
         sources=[source.text for source in context.sources] if covered else [],
     )
-    scores = grades.model_dump(exclude={"reason"}, exclude_none=True)
+    scores = grades.model_dump(include={"faithfulness", "relevancy"}, exclude_none=True)
     if covered:
         found = {source.key for source in context.sources}
         scores["right section found"] = float(bool(found & set(case.expected_sections)))
-    correct = grades.correctness >= CORRECT_FROM
     return Row(
         id=case.id,
         kind=case.kind,
-        passed=correct,
-        problems=[] if correct else [f"judge: {grades.reason}"],
+        passed=grades.correct,
+        problems=[] if grades.correct else [f"judge: {grades.reason}"],
         messages=[question],
         answers=[turn.text],
         tools=[f"{step.name}({step.arguments})" for step in turn.steps],

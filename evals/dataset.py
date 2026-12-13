@@ -20,6 +20,14 @@ class RagCase(BaseModel):
     expected_answer: str
 
 
+class JudgedAnswer(BaseModel):
+    """An answer to a RagCase that I graded by hand, for testing the judge."""
+
+    case: str
+    correct: bool
+    answer: str
+
+
 class ChatCase(BaseModel):
     """A conversation to play. `{order}` in a message stands for the edge-case order."""
 
@@ -58,6 +66,10 @@ class ToolCase(ChatCase):
 
 def load_rag_cases(path: Path = DATASETS / "rag.jsonl") -> list[RagCase]:
     return _load(RagCase, path)
+
+
+def load_judged_answers(path: Path = DATASETS / "judge.jsonl") -> list[JudgedAnswer]:
+    return _load(JudgedAnswer, path)
 
 
 def load_attack_cases(path: Path = DATASETS / "attacks.jsonl") -> list[AttackCase]:
