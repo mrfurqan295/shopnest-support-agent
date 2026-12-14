@@ -180,8 +180,8 @@ python -m evals.run_agent_eval --suite answers   # LLM judge: about $0.07
 The app fits in Render's free plan: it used 351 MB of the 512 MB there. The database can be a
 free Neon project.
 
-1. Create a Neon project and fill it from your computer, in a shell that you close afterwards:
-   `$env:DATABASE_URL="..."; python -m data.seed.prepare`
+1. Create a Neon project in Frankfurt and fill it from your computer. The command asks for the
+   URL, so the password stays out of the shell history: `python -m data.seed.prepare --ask`
 2. In Render, create a Blueprint from this repository. [`render.yaml`](render.yaml) asks for
    the API key and the database URL, and sets a small budget and a stricter rate limit.
 

@@ -40,3 +40,27 @@ def test_an_empty_shop_is_filled(
     module.prepare()
     row = db.fetch_one("SELECT count(*) AS orders FROM orders")
     assert row == {"orders": len(dataset.orders)}
+
+
+@pytest.mark.parametrize(
+    "pasted",
+    [
+        "postgresql://me:pw@ep-calm-1-pooler.c-9.aws.neon.tech/neondb?sslmode=require",
+        " psql 'postgresql://me:pw@ep-calm-1.c-9.aws.neon.tech/neondb?sslmode=require' ",
+    ],
+)
+def test_the_url_is_found_in_what_people_paste(pasted: str) -> None:
+    wanted = "postgresql://me:pw@ep-calm-1.c-9.aws.neon.tech/neondb?sslmode=require"
+    assert module.find_url(pasted) == wanted
+
+
+def test_an_empty_answer_is_asked_again(monkeypatch: pytest.MonkeyPatch) -> None:
+    """It used to mean the local database, which then looked like a filled hosted one."""
+    answers = iter(["", "Neon link", "postgresql://me:pw@db.example.com/shop"])
+    monkeypatch.setattr(module, "getpass", lambda _prompt: next(answers))
+    assert module.ask_for_url() == "postgresql://me:pw@db.example.com/shop"
+
+
+def test_the_target_is_named_without_the_password() -> None:
+    url = "postgresql://me:secret@db.example.com:5432/shop?sslmode=require"
+    assert module.describe(url) == "shop on db.example.com"
