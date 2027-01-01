@@ -14,7 +14,9 @@ OpenAI SDK, FastAPI and Postgres.
   It runs on Render's free plan, which sleeps after 15 minutes without visitors, so the first
   visit then takes about a minute. With a tenth of a CPU, an answer takes 10 to 20 seconds. The
   demo has its own small budget and stops answering when it is used up.
-- **Video** (90 seconds): coming soon <!-- VIDEO LINK: replace "coming soon" with the YouTube link -->
+- **Video** (87 seconds, with captions, no sound needed): [1920×1080](docs/video/shopnest-demo-1080p.mp4)
+  or [square](docs/video/shopnest-demo-square.mp4). It shows the live app; the long waits for
+  an answer run at 4× speed and say so.
 
 ![A policy question, a refund with confirmation, and a handover to a person](docs/images/demo.gif)
 
