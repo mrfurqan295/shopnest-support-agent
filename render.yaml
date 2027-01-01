@@ -4,6 +4,8 @@ services:
     name: shopnest-support-agent
     runtime: docker
     plan: free
+    # Same region as the Neon database: every chat turn makes several queries.
+    region: frankfurt
     healthCheckPath: /health
     envVars:
       - key: LLM_API_KEY
