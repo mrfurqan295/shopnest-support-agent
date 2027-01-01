@@ -10,6 +10,12 @@ I built it to learn how agents work, so there is no LangChain or similar in it. 
 loop, the hybrid search, the guardrails and the evals are my own Python on top of the
 OpenAI SDK, FastAPI and Postgres.
 
+- **Try it:** [shopnest-support-agent-om9e.onrender.com](https://shopnest-support-agent-om9e.onrender.com).
+  It runs on Render's free plan, which sleeps after 15 minutes without visitors, so the first
+  visit then takes about a minute. With a tenth of a CPU, an answer takes 10 to 20 seconds. The
+  demo has its own small budget and stops answering when it is used up.
+- **Video** (90 seconds): coming soon <!-- VIDEO LINK: replace "coming soon" with the YouTube link -->
+
 ![A policy question, a refund with confirmation, and a handover to a person](docs/images/demo.gif)
 
 ## What it does
